@@ -1,36 +1,19 @@
-# Release readiness after PR #14
+# Release readiness
 
-**Status: pending visual approval and production receiver configuration.**
+## Automated checks
 
-This repository keeps the checked-in Webflow reference HTML/CSS until the migrated
-Astro build has manually verified visual, responsive and interaction parity.
+- `Verify site`: lint, type-check, build, `check:site`, form contract tests and
+  the production form configuration check with dummy variables.
+- `Browser smoke test`: navigation, office tabs, FAQ and home page tabs in
+  Chromium against the production build.
 
-## Automated gates
+## Before launch
 
-- `Verify Astro rewrite`: build, lint, structural mapping, no forbidden runtime,
-  and isolated form validation/webhook contract tests.
-- `Capture original vs Astro screenshots`: mobile/desktop navigation, office tabs
-  and FAQ smoke tests, plus reviewable screenshot artifacts.
-- `Audit every Webflow page against Astro`: 59 source routes × four viewport
-  widths; 118 screenshot pairs. The summary job aggregates all four shards,
-  rejects missing coverage and regressions beyond the recorded PR #12 baseline.
-- `npm run check:forms-production -- --strict`: deployment-only config preflight.
-  CI runs it with dummy variables, **not** real webhook secrets.
-- `npm run check:readiness -- --require-parity`: refuses source removal until
-  `docs/verified-visual-parity.json` contains explicit per-route human approval.
-
-## Required before shipping to production
-
-1. Review screenshot pairs, investigate missing headings/images and compare
-   crop, font metrics, responsive spacing, motion and tab/form behavior manually.
-   Count differences are diagnostics, not automatically missing UI elements.
-2. Verify accessibility with real keyboard and assistive technology beyond the
-   narrow Chromium smoke tests.
-3. Deploy on an SSR-capable host, configure HTTPS `FORM_WEBHOOK_URL` and a
-   server-only `FORM_WEBHOOK_TOKEN`, add appropriate edge spam/rate limiting,
-   and confirm delivery with a controlled end-to-end recipient.
-4. Validate metadata, performance and all public routes on the deployed origin.
-5. Only after reviewer approval: create route-specific parity evidence and
-   consider Webflow removal in a separate PR.
-
-No source HTML is removed and no parity evidence is fabricated by this PR.
+1. Deploy to a host that can run Node. A static host cannot serve `/api/*`.
+2. Set an HTTPS `FORM_WEBHOOK_URL` and a server-only `FORM_WEBHOOK_TOKEN`, add
+   rate limiting at the edge, and confirm delivery with a real submission from
+   each form.
+3. Replace placeholder copy, social profile links and contact details.
+4. Confirm the licence of the photographs and logos in `public/assets`.
+5. Check keyboard and screen reader use beyond the Chromium smoke test.
+6. Check metadata and performance on the deployed origin.

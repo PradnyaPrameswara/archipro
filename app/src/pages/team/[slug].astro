@@ -1,13 +1,11 @@
 ---
-/**
- * Team member detail rebuilt against team/[slug].html.
- * Source hero contains the portrait and "About me" copy; articles follow.
- */
+/** Team member detail: portrait, biography and articles. */
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
+import Img from "@/components/site/Img.astro";
 
 export const getStaticPaths = (async () => {
   const members = await getCollection("team");
@@ -24,20 +22,20 @@ const { name, role, bio, photo } = member.data;
 
 const { Content } = await render(member);
 
-const articleSource: Map<string, { slug: string; image: string }[]> = new Map(Object.entries({
-  "andy-smith": [{ slug: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "6883f8e69ddb3ed27658de9d_easy-diy-home-improvements-2-1-archipro-webflow-template.jpg" }],
-  "john-carter": [{ slug: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "6883f94e796d145654776ac1_12-tricks-perfect-color-palette-2-1-archipro-webflow-template.jpg" }, { slug: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "6883f917e707caf6ffe02ac7_top-25-color-trends-2026-2-1-archipro-webflow-template.jpg" }],
-  "lilly-woods": [{ slug: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "6883f893969d9194e90eb00c_wood-furniture-care-guide-2-1-archipro-webflow-template.jpg" }],
+const articlesByMember: Map<string, { slug: string; image: string }[]> = new Map(Object.entries({
+  "andy-smith": [{ slug: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "easy-diy-home-improvements-2-1.webp" }],
+  "john-carter": [{ slug: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "12-tricks-perfect-color-palette-2-1.webp" }, { slug: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "top-25-color-trends-2026-2-1.webp" }],
+  "lilly-woods": [{ slug: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "wood-furniture-care-guide-2-1.webp" }],
   "matt-cannon": [],
-  "maya-collins": [{ slug: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "6883f8bb9e957b590f3c3da3_15-stunning-floor-designs-2-1-archipro-webflow-template.jpg" }],
+  "maya-collins": [{ slug: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "15-stunning-floor-designs-2-1.webp" }],
   "patrick-meyer": [],
   "sandy-houston": [],
-  "sophie-moore": [{ slug: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6883f7a04928dd9615ba2bba_6-front-door-design-ideas-2-1-archipro-webflow-template.jpg" }, { slug: "front-door-design-ideas-6-great-concepts-for-your-home-copy", image: "6883f7a04928dd9615ba2bba_6-front-door-design-ideas-2-1-archipro-webflow-template.jpg" }],
+  "sophie-moore": [{ slug: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6-front-door-design-ideas-2-1.webp" }, { slug: "front-door-design-ideas-6-great-concepts-for-your-home-copy", image: "6-front-door-design-ideas-2-1.webp" }],
 }));
 
 const allPosts = await getCollection("posts");
 
-const authoredPosts = (articleSource.get(member.id) ?? []).flatMap(({ slug, image }) => {
+const authoredPosts = (articlesByMember.get(member.id) ?? []).flatMap(({ slug, image }) => {
   const post = allPosts.find((entry) => entry.id === slug);
 
   return post ? [{ post, image }] : [];
@@ -50,7 +48,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
   <section class="px-6 pt-36 pb-24 max-md:pt-28">
     <div class="mx-auto grid max-w-[1228px] items-start justify-between gap-10 lg:grid-cols-[minmax(0,490px)_minmax(0,564px)] lg:gap-16">
       {photo ? (
-        <img
+        <Img
           src={photo}
           alt={"Portrait of " + name}
           width="490"

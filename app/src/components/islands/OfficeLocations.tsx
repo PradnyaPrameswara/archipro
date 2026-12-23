@@ -4,22 +4,22 @@ const locations = [
   {
     value: "new-york",
     label: "New York, NY",
-    image: "/assets/img/6890c4e8a2c26923a14b0ec3_new-york-archipro-webflow-template.png",
+    image: "/assets/img/new-york.webp",
   },
   {
     value: "amsterdam",
     label: "Amsterdam, NL",
-    image: "/assets/img/6890c4e823680e8f3da558f4_amsterdam-archipro-webflow-template.png",
+    image: "/assets/img/amsterdam.webp",
   },
   {
     value: "london",
     label: "London, UK",
-    image: "/assets/img/6890c4e8bb449e828fb0404a_london-archipro-webflow-template.png",
+    image: "/assets/img/london.webp",
   },
   {
     value: "san-francisco",
     label: "San Francisco, CA",
-    image: "/assets/img/6890c4e7531b467e094035cf_ottawa-archipro-webflow-template.png",
+    image: "/assets/img/ottawa.webp",
   },
 ];
 

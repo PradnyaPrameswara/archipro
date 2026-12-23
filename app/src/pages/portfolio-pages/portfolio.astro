@@ -1,10 +1,8 @@
 ---
-/**
- * Portfolio index composition from portfolio-pages/portfolio.html.
- * Preserve the CMS detail URLs and original four full-width project rows.
- */
+/** Portfolio index: four full-width project rows. */
 import Base from "@/layouts/Base.astro";
 import CircleButton from "@/components/site/CircleButton.astro";
+import Img from "@/components/site/Img.astro";
 
 const projects = [
   {
@@ -13,7 +11,7 @@ const projects = [
     type: "Architecture",
     location: "Los Angeles, CA",
     date: "Oct 2026",
-    image: "69320cff5d1a2607af7c41d7_house-architecture-design-v1-featured-image-archipro-webflow-template.jpg",
+    image: "house-architecture-design-v1-featured-image.webp",
   },
   {
     slug: "house-architecture-design-in-los-angeles-ca-2",
@@ -21,7 +19,7 @@ const projects = [
     type: "Architecture",
     location: "Los Angeles, CA",
     date: "Oct 2026",
-    image: "69320d1b06f609b186057063_house-architecture-design-v2-featured-image-archipro-webflow-template.jpg",
+    image: "house-architecture-design-v2-featured-image.webp",
   },
   {
     slug: "house-architecture-design-in-los-angeles-ca-3",
@@ -29,7 +27,7 @@ const projects = [
     type: "Architecture",
     location: "Los Angeles, CA",
     date: "Oct 2026",
-    image: "69320d3d013ce0bc7c4eff46_house-architecture-design-v3-featured-image-archipro-webflow-template.jpg",
+    image: "house-architecture-design-v3-featured-image.webp",
   },
   {
     slug: "interior-design-in-san-francisco-california",
@@ -37,7 +35,7 @@ const projects = [
     type: "Interior design",
     location: "San Francisco, CA",
     date: "Jul 2026",
-    image: "69320d6778b1408e9a62b501_interior-design-in-san-francisco-featured-image-archipro-webflow-template.jpg",
+    image: "interior-design-in-san-francisco-featured-image.webp",
   },
 ];
 
@@ -70,7 +68,7 @@ const summary = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pret
               <p class="max-w-[420px] text-base leading-[1.55] text-neutral-600">{summary}</p>
             </div>
             <div class="relative aspect-[702/364] min-w-0 overflow-hidden rounded-3xl bg-neutral-200">
-              <img
+              <Img
                 src={"/assets/img/" + project.image}
                 alt={project.title}
                 width="702"

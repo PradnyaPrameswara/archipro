@@ -52,6 +52,3 @@ and verifies Contact, Quote and Newsletter submissions end-to-end at
 controlled downstream recipients (including subscription consent and
 unsubscribe behavior). Record the provider, hosting environment, date
 and test results without committing credentials or personal information.
-
-The original Webflow HTML/CSS is immutable until visual parity is separately
-reviewed and certified.

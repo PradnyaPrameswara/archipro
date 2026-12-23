@@ -1,0 +1,134 @@
+---
+/** Three project tabs driven by a small accessible Astro script. */
+import Img from "@/components/site/Img.astro";
+
+const projects = [
+  {
+    title: "House architecture design in Los Angeles, CA",
+    large: "house-los-angeles-default.webp",
+    thumb: "house-los-angeles-small.webp",
+  },
+  {
+    title: "Remodelation in Brooklyn Heights, New York",
+    large: "remodelation-brooklyn-heights-default.webp",
+    thumb: "remodelation-brooklyn-heights-small.webp",
+  },
+  {
+    title: "Office architecture design in Manhattan, New York",
+    large: "office-architecture-in-manhattan-default.webp",
+    thumb: "office-architecture-in-manhattan-small.webp",
+  },
+];
+
+const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+---
+
+<section class="px-6 py-24" aria-labelledby="home-v1-portfolio-heading" data-portfolio>
+  <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto mb-12 max-w-[426px] text-center">
+      <h2 id="home-v1-portfolio-heading" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Selected works</h2>
+      <p class="leading-[1.6] text-neutral-600">{intro}</p>
+    </div>
+    <div class="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-[60px]">
+      <div role="tablist" aria-label="Selected architecture projects" class="flex flex-col lg:order-2">
+        {projects.map((project, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`home-v1-portfolio-tab-${index}`}
+            aria-controls="home-v1-portfolio-panel"
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? "0" : "-1"}
+            data-portfolio-tab={index}
+            data-active={index === 0 ? "true" : "false"}
+            class="group w-full cursor-pointer border-b border-neutral-300 px-5 py-7 text-left sm:px-7"
+          >
+            <span class="block text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-400 group-data-[active=true]:text-neutral-800 sm:text-3xl">{project.title}</span>
+            <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-data-[active=true]:grid-rows-[1fr]">
+              <div class="overflow-hidden">
+                <p class="mt-4 max-w-[420px] text-sm leading-[1.55] text-neutral-600">{intro}</p>
+                <span aria-hidden="true" class="mt-5 flex size-11 items-center justify-center rounded-full bg-brand-secondary-200 text-2xl leading-none text-neutral-800">+</span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div id="home-v1-portfolio-panel" role="tabpanel" aria-labelledby="home-v1-portfolio-tab-0" class="min-w-0 overflow-hidden rounded-3xl bg-neutral-200 lg:order-1" data-portfolio-panel>
+        <div class="relative aspect-[1062/726] w-full">
+          {projects.map((project, index) => (
+            <Img
+              src={"/assets/img/" + project.large}
+              alt={project.title}
+              width="1062"
+              height="726"
+              loading="lazy"
+              hidden={index !== 0}
+              data-portfolio-image={index}
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          ))}
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-4 sm:pt-6">
+          <a href="/portfolio-pages/portfolio" class="inline-flex rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Browse all portfolio</a>
+          <div class="flex items-center gap-3">
+            {projects.map((project, index) => (
+              <Img
+                src={"/assets/img/" + project.thumb}
+                alt=""
+                width="320"
+                height="320"
+                loading="lazy"
+                data-portfolio-thumb={index}
+                data-active={index === 0 ? "true" : "false"}
+                class="size-16 shrink-0 rounded-2xl object-cover ring-2 ring-transparent transition-[box-shadow] data-[active=true]:ring-neutral-800 sm:size-[88px]"
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-portfolio]").forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-portfolio-tab]")];
+    const panel = root.querySelector<HTMLElement>("[data-portfolio-panel]");
+
+    function select(index: number) {
+      tabs.forEach((tab, tabIndex) => {
+        const active = tabIndex === index;
+        tab.dataset.active = String(active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+
+      panel?.setAttribute("aria-labelledby", tabs[index]?.id ?? "");
+
+      root.querySelectorAll<HTMLImageElement>("[data-portfolio-image]").forEach((img) => {
+        img.hidden = Number(img.dataset.portfolioImage) !== index;
+      });
+
+      root.querySelectorAll<HTMLImageElement>("[data-portfolio-thumb]").forEach((thumb) => {
+        thumb.dataset.active = String(Number(thumb.dataset.portfolioThumb) === index);
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(index));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
+
+        event.preventDefault();
+
+        const next = event.key === "Home" ? 0
+          : event.key === "End" ? tabs.length - 1
+          : event.key === "ArrowRight" || event.key === "ArrowDown" ? (index + 1) % tabs.length
+          : (index + tabs.length - 1) % tabs.length;
+
+        select(next);
+        tabs[next]?.focus();
+      });
+    });
+  });
+</script>

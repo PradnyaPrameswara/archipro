@@ -1,10 +1,11 @@
 ---
-/** Layout and assets compared against contact-pages/contact-v3.html. */
+/** Contact V3. */
 import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import ContactOfficeTabs from "@/components/islands/ContactOfficeTabs";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import SiteButton from "@/components/site/SiteButton.astro";
+import Img from "@/components/site/Img.astro";
 
 const intro = "Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.";
 
@@ -23,12 +24,12 @@ const faqs = questions.map((question) => ({
 }));
 
 const gallery = [
-  { name: "6891226cfe88763e007c2b1d_our-work-gallery-01-archipro-webflow-template.png", label: "Architectural living room", style: "mt-20 w-full rounded-3xl" },
-  { name: "6891226cd5753dcbf00e6524_our-work-gallery-02-archipro-webflow-template.png", label: "Warm contemporary interior", style: "ml-auto w-[55%] rounded-2xl" },
-  { name: "6891226c5dc27dfb5eed2ea7_our-work-gallery-03-archipro-webflow-template.png", label: "Sculptural armchair and table", style: "w-full rounded-3xl" },
-  { name: "6891226cd24b8ef80dd86676_our-work-gallery-04-archipro-webflow-template.png", label: "Dining room and furnishings", style: "mt-12 w-[65%] rounded-3xl" },
-  { name: "6891226c853598b071a304b8_our-work-gallery-05-archipro-webflow-template.png", label: "Modern bedroom", style: "mt-20 w-full rounded-3xl" },
-  { name: "6891226c5eef108eaf49f8bd_our-work-gallery-06-archipro-webflow-template.png", label: "Modern bathroom", style: "w-full rounded-2xl" },
+  { name: "our-work-gallery-01.webp", label: "Architectural living room", style: "mt-20 w-full rounded-3xl" },
+  { name: "our-work-gallery-02.webp", label: "Warm contemporary interior", style: "ml-auto w-[55%] rounded-2xl" },
+  { name: "our-work-gallery-03.webp", label: "Sculptural armchair and table", style: "w-full rounded-3xl" },
+  { name: "our-work-gallery-04.webp", label: "Dining room and furnishings", style: "mt-12 w-[65%] rounded-3xl" },
+  { name: "our-work-gallery-05.webp", label: "Modern bedroom", style: "mt-20 w-full rounded-3xl" },
+  { name: "our-work-gallery-06.webp", label: "Modern bathroom", style: "w-full rounded-2xl" },
 ];
 ---
 
@@ -99,17 +100,17 @@ const gallery = [
       <div class="mx-auto grid max-w-[968px] grid-cols-3 items-center gap-3 sm:gap-5">
         <div class="grid gap-4">
           {gallery.slice(0, 2).map((item) => (
-            <img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
+            <Img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
           ))}
         </div>
         <div class="grid gap-4">
           {gallery.slice(2, 4).map((item) => (
-            <img src={"/assets/img/" + item.name} alt={item.label} width="860" height="860" loading="lazy" class={item.style} />
+            <Img src={"/assets/img/" + item.name} alt={item.label} width="860" height="860" loading="lazy" class={item.style} />
           ))}
         </div>
         <div class="grid gap-4">
           {gallery.slice(4).map((item) => (
-            <img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
+            <Img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
           ))}
         </div>
       </div>

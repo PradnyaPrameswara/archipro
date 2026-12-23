@@ -1,7 +1,8 @@
 ---
-/** Request a Quote landing page from landing-pages/request-a-quote.html. */
+/** Request a quote landing page. */
 import Base from "@/layouts/Base.astro";
 import QuoteForm from "@/components/islands/QuoteForm";
+import Img from "@/components/site/Img.astro";
 ---
 
 <Base title="Request a quote" description="Request information about your architecture project from Archipro.">
@@ -11,8 +12,8 @@ import QuoteForm from "@/components/islands/QuoteForm";
         Request a quote
       </h1>
       <div class="grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-[70px]">
-        <img
-          src="/assets/img/688cec0508b46eca979d69f9_warm-toned-wooden-desk-setup-archipro-webflow-template.jpg"
+        <Img
+          src="/assets/img/warm-toned-wooden-desk-setup.webp"
           alt="Warm-toned wooden desk with a minimal home office setup"
           width="1088"
           height="1236"

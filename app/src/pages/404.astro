@@ -1,26 +1,27 @@
 ---
-/** 404 — root 404.html equivalent. Astro serves this for unmatched routes. */
+/** 404: Astro serves this for unmatched routes. */
 import Base from "@/layouts/Base.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
+import Img from "@/components/site/Img.astro";
 
 const floating = [
   {
-    src: "/assets/img/688cfe489476c4e08de3bc6e_minimal-living-room-archipro-webflow-template.png",
+    src: "/assets/img/minimal-living-room.webp",
     alt: "Minimal living room",
     class: "top-[15%] left-[5%] w-[296px] max-w-[22vw]",
   },
   {
-    src: "/assets/img/688cfe48748fbbb3bb41eea4_rustic-kitchen-shelf-archipro-webflow-template.png",
+    src: "/assets/img/rustic-kitchen-shelf.webp",
     alt: "Rustic kitchen shelf",
     class: "top-[4%] right-[20%] w-[202px] max-w-[16vw]",
   },
   {
-    src: "/assets/img/688cfe48f0fe1bc40edb8f53_modern-bathtub-archipro-webflow-template.png",
+    src: "/assets/img/modern-bathtub.webp",
     alt: "Modern bathtub",
     class: "bottom-[26%] left-[2%] w-[202px] max-w-[16vw]",
   },
   {
-    src: "/assets/img/688cfe48a75a2a99e05c2218_cozy-neutral-bedroom-archipro-webflow-template.png",
+    src: "/assets/img/cozy-neutral-bedroom.webp",
     alt: "Cozy neutral bedroom",
     class: "right-[3%] bottom-[20%] w-[244px] max-w-[19vw]",
   },
@@ -31,7 +32,7 @@ const floating = [
   <section class="relative isolate overflow-hidden px-6 pt-28 pb-32 max-lg:pt-24">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
       {floating.map((image) => (
-        <img src={image.src} alt="" loading="lazy" class:list={["absolute rounded-2xl object-cover", image.class]} />
+        <Img src={image.src} alt="" loading="lazy" class:list={["absolute rounded-2xl object-cover", image.class]} />
       ))}
     </div>
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -45,7 +46,7 @@ const floating = [
         Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
       </p>
       <div class="mt-8 flex justify-center">
-        <SiteButton href="/home-pages/home-v1" label="Go back home" />
+        <SiteButton href="/" label="Go back home" />
       </div>
     </div>
   </section>

@@ -1,45 +1,43 @@
 ---
 /**
- * HomeV1 composition — mirrors home-pages/home-v1.html section order:
- * hero → logo marquee → From concept to completion (services) →
- * Inside the firm (about teaser) → Selected works (portfolio) →
- * quote CTA → process tabs → testimonials → latest articles.
- * Images: localized to /assets/img/ in Phase 5.
+ * HomeV1: centred hero, partner marquee, services, studio teaser, selected
+ * works, quote call to action, process cards, testimonials, latest articles.
  */
 import SiteButton from "@/components/site/SiteButton.astro";
 import Marquee from "@/components/site/Marquee.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
-import SourceServiceCard from "@/components/sections/SourceServiceCard.astro";
-import SourcePortfolioTabs from "@/components/sections/SourcePortfolioTabs.astro";
+import ServiceFeatureCard from "@/components/sections/ServiceFeatureCard.astro";
+import PortfolioTabs from "@/components/sections/PortfolioTabs.astro";
 import PostsGrid from "@/components/sections/PostsGrid.astro";
 import HomeV1Testimonials from "@/components/sections/HomeV1Testimonials.astro";
 import ProcessCards from "@/components/sections/ProcessCards.astro";
+import Img from "@/components/site/Img.astro";
 
 
-const heroImage = "/assets/img/68894269d79943dcb4fbee77_designing-places-archipro-webflow-template.png";
+const heroImage = "/assets/img/designing-places.webp";
 
-const heroOverlay = "/assets/img/688942340e598afe2c3207bf_hero-linear-bg-archipro-webflow-template.png";
+const heroOverlay = "/assets/img/hero-linear-bg.webp";
 
-const studioImage = "/assets/img/688a5b011779274c81245d83_inside-firm-archipro-webflow-template.jpg";
+const studioImage = "/assets/img/inside-firm.webp";
 
 const partners = [
-  { name: "Vireon", file: "6883d9dcf978a79188aaafeb_vireon-logo-company-archipro-webflow-template.svg", width: 124 },
-  { name: "Linkora", file: "6883d9dc8be2d0a7690019e7_linkora-logo-company-archipro-webflow-template.svg", width: 145 },
-  { name: "Converra", file: "6883d9dc74f4793a5b09b481_converra-logo-company-archipro-webflow-template.svg", width: 156 },
-  { name: "Nexora", file: "6883d9dc0175aafefd64b4f6_nexora-logo-company-archipro-webflow-template.svg", width: 130 },
-  { name: "Syncell", file: "6883d9dc31f0406c374e6c3f_syncell-logo-company-archipro-webflow-template.svg", width: 139 },
-  { name: "Socium", file: "6883d9dc48a8579a5efd16f3_socium-logo-company-archipro-webflow-template.svg", width: 148 },
-  { name: "Bridgr", file: "6883d9dc4717347feac9ab9b_bridgr-logo-company-archipro-webflow-template.svg", width: 148 },
-  { name: "Netspire", file: "6883d9dd971331992c54bd48_netspire-logo-company-archipro-webflow-template.svg", width: 148 },
+  { name: "Vireon", file: "vireon-logo-company.svg", width: 124 },
+  { name: "Linkora", file: "linkora-logo-company.svg", width: 145 },
+  { name: "Converra", file: "converra-logo-company.svg", width: 156 },
+  { name: "Nexora", file: "nexora-logo-company.svg", width: 130 },
+  { name: "Syncell", file: "syncell-logo-company.svg", width: 139 },
+  { name: "Socium", file: "socium-logo-company.svg", width: 148 },
+  { name: "Bridgr", file: "bridgr-logo-company.svg", width: 148 },
+  { name: "Netspire", file: "netspire-logo-company.svg", width: 148 },
 ]; 
 
 const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
-{/* Original Home V1 hero: centered heading over the local house and gradient assets. */}
+{/* Hero: centred heading over the house photograph. */}
 <section class="relative isolate mx-4 mt-4 min-h-[450px] overflow-hidden rounded-3xl bg-brand-secondary-200 sm:mx-6 sm:min-h-[660px] lg:min-h-[770px]" aria-labelledby="home-v1-title">
-  <img src={heroOverlay} alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-  <img
+  <Img src={heroOverlay} alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+  <Img
     src={heroImage}
     alt="Minimalist architecture exterior"
     width="1584"
@@ -58,12 +56,12 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
   </div>
 </section>
 
-{/* Original partner logos, rather than plain-text substitutes. */}
+{/* Partner logos */}
 <section class="overflow-hidden px-4 py-12 sm:px-6" aria-label="Our partners">
   <div class="mx-auto max-w-[1228px]">
     <Marquee duration={35} pauseOnHover copies={4}>
       {partners.map((partner) => (
-        <img
+        <Img
           src={"/assets/brand/partners/" + partner.file}
           alt={partner.name}
           width={partner.width}
@@ -76,14 +74,14 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
   </div>
 </section>
 
-{/* Source-matched service cards: title first on mobile, first image left on desktop. */}
+{/* Service cards: title first on mobile, first image left on desktop. */}
 <section class="px-6 py-20 lg:py-24">
   <div class="mx-auto max-w-[1228px]">
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] lg:gap-14">
-      <SourceServiceCard
+      <ServiceFeatureCard
         href="/service-pages/services"
         title="Exterior design"
-        image="/assets/img/688a50ccb8be7acefbef0b1b_exterior-design-archipro-webflow-template.png"
+        image="/assets/img/exterior-design-2.webp"
         alt="Outdoor seating and natural wood exterior design"
         description={serviceDescription}
         class="order-2 lg:order-1"
@@ -101,17 +99,17 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
       </div>
     </div>
     <div class="mt-6 grid items-start gap-6 sm:grid-cols-2">
-      <SourceServiceCard
+      <ServiceFeatureCard
         href="/service-pages/services"
         title="Decoration"
-        image="/assets/img/688a50cbfbe8559898958990_construction-archipro-webflow-template.png"
+        image="/assets/img/construction.webp"
         alt="Decorative ceramic vases and candles"
         description={serviceDescription}
       />
-      <SourceServiceCard
+      <ServiceFeatureCard
         href="/service-pages/services"
         title="Construction"
-        image="/assets/img/688a50cc8c4226dcdd1fe747_decoration-archipro-webflow-template.png"
+        image="/assets/img/decoration.webp"
         alt="Contemporary residential architecture"
         description={serviceDescription}
         tall
@@ -120,9 +118,9 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
   </div>
 </section>
 
-{/* Original studio photo background, replacing the previous empty placeholder. */}
+{/* Studio photograph behind the quote call to action */}
 <section class="relative isolate mx-4 overflow-hidden rounded-3xl bg-neutral-800 sm:mx-6">
-  <img src={studioImage} alt="" width="2800" height="1308" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+  <Img src={studioImage} alt="" width="2800" height="1308" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/90 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
   <div class="relative z-10 mx-auto max-w-[1228px] px-6 py-24 sm:py-36 lg:py-48">
     <div class="max-w-[350px]">
@@ -135,7 +133,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
   </div>
 </section>
 
-<SourcePortfolioTabs />
+<PortfolioTabs />
 
 {/* Home V1's photo-backed CTA, not the generic solid-color reusable band. */}
 <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 pt-24 pb-0" aria-labelledby="home-v1-quote-title">
@@ -147,8 +145,8 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
       </div>
     </div>
-    <img
-      src="/assets/img/688a6e143964a243bff7c382_modern-lounge-setup-archipro-webflow-template.png"
+    <Img
+      src="/assets/img/modern-lounge-setup.webp"
       alt="Architectural lounge with contemporary furniture"
       width="2160"
       height="1005"

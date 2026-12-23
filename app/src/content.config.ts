@@ -1,7 +1,6 @@
 /**
- * Content Collections — replaces Webflow CMS (`w-dyn-list`/`w-dyn-item`),
- * MIGRATION-GUIDE Phase 3. Markdown bodies are restored from the raw export by
- * `scripts/extract-richtext-bodies.mjs`; image paths are localized to /assets/.
+ * Content collections: services, portfolio, posts, categories and team.
+ * Image paths must point at local files under /assets/.
  */
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";

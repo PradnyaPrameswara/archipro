@@ -5,15 +5,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design tokens migrated 1:1 from the raw Webflow export
- * (reference/design-tokens.css, Archipro template by BRIX Templates).
- * Font: "Inter Tight" (300-700), container 1228px, primary #f6694b.
- */
+/* Design tokens. Components read these through the theme below. */
 :root {
   --radius: 0.625rem;
 
-  /* Webflow neutrals */
+  /* Neutrals */
   --neutral-100: #ffffff;
   --neutral-200: #f6f6f6;
   --neutral-300: #e7e7e7;
@@ -23,7 +19,7 @@
   --neutral-700: #424242;
   --neutral-800: #121212;
 
-  /* Webflow brand colors */
+  /* Brand colours */
   --brand-primary: #f6694b;
   --brand-secondary-100: #80896d;
   --brand-secondary-200: #fef9f3;
@@ -31,12 +27,12 @@
   --brand-secondary-400: #ffa693;
   --brand-secondary-500: #ced8ba;
 
-  /* Webflow system colors */
+  /* System colours */
   --system-green: #74d184;
   --system-red: #fe566b;
   --system-blue: #64a7ff;
 
-  /* ShadCN semantic tokens mapped 1:1 onto the Webflow Archipro palette */
+  /* shadcn semantic tokens mapped onto the palette */
   --background: var(--neutral-100);
   --foreground: var(--neutral-800);
   --card: var(--neutral-100);
@@ -57,7 +53,7 @@
   --input: var(--neutral-300);
   --ring: var(--brand-primary);
 
-  /* Webflow layout scale */
+  /* Layout scale */
   --container-site: 1228px;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -125,7 +121,7 @@
 
   --breakpoint-container: 1228px;
 
-  /* Animations migrated from Webflow IX2/GSAP (MIGRATION-GUIDE 2.12–2.15) */
+  /* Animations */
   --animate-marquee: marquee 30s linear infinite;
 
   @keyframes marquee {
@@ -181,7 +177,7 @@
   }
 }
 
-/* Respect reduced motion for every migrated animation */
+/* Respect reduced motion for every CSS animation */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

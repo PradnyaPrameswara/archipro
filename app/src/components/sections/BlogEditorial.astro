@@ -1,13 +1,11 @@
 ---
-/**
- * Blog V1 / V2 editorial lead and latest articles.
- * Keeps source order, categories and original image crops.
- */
+/** Lead story and latest articles for Blog V1 and V2. */
 import { getCollection } from "astro:content";
 import PostCard from "@/components/site/cards/PostCard.astro";
 import Badge from "@/components/site/Badge.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
+import Img from "@/components/site/Img.astro";
 
 interface Props {
   variant: "v1" | "v2";
@@ -37,17 +35,17 @@ const orderedPosts = orderedSlugs.flatMap((slug) => {
 const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 const images = [
-  "6883f952dd2e46cbf55d9e27_12-tricks-perfect-color-palette-1-1-archipro-webflow-template.jpg",
-  "6883f91a5e6286524e3af299_top-25-color-trends-2026-1-1-archipro-webflow-template.jpg",
-  "6883f8eac806d91bce627b41_easy-diy-home-improvements-1-1-archipro-webflow-template.jpg",
-  "6883f8bf006e7664454be2ae_15-stunning-floor-designs-1-1-archipro-webflow-template.jpg",
-  "6883f896516c83a0de52b9a5_wood-furniture-care-guide-1-1-archipro-webflow-template.jpg",
-  "6883f7a4f0e6d9749c037ad9_6-front-door-design-ideas-1-1-archipro-webflow-template.jpg",
+  "12-tricks-perfect-color-palette-1-1.webp",
+  "top-25-color-trends-2026-1-1.webp",
+  "easy-diy-home-improvements-1-1.webp",
+  "15-stunning-floor-designs-1-1.webp",
+  "wood-furniture-care-guide-1-1.webp",
+  "6-front-door-design-ideas-1-1.webp",
 ];
 
 const heroImage = variant === "v1"
-  ? "/assets/img/6883f9491f1a3770faa02b07_12-tricks-perfect-color-palette-3-2-archipro-webflow-template.jpg"
-  : "/assets/img/6883f94e796d145654776ac1_12-tricks-perfect-color-palette-2-1-archipro-webflow-template.jpg";
+  ? "/assets/img/12-tricks-perfect-color-palette-3-2.webp"
+  : "/assets/img/12-tricks-perfect-color-palette-2-1.webp";
 
 const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
@@ -72,7 +70,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
       {orderedPosts[0] && (
         <a href={"/blog-posts/" + orderedPosts[0].id} class="group block min-w-0" aria-label={"Read " + orderedPosts[0].data.title}>
           <div class:list={["relative overflow-hidden rounded-3xl", variant === "v1" ? "aspect-[1.6/1]" : "aspect-[0.95/1]"]}>
-            <img src={heroImage} alt={orderedPosts[0].data.title} width="900" height="650" loading="eager" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <Img src={heroImage} alt={orderedPosts[0].data.title} width="900" height="650" loading="eager" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             <span class="absolute left-5 top-5 rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{orderedPosts[0].data.category}</span>
             {variant === "v2" && (
               <span class="absolute right-5 top-5 rounded-full bg-neutral-100 px-3 py-2 text-lg text-neutral-800" aria-hidden="true">−</span>
@@ -89,7 +87,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
           <a href={"/blog-posts/" + post.id} class:list={["group block min-w-0", variant === "v1" ? "flex flex-1 items-start justify-between gap-6 py-3 first:pt-0" : ""]}>
             {variant === "v2" && (
               <div class="mb-4 aspect-[0.9/1] overflow-hidden rounded-3xl">
-                <img src={"/assets/img/" + images[index + 1]} alt={post.data.title} width="560" height="620" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <Img src={"/assets/img/" + images[index + 1]} alt={post.data.title} width="560" height="620" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
             )}
             <div class="min-w-0">

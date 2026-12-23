@@ -1,27 +1,26 @@
 ---
-/**
- * Webflow Home V1 uses three side-by-side process cards, not a tab bar.
- * Source: home-pages/home-v1.html, "Check how our process is done".
- */
+/** Three side-by-side process cards. */
+import Img from "@/components/site/Img.astro";
+
 const steps = [
   {
     heading: "1. Let’s talk",
     copy: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
-    image: "/assets/img/688a71fb142f345fde59935c_lets-talk-archipro-webflow-template.png",
+    image: "/assets/img/lets-talk.webp",
     background: "bg-brand-secondary-200",
     text: "text-neutral-800",
   },
   {
     heading: "2. We start creating",
     copy: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
-    image: "/assets/img/688a71fb40e5592f8f5f6e5b_we-start-creating-archipro-webflow-template.png",
+    image: "/assets/img/we-start-creating.webp",
     background: "bg-brand-secondary-400",
     text: "text-neutral-800",
   },
   {
     heading: "3. Time to build",
     copy: "Lorem ipsum dolor sit amet consectetur ut enim pulvinar cras turpis est neque faucibus.",
-    image: "/assets/img/688a71fbd7f0943428664083_time-to-build-archipro-webflow-template.png",
+    image: "/assets/img/time-to-build.webp",
     background: "bg-neutral-700",
     text: "text-neutral-100",
   },
@@ -47,7 +46,7 @@ const steps = [
             </h3>
             <p class:list={["text-base leading-[1.55]", step.text]}>{step.copy}</p>
           </div>
-          <img
+          <Img
             src={step.image}
             alt=""
             width="760"

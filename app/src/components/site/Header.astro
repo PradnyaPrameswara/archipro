@@ -1,25 +1,21 @@
 ---
 /**
- * Header — Webflow `.header-wrapper.w-nav` (guide 2.3).
- * Source: reference/components/header-nav.html
- * - Desktop mega dropdown: hover-open with CSS only (`group-hover` +
- *   `focus-within`), matching Webflow `data-hover="true" data-delay="0"`.
- * - Mobile (<991px): hamburger toggles `data-open` via a tiny framework-free
- *   script (no React island, no useEffect).
- * Wordmark = the original logo SVG, localized in Phase 5.
+ * Header
+ * - Desktop mega dropdown: hover and focus open with CSS only.
+ * - Mobile (<991px): the hamburger toggles `data-open` through a small script
+ *   (no React island).
  */
 import Link from "@/components/site/Link.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
-import { iconMap } from "@/lib/icons";
-
-const DropdownArrow = iconMap.dropdownArrow;
+import { ChevronDown } from "lucide-react";
+import Img from "@/components/site/Img.astro";
 
 const topLevel = [
-  { href: "/home-pages/home-v1", label: "Home" },
+  { href: "/", label: "Home" },
   { href: "/company-pages/about", label: "About" },
 ];
 
-/** Mega menu columns, extracted 1:1 from the raw header dropdown */
+/** Mega menu columns */
 const megaMenu: { heading: string; links: { href: string; label: string }[] }[] = [
   {
     heading: "Main pages",
@@ -71,9 +67,9 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
 
 <header id="site-header" class="absolute top-0 right-0 left-0 z-50">
   <div class="mx-auto flex max-w-[1228px] items-center gap-4 px-6 py-4">
-    {/* Brand — original light-mode logo SVG (Phase 5) */}
+    {/* Brand */}
     <a href="/" aria-label="Archipro — home" class="block h-8 w-8 shrink-0 overflow-hidden">
-      <img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto max-w-none" />
+      <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto max-w-none" />
     </a>
 
     {/* Desktop nav (≥991px) */}
@@ -93,10 +89,10 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
           >
             <span class="relative flex flex-col overflow-hidden">
               <span class="flex items-center gap-2 transition-all duration-300 group-hover/link:-translate-y-full group-hover/link:opacity-0">
-                Pages <DropdownArrow className="size-4 transition-transform duration-300 group-hover/drop:rotate-180" aria-hidden />
+                Pages <ChevronDown className="size-4 transition-transform duration-300 group-hover/drop:rotate-180" aria-hidden />
               </span>
               <span aria-hidden="true" class="absolute inset-0 flex translate-y-full items-center gap-2 opacity-0 transition-all duration-300 group-hover/link:translate-y-0 group-hover/link:opacity-100">
-                Pages <DropdownArrow className="size-4 transition-transform duration-300 group-hover/drop:rotate-180" aria-hidden />
+                Pages <ChevronDown className="size-4 transition-transform duration-300 group-hover/drop:rotate-180" aria-hidden />
               </span>
             </span>
           </button>

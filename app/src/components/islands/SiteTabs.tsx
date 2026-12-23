@@ -1,7 +1,6 @@
 /**
- * Reusable Base UI tabs: original Webflow process labels, image panels and
- * accordion-style tab bodies. Selection is managed by Base UI; no React
- * effects or Webflow runtime.
+ * Reusable Base UI tabs with process labels, image panels and accordion-style
+ * bodies. Base UI manages the selection; no React effects.
  */
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 

@@ -1,34 +1,33 @@
 ---
 /**
- * HomeV3 composition — mirrors home-pages/home-v3.html section order:
- * background-video hero → From concept to completion → Tour our office
- * (lightbox) → process tabs → quote CTA → testimonials → Follow our work
- * (marquee) → latest articles.
- * Hero video + office-tour lightbox localized in Phase 5 (/assets/video/).
+ * HomeV3: photographic hero with email capture, service tabs, project slider,
+ * process tabs, quote call to action, testimonials, social cards, latest
+ * articles.
  */
-import SourceSocialSlider from "@/components/sections/SourceSocialSlider.astro";
+import SocialSlider from "@/components/sections/SocialSlider.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
-import SourceServiceTabs from "@/components/sections/SourceServiceTabs.astro";
+import ServiceTabs from "@/components/sections/ServiceTabs.astro";
 import PostsGrid from "@/components/sections/PostsGrid.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import ProcessTabs from "@/components/sections/ProcessTabs.astro";
 
 import Slider from "@/components/site/Slider.astro";
+import Img from "@/components/site/Img.astro";
 
 const officeProjects = [
-  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "69320cff5d1a2607af7c41d7_house-architecture-design-v1-featured-image-archipro-webflow-template.jpg" },
-  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "69320d1b06f609b186057063_house-architecture-design-v2-featured-image-archipro-webflow-template.jpg" },
-  { slug: "house-architecture-design-in-los-angeles-ca-3", title: "House architecture design in Los Angeles, CA", image: "69320d3d013ce0bc7c4eff46_house-architecture-design-v3-featured-image-archipro-webflow-template.jpg" },
-  { slug: "interior-design-in-san-francisco-california", title: "Interior design in San Francisco, California", image: "69320d6778b1408e9a62b501_interior-design-in-san-francisco-featured-image-archipro-webflow-template.jpg" },
+  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
+  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v2-featured-image.webp" },
+  { slug: "house-architecture-design-in-los-angeles-ca-3", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v3-featured-image.webp" },
+  { slug: "interior-design-in-san-francisco-california", title: "Interior design in San Francisco, California", image: "interior-design-in-san-francisco-featured-image.webp" },
 ];
 
 ---
 
-{/* Original Home V3: photographic card with responsive email CTA. */}
+{/* Hero: photographic card with a responsive email form */}
 <section class="relative isolate mx-4 mt-4 min-h-[426px] overflow-hidden rounded-3xl bg-neutral-800 sm:mx-6 sm:min-h-[600px] lg:min-h-[770px]">
-  <img
-    src="/assets/img/688b9d50b83ea2f28adb8d92_modern-mountain-house-archipro-webflow-template.jpg"
+  <Img
+    src="/assets/img/modern-mountain-house.webp"
     alt="Modern mountain house with exterior deck"
     width="2800"
     height="1576"
@@ -49,9 +48,9 @@ const officeProjects = [
   </div>
 </section>
 
-<SourceServiceTabs />
+<ServiceTabs />
 
-{/* The original Home V3 office section is a four-project portfolio slider. */}
+{/* Four-project portfolio slider */}
 <section class="bg-neutral-200 px-6 py-24" aria-labelledby="office-projects-heading">
   <div class="mx-auto max-w-[1228px]">
     <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -65,7 +64,7 @@ const officeProjects = [
       {officeProjects.map((project) => (
         <a href={"/portfolio/" + project.slug} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-3xl bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
           <div class="aspect-[710/428] min-w-0 overflow-hidden rounded-2xl bg-neutral-200">
-            <img
+            <Img
               src={"/assets/img/" + project.image}
               alt={project.title}
               width="710"
@@ -87,10 +86,10 @@ const officeProjects = [
 
 <ProcessTabs variant="v3" />
 
-{/* Home V3's dark photo-backed inquiry band from the original export. */}
+{/* Dark photo-backed inquiry band */}
 <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 py-24 sm:py-32" aria-labelledby="home-v3-inquiry">
-  <img
-    src="/assets/img/688bb709d55545ae80fca6b9_minimalist-beige-sofa-setup-archipro-webflow-template.png"
+  <Img
+    src="/assets/img/minimalist-beige-sofa-setup.webp"
     alt=""
     width="1680"
     height="452"
@@ -106,7 +105,7 @@ const officeProjects = [
   </div>
 </section>
 
-{/* Original trust collage: an image testimonial, two statistics and a quote card. */}
+{/* Trust collage: image testimonial, two statistics and a quote card */}
 <section class="px-6 py-24" aria-labelledby="home-v3-trust">
   <div class="mx-auto max-w-[1228px]">
     <div class="mx-auto mb-12 max-w-[470px] text-center">
@@ -115,7 +114,7 @@ const officeProjects = [
     </div>
     <div class="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
       <a href="/contact-pages/contact-v1" class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
-        <img src="/assets/img/688bbda917c91ae1c476a15e_neutral-toned-room-archipro-webflow-template.jpg" alt="Neutral-toned contemporary interior" width="1424" height="796" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+        <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" height="796" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-neutral-800/90 via-neutral-800/35 to-transparent"></span>
         <span class="relative z-10">
           <h3 class="mb-5 max-w-[512px] text-3xl font-medium leading-[1.15] tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
@@ -146,7 +145,7 @@ const officeProjects = [
   </div>
 </section>
 
-{/* Source Home V3: the same three verified social cards as Contact V2. */}
+{/* Social cards, shared with Contact V2 */}
 <section class="overflow-hidden px-6 py-24" aria-labelledby="home-v3-follow">
   <div class="mx-auto grid max-w-[1228px] items-center gap-8 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,1fr)] lg:gap-14">
     <div>
@@ -156,7 +155,7 @@ const officeProjects = [
       </p>
       <a href="https://www.instagram.com/archipro" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full bg-brand-primary px-6 py-3 text-base font-medium text-neutral-100 hover:bg-neutral-800">@archipro</a>
     </div>
-    <SourceSocialSlider />
+    <SocialSlider />
   </div>
 </section>
 

@@ -1,5 +1,5 @@
 ---
-/** Shared CMS detail layout aligned to original blog-posts/[slug].html pages. */
+/** Blog post detail page. */
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
@@ -7,6 +7,7 @@ import RichText from "@/components/sections/RichText.astro";
 import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
 import Badge from "@/components/site/Badge.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
+import Img from "@/components/site/Img.astro";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("posts");
@@ -25,25 +26,25 @@ const { Content } = await render(post);
 
 const authors = {
   "12-design-tricks-for-picking-the-perfect-home-color-palette": {
-    slug: "john-carter", avatar: "6883f14e8186959d7311f9fe_john-carter-avatar-archipro-webflow-template.png",
+    slug: "john-carter", avatar: "john-carter-avatar.webp",
   },
   "25-color-trends-designers-cant-wait-to-see-in-2026": {
-    slug: "john-carter", avatar: "6883f14e8186959d7311f9fe_john-carter-avatar-archipro-webflow-template.png",
+    slug: "john-carter", avatar: "john-carter-avatar.webp",
   },
   "clever-diy-home-improvements-you-can-easily-do-anytime": {
-    slug: "andy-smith", avatar: "6883f0969ed1f80d9fa7c95d_andy-smith-avatar-archipro-webflow-template.png",
+    slug: "andy-smith", avatar: "andy-smith-avatar.webp",
   },
   "15-mind-blowing-floor-designs-to-make-your-home-look-great": {
-    slug: "maya-collins", avatar: "6883ef2c4d80b2d747e7a0fe_maya-collins-avatar-archipro-webflow-template.png",
+    slug: "maya-collins", avatar: "maya-collins-avatar.webp",
   },
   "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide": {
-    slug: "lilly-woods", avatar: "6883f0c64e63a9b69a4da066_lilly-woods-avatar-archipro-webflow-template.png",
+    slug: "lilly-woods", avatar: "lilly-woods-avatar.webp",
   },
   "front-door-design-ideas-6-great-concepts-for-your-home": {
-    slug: "sophie-moore", avatar: "6883f12012eb39451cd476d6_sophie-moore-avatar-archipro-webflow-template.png",
+    slug: "sophie-moore", avatar: "sophie-moore-avatar.webp",
   },
   "front-door-design-ideas-6-great-concepts-for-your-home-copy": {
-    slug: "sophie-moore", avatar: "6883f12012eb39451cd476d6_sophie-moore-avatar-archipro-webflow-template.png",
+    slug: "sophie-moore", avatar: "sophie-moore-avatar.webp",
   },
 } satisfies Record<string, { slug: string; avatar: string }>;
 
@@ -94,7 +95,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         {authorInfo && author && (
           <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-neutral-200 px-6 py-5">
             <a href={"/team/" + authorInfo.slug} class="flex min-w-0 items-center gap-3">
-              <img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-full object-cover" loading="lazy" />
+              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-full object-cover" loading="lazy" />
               <span>
                 <span class="block text-sm font-medium text-neutral-800">{author.name}</span>
                 <span class="block text-xs text-neutral-600">{author.role}</span>
@@ -110,7 +111,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         )}
       </div>
       {heroImage && (
-        <img src={heroImage} alt={title} width="580" height="558" loading="eager" class="aspect-[580/558] w-full rounded-3xl object-cover" />
+        <Img src={heroImage} alt={title} width="580" height="558" loading="eager" class="aspect-[580/558] w-full rounded-3xl object-cover" />
       )}
     </div>
   </section>
@@ -140,7 +141,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
           <a href={"/blog-posts/" + item.id} class="group block min-w-0">
             {item.data.heroImage && (
               <div class="mb-5 aspect-[1.25/1] overflow-hidden rounded-3xl bg-neutral-200">
-                <img src={item.data.heroImage} alt={item.data.title} width="580" height="452" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <Img src={item.data.heroImage} alt={item.data.title} width="580" height="452" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
             )}
             <div class="mb-3 flex flex-wrap items-center gap-3 text-sm text-neutral-600">

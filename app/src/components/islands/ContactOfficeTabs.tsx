@@ -4,22 +4,22 @@ const offices = [
   {
     id: "new-york", city: "New York", name: "New York, NY",
     email: "newyork@archipro.com", phone: "(456) 789 - 123",
-    image: "/assets/img/6890de8cf77ab5a2a50f1826_new-york-ny-thumbnail-archipro-webflow-template.jpg",
+    image: "/assets/img/new-york-ny-thumbnail.webp",
   },
   {
     id: "ottawa", city: "Ottawa", name: "Ottawa, CA",
     email: "ottawa@archipro.com", phone: "(456) 789 - 123",
-    image: "/assets/img/6890de8c18b6c782b80bb6f1_ottawa-ca-thumbnail-archipro-webflow-template.jpg",
+    image: "/assets/img/ottawa-ca-thumbnail.webp",
   },
   {
     id: "amsterdam", city: "Amsterdam", name: "Amsterdam, NL",
     email: "amsterdam@archipro.com", phone: "(456) 789 - 123",
-    image: "/assets/img/6890de8ccfd27e3771025405_amsterdam-nl-thumbnail-archipro-webflow-template.jpg",
+    image: "/assets/img/amsterdam-nl-thumbnail.webp",
   },
   {
     id: "london", city: "London", name: "London, UK",
     email: "london@archipro.com", phone: "(456) 789 - 123",
-    image: "/assets/img/6890de8c179c56edf965857a_london-uk-thumbnail-archipro-webflow-template.jpg",
+    image: "/assets/img/london-uk-thumbnail.webp",
   },
 ];
 

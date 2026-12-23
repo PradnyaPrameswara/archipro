@@ -1,10 +1,11 @@
 ---
-/** Contact V1 rebuilt from contact-pages/contact-v1.html. */
+/** Contact V1. */
 import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import OfficeLocations from "@/components/islands/OfficeLocations";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import SiteButton from "@/components/site/SiteButton.astro";
+import Img from "@/components/site/Img.astro";
 
 const description =
   "Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.";
@@ -19,10 +20,10 @@ const faqs = [
 ];
 
 const gallery = [
-  "/assets/img/6890c4e82ae78e79eb36f57e_our-work-gallery-v2-archipro-webflow-template.png",
-  "/assets/img/6890c4e748959810d151280e_our-work-gallery-v1-archipro-webflow-template.png",
-  "/assets/img/6890c4e7f9f8eddbe1e5cc09_our-work-gallery-v3-archipro-webflow-template.png",
-  "/assets/img/6890c4e8e6da5a01d347d511_our-work-gallery-v4-archipro-webflow-template.png",
+  "/assets/img/our-work-gallery-v2.webp",
+  "/assets/img/our-work-gallery-v1.webp",
+  "/assets/img/our-work-gallery-v3.webp",
+  "/assets/img/our-work-gallery-v4.webp",
 ];
 ---
 
@@ -39,8 +40,8 @@ const gallery = [
         <ContactForm client:visible />
       </div>
       <div class="relative min-h-[470px] overflow-hidden rounded-3xl bg-neutral-200 lg:min-h-[730px]">
-        <img
-          src="/assets/img/6890c4e864be09da847d095d_slider-image-v1-archipro-webflow-template.png"
+        <Img
+          src="/assets/img/slider-image-v1.webp"
           alt="Warm interior seating with a curved sofa and modern furniture"
           width="940"
           height="1230"
@@ -94,10 +95,10 @@ const gallery = [
         </div>
       </div>
       <div class="relative mt-10 grid grid-cols-2 gap-4 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
-        <img src={gallery[0]} alt="Archipro studio gallery" width="888" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:left-0 lg:top-[100px] lg:max-w-[296px]" />
-        <img src={gallery[1]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:bottom-0 lg:left-[40px] lg:max-w-[202px]" />
-        <img src={gallery[2]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-[40px] lg:top-0 lg:max-w-[202px]" />
-        <img src={gallery[3]} alt="Archipro studio gallery" width="636" height="822" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-0 lg:bottom-[60px] lg:max-w-[212px]" />
+        <Img src={gallery[0]} alt="Archipro studio gallery" width="888" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:left-0 lg:top-[100px] lg:max-w-[296px]" />
+        <Img src={gallery[1]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:bottom-0 lg:left-[40px] lg:max-w-[202px]" />
+        <Img src={gallery[2]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-[40px] lg:top-0 lg:max-w-[202px]" />
+        <Img src={gallery[3]} alt="Archipro studio gallery" width="636" height="822" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-0 lg:bottom-[60px] lg:max-w-[212px]" />
       </div>
     </div>
   </section>

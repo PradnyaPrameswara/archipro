@@ -1,9 +1,7 @@
 ---
 /**
- * HomeV2 composition — mirrors home-pages/home-v2.html section order:
- * hero (split layout) → Inside the firm → Selected works →
- * From concept to completion → quote CTA → process tabs →
- * testimonials ("Trusted by 10k+ happy clients worldwide") → latest articles.
+ * HomeV2: split hero, studio teaser, selected works, services slider, quote
+ * call to action, process tabs, testimonials, latest articles.
  */
 import SiteButton from "@/components/site/SiteButton.astro";
 import Slider from "@/components/site/Slider.astro";
@@ -11,27 +9,28 @@ import SectionHeader from "@/components/sections/SectionHeader.astro";
 import PostsGrid from "@/components/sections/PostsGrid.astro";
 import HomeV2Testimonials from "@/components/sections/HomeV2Testimonials.astro";
 import ProcessTabs from "@/components/sections/ProcessTabs.astro";
+import Img from "@/components/site/Img.astro";
 
 
 const capsules = [
-  { src: "/assets/img/688a8f736ba3faadf02781f4_minimalist-bedroom-hero-archipro-webflow-template.png", alt: "Minimalist bedroom", offset: "mt-[68px]" },
-  { src: "/assets/img/688a8f73c7632f2e0ff7b0b3_modern-living-room-hero-archipro-webflow-template.png", alt: "Modern living room", offset: "mt-0" },
-  { src: "/assets/img/688a8f734866d06a9c67bd1d_wooden-dining-table-hero-archipro-webflow-template.png", alt: "Wooden dining table", offset: "mt-[125px]" },
-  { src: "/assets/img/688a8f7371c3c0dcf19aa5a7_minimalist-bathroom-hero-archipro-webflow-template.png", alt: "Minimalist bathroom", offset: "mt-[66px]" },
+  { src: "/assets/img/minimalist-bedroom-hero.webp", alt: "Minimalist bedroom", offset: "mt-[68px]" },
+  { src: "/assets/img/modern-living-room-hero.webp", alt: "Modern living room", offset: "mt-0" },
+  { src: "/assets/img/wooden-dining-table-hero.webp", alt: "Wooden dining table", offset: "mt-[125px]" },
+  { src: "/assets/img/minimalist-bathroom-hero.webp", alt: "Minimalist bathroom", offset: "mt-[66px]" },
 ];
 
-const studioImage = "/assets/img/688a93b259161daf15717fec_cozy-seating-area-archipro-webflow-template.png";
+const studioImage = "/assets/img/cozy-seating-area.webp";
 
 const selectedProjects = [
-  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "69320cff5d1a2607af7c41d7_house-architecture-design-v1-featured-image-archipro-webflow-template.jpg" },
-  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "69320d1b06f609b186057063_house-architecture-design-v2-featured-image-archipro-webflow-template.jpg" },
+  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
+  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v2-featured-image.webp" },
 ];
 
-const sourceServices = [
-  { title: "Exterior design", image: "688a9eec0d0ee3ae45ae0fee_exterior-design-default-archipro-webflow-template.png" },
-  { title: "Decoration", image: "688a9eec7e977e290017bd94_decoration-default-archipro-webflow-template.png" },
-  { title: "Construction", image: "688a9eec66950241e75c1b2c_construction-default-archipro-webflow-template.png" },
-  { title: "Interior design", image: "688a9eec9cc56e22f468af13_interior-design-default-archipro-webflow-template.png" },
+const services = [
+  { title: "Exterior design", image: "exterior-design-default.webp" },
+  { title: "Decoration", image: "decoration-default.webp" },
+  { title: "Construction", image: "construction-default.webp" },
+  { title: "Interior design", image: "interior-design-default.webp" },
 ];
 
 const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
@@ -39,13 +38,13 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
 const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum.";
 ---
 
-{/* Original Home V2 hero: four staggered image capsules beside the introduction. */}
+{/* Hero: four staggered images beside the introduction. */}
 <section class="px-6 pt-28 pb-20 sm:pt-40 lg:pb-28">
   <div class="mx-auto grid max-w-[1228px] items-center gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
     <div class="order-2 grid grid-cols-4 items-start gap-2 overflow-hidden sm:gap-4 lg:order-1" aria-label="Four featured interior spaces">
       {capsules.map((capsule) => (
         <div class:list={["min-w-0 overflow-hidden rounded-full bg-neutral-200", capsule.offset]}>
-          <img
+          <Img
             src={capsule.src}
             alt={capsule.alt}
             width="360"
@@ -81,7 +80,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
     </p>
     <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
   </div>
-  <img
+  <Img
     src={studioImage}
     alt="Warmly furnished studio seating area"
     width="1680"
@@ -91,7 +90,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
   />
 </section>
 
-{/* Source Home V2 contains exactly two full-width featured project rows. */}
+{/* Two full-width featured projects */}
 <section class="px-6 py-24">
   <div class="mx-auto max-w-[1228px]">
     <div class="mx-auto mb-12 max-w-[426px] text-center">
@@ -116,7 +115,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
             <p class="max-w-[420px] leading-[1.6] text-neutral-600">{portfolioIntro}</p>
           </div>
           <div class:list={["relative aspect-[702/364] min-w-0 overflow-hidden rounded-3xl bg-neutral-200", index % 2 === 1 && "lg:order-1"]}>
-            <img src={"/assets/img/" + project.image} alt={project.title} width="702" height="364" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <Img src={"/assets/img/" + project.image} alt={project.title} width="702" height="364" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span aria-hidden="true" class="absolute right-6 bottom-6 flex size-12 items-center justify-center rounded-full bg-neutral-100 text-xl leading-none text-neutral-800">−</span>
           </div>
         </a>
@@ -128,7 +127,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
   </div>
 </section>
 
-{/* Source Home V2 services: four photographed slider cards, not the generic six-card list. */}
+{/* Services: four photographed slider cards */}
 <section class="overflow-hidden px-6 py-24">
   <div class="mx-auto grid max-w-[1228px] items-start gap-8 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1fr)] lg:gap-14">
     <div>
@@ -137,9 +136,9 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
       <SiteButton href="/service-pages/services" label="Browse all services" />
     </div>
     <Slider label="Browse architecture design services">
-      {sourceServices.map((service) => (
+      {services.map((service) => (
         <a href="/service-pages/services" class="group block w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-brand-secondary-200 text-neutral-800 no-underline">
-          <img src={"/assets/img/" + service.image} alt={service.title} width="448" height="624" loading="lazy" class="aspect-[448/624] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+          <Img src={"/assets/img/" + service.image} alt={service.title} width="448" height="624" loading="lazy" class="aspect-[448/624] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
           <div class="p-6">
             <h3 class="mb-3 text-2xl font-medium tracking-tightest">{service.title}</h3>
             <p class="leading-[1.55] text-neutral-600">{serviceIntro}</p>
@@ -150,10 +149,10 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
   </div>
 </section>
 
-{/* Original Home V2 background-photo CTA instead of a blank solid-color card. */}
+{/* Photo-backed quote call to action */}
 <section class="relative isolate overflow-hidden bg-neutral-800 px-6 py-28 sm:py-52" aria-labelledby="home-v2-quote">
-  <img
-    src="/assets/img/688aa7b404595ae5e675ddd1_modern-living-room-with-neutral-furniture-archipro-webflow-template.jpg"
+  <Img
+    src="/assets/img/modern-living-room-with-neutral-furniture.webp"
     alt=""
     width="2800"
     height="1340"

@@ -1,34 +1,36 @@
 ---
-/** Four source Home V2 image testimonials and their keyboard-operable tabs. */
+/** Four photo testimonials with keyboard-operable tabs. */
+import Img from "@/components/site/Img.astro";
+
 const testimonials = [
   {
     author: "John Carter",
     city: "New York, NY",
     quote: "From concept to build, every step was smooth and thoughtful.",
-    image: "688b7f7f418671842860c671_minimalist-sofa-and-wooden-tables-in-cozy-workspace-archipro-webflow-template.jpg",
+    image: "minimalist-sofa-and-wooden-tables-in-cozy-workspace.webp",
   },
   {
     author: "Sophie Moore",
     city: "San Francisco, CA",
     quote: "Every phase—from vision to execution—was handled with precision and care.",
-    image: "688b7f7f791f6a07788377f6_cozy-modern-bedroom-archipro-webflow-template.jpg",
+    image: "cozy-modern-bedroom.webp",
   },
   {
     author: "Matt Cannon",
     city: "Amsterdam, NL",
     quote: "They turned our vision into reality with clarity, care, and a flawless execution.",
-    image: "688b7f7f379d69d8ed4f0844_minimalist-home-office-archipro-webflow-template.jpg",
+    image: "minimalist-home-office.webp",
   },
   {
     author: "Lilly Woods",
     city: "London, UK",
     quote: "They handled everything with care, from the first sketch to the final detail.",
-    image: "688b7f7f20cad57262c1485a_cozy-beige-living-room-archipro-webflow-template.jpg",
+    image: "cozy-beige-living-room.webp",
   },
 ];
 ---
 
-<section class="overflow-hidden px-6 py-24" aria-labelledby="home-v2-client-reviews" data-source-reviews>
+<section class="overflow-hidden px-6 py-24" aria-labelledby="home-v2-client-reviews" data-reviews>
   <div class="mx-auto max-w-[1228px]">
     <div class="mx-auto mb-10 max-w-[470px] text-center">
       <h2 id="home-v2-client-reviews" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
@@ -60,7 +62,7 @@ const testimonials = [
         hidden={index !== 0}
         class="relative h-[400px] overflow-hidden rounded-3xl bg-neutral-800 sm:h-[500px] lg:h-[590px]"
       >
-        <img
+        <Img
           src={"/assets/img/" + item.image}
           alt={`Archipro project for ${item.author}`}
           width="2800"
@@ -79,7 +81,7 @@ const testimonials = [
 </section>
 
 <script>
-  document.querySelectorAll("[data-source-reviews]").forEach((root) => {
+  document.querySelectorAll("[data-reviews]").forEach((root) => {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-review-tab]")];
 
     function activate(index: number) {

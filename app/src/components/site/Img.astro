@@ -1,0 +1,44 @@
+---
+/**
+ * Img: a plain `<img>` that adds `srcset` when a 960px WebP variant
+ * (`name-960.webp`) sits next to the original in public/. The height comes
+ * from the file: with `sizes="auto"` browsers lay the image out from the
+ * declared ratio, so a wrong one shifts the page.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { imageMetadata } from "astro/assets/utils";
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"img"> {
+  src: string;
+  alt: string;
+}
+
+const { src, alt, loading = "lazy", ...rest } = Astro.props;
+
+const publicDirectory = join(process.cwd(), "public");
+
+const small = src.replace(/\.webp$/, "-960.webp");
+
+async function webpAttributes() {
+  const { width, height } = await imageMetadata(readFileSync(join(publicDirectory, src)), src);
+
+  const displayWidth = Number(rest.width ?? width);
+
+  const size = { width: displayWidth, height: Math.round((displayWidth * height) / width) };
+
+  if (!existsSync(join(publicDirectory, small))) return size;
+
+  return {
+    ...size,
+    srcset: `${small} 960w, ${src} ${width}w`,
+    sizes: loading === "lazy" ? "auto, 100vw" : "100vw",
+  };
+}
+
+// One object: Astro writes duplicate attributes when two spreads overlap.
+const attributes = small === src ? rest : { ...rest, ...(await webpAttributes()) };
+---
+
+<img src={src} alt={alt} loading={loading} decoding="async" {...attributes} />

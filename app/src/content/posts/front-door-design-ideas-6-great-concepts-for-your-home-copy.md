@@ -3,7 +3,7 @@ title: "Front door design ideas: 6 great concepts for your home"
 excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum justo et aliquam purus dictum."
 date: "Dec 3, 2025"
 category: "Construction"
-heroImage: "/assets/img/6883f7a4f0e6d9749c037ad9_6-front-door-design-ideas-1-1-archipro-webflow-template.jpg"
+heroImage: "/assets/img/6-front-door-design-ideas-1-1.webp"
 ---
 
 ## Why regular wood maintenance matters
@@ -21,7 +21,7 @@ Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttit
 
 Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
 
-![Blog Caption Archipro Webflow Template | BRIX Template](/assets/img/6883f7e87e8cd68bd6b40e69_blog-caption-archipro-webflow-template.jpg)
+![Round wooden dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
 
 Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et magna.
 

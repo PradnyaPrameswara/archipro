@@ -1,7 +1,7 @@
 # app/AGENTS.md
 
 > **Read the repository-root `../AGENTS.md` first — it is mandatory and
-> governs all work in this repo** (migration rules, no `useEffect`, no Radix,
+> governs all work in this repo** (no `useEffect`, no Radix,
 > no legacy code, quality gates). This file only adds Astro-specific notes.
 
 

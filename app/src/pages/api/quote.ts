@@ -1,8 +1,6 @@
 /**
- * POST /api/quote — landing-pages/request-a-quote (QuoteForm island).
- * Contact fields + project-type radio + budget checkboxes, as in the raw
- * form. Validates the required identity fields and acknowledges; wire a
- * real mail/CRM integration at deploy time (guide 2.6).
+ * POST /api/quote: validates the QuoteForm fields and forwards them to the
+ * configured webhook.
  */
 import type { APIRoute } from "astro";
 import { z } from "astro/zod";

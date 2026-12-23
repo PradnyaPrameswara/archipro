@@ -1,20 +1,11 @@
-# Archipro — Astro rewrite
+# Archipro
 
-The production candidate is in **app/**. The repository root still contains
-the **original Webflow HTML export** and **reference/** materials for
-side-by-side visual comparisons. The root HTML files are **not** the Astro
-application or its deployment entrypoint.
+Website for an architecture studio, built with:
 
-## Stack
-
-- Astro 7 with TypeScript, React 19 islands, and the Astro Node adapter
+- Astro 7 and TypeScript, with the Astro Node adapter for the form endpoints
+- React 19 islands for forms, tabs, accordion and lightbox
 - Tailwind CSS 4
-- shadcn/ui components built on Base UI (**no Radix**)
-- Native CSS animations and small browser scripts where React is unnecessary
-
-No new features should depend on Webflow JavaScript, jQuery, GSAP, or React
-`useEffect`. Names inherited from original image assets are not runtime
-dependencies.
+- shadcn/ui components built on Base UI (no Radix)
 
 ## Run and verify
 
@@ -22,32 +13,31 @@ Use Node 22.12 or newer, from the `app/` directory:
 
 ```sh
 npm ci
-npm run typecheck
-npm run lint
-npm run build
-npm run check:rewrite -- --require-build
 npm run dev
 ```
 
-For the standalone Node deployment, build and then start
-`node dist/server/entry.mjs` from `app/`. Do **not** publish the root
-`index.html` or root page folders as the rewritten site.
+Before opening a pull request:
 
-## Migration completion gate
+```sh
+npm run typecheck
+npm run lint
+npm run build
+npm run check:site -- --require-build
+npm run test:forms
+```
 
-The rewrite is **not yet certified visually equivalent** to the original
-Webflow export. Compare all actual page routes against their references at
-the source breakpoints, including navigation, forms, animation, keyboard use,
-reduced motion, and responsive imagery.
+To serve the production build, run `node dist/server/entry.mjs` from `app/`.
 
-Contact, quote, and subscribe endpoints forward submissions to the webhook
-configured through `FORM_WEBHOOK_URL` and answer 503 until it is set; see
-`docs/form-delivery.md`.
+## Images
 
-Remove the original export only in a separate final PR **after** route,
-content, asset, interaction, and visual parity have been verified with
-documented evidence. Until then it remains read-only; see ../AGENTS.md.
+Photographs live in `public/assets/img` as WebP. Render them with
+`src/components/site/Img.astro`. When a `name-960.webp` file sits next to
+`name.webp`, the component adds it to `srcset` for small screens.
+`npm run check:site` fails on missing files, unused files and PNG or JPEG
+photographs. The only PNG is `apple-touch-icon.png`, which iOS requires.
 
-The runtime guard in `scripts/check-rewrite-runtime.mjs` deliberately checks
-`app/src`, `app/public`, and built Astro output. It does not mistake
-read-only source references for production runtime dependencies.
+## Forms
+
+The contact, quote and newsletter endpoints forward submissions to the webhook
+in `FORM_WEBHOOK_URL` and answer 503 until it is set. See
+`docs/form-delivery.md`. Launch steps are in `docs/release-readiness.md`.

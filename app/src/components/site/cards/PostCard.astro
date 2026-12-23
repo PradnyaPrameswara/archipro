@@ -1,12 +1,11 @@
 ---
 /**
- * PostCard — blog grid card (guide 2.7).
- * Source: reference/components/badge.html (w-dyn-item card).
- * Image (452px tall, zoom on hover) + CircleButton overlay bottom-right,
- * then title (display-6), badge + date row.
+ * PostCard: image with a hover zoom and overlaid CircleButton, then title,
+ * category badge and date.
  */
 import Badge from "@/components/site/Badge.astro";
 import CircleButton from "@/components/site/CircleButton.astro";
+import Img from "@/components/site/Img.astro";
 
 interface Props {
   href: string;
@@ -28,7 +27,7 @@ const { href, title, category, date, imageSrc, imageAlt = "", class: className }
   <div class="relative mb-6 h-[452px] overflow-hidden rounded-3xl max-lg:h-[320px]">
     {
       imageSrc ? (
-        <img
+        <Img
           src={imageSrc}
           alt={imageAlt}
           loading="lazy"

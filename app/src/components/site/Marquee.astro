@@ -1,22 +1,15 @@
 ---
 /**
- * Marquee — Webflow `.marquee---*` strips (guide 2.12).
- * Source: reference/components/marquee.html (+ marquee-script.html).
- * The raw site animates `.marquee-scroll-item` with an inline GSAP script;
- * migrated to the pure-CSS `marquee` keyframes (global.css). The track is
- * duplicated in markup (second copy aria-hidden) so translateX(-50%) loops
- * seamlessly. Honors prefers-reduced-motion via the global guard.
+ * Marquee: CSS keyframes from global.css. The track is duplicated in markup
+ * (second copy aria-hidden) so translateX(-50%) loops seamlessly. The global
+ * reduced-motion rule stops it.
  */
 interface Props {
-  /** seconds per loop — match the raw page's px/s feel (default 30) */
+  /** seconds per loop (default 30) */
   duration?: number;
-  /** pause the loop on hover (testimonial marquees in the raw site) */
+  /** pause the loop on hover */
   pauseOnHover?: boolean;
-  /**
-   * Number of identical item groups inside the track. The Webflow source
-   * repeats its logo strip four times; matching that count keeps the
-   * DOM structure and loop width faithful to the original.
-   */
+  /** Number of identical item groups inside the track. */
   copies?: number;
   class?: string;
 }
