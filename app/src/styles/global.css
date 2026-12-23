@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter-tight";
@@ -36,7 +36,6 @@
   --system-red: #fe566b;
   --system-blue: #64a7ff;
 
-  /* ShadCN semantic tokens mapped onto the Webflow palette */
   /* ShadCN semantic tokens mapped 1:1 onto the Webflow Archipro palette */
   --background: var(--neutral-100);
   --foreground: var(--neutral-800);
@@ -126,9 +125,8 @@
 
   --breakpoint-container: 1228px;
 
-  /* Animations migrated from Webflow IX2/GSAP (MIGRATION-GUIDE 2.12â€“2.15) */
+  /* Animations migrated from Webflow IX2/GSAP (MIGRATION-GUIDE 2.12–2.15) */
   --animate-marquee: marquee 30s linear infinite;
-  --animate-reveal-up: reveal-up 0.6s cubic-bezier(0.4, 0, 0.2, 1) both;
 
   @keyframes marquee {
     to {
@@ -136,12 +134,6 @@
     }
   }
 
-  @keyframes reveal-up {
-    from {
-      opacity: 0;
-      transform: translateY(1em);
-    }
-  }
   --font-heading: var(--font-sans);
 
   --color-sidebar-ring: var(--sidebar-ring);
@@ -189,23 +181,6 @@
   }
 }
 
-/* Parallax background layer (guide 2.15) — CSS scroll-driven, static fallback */
-@utility parallax-layer {
-  @supports (animation-timeline: scroll()) {
-    animation: parallax-drift linear both;
-    animation-timeline: scroll();
-  }
-}
-
-@keyframes parallax-drift {
-  from {
-    transform: translateY(-8%);
-  }
-  to {
-    transform: translateY(8%);
-  }
-}
-
 /* Respect reduced motion for every migrated animation */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -234,10 +209,6 @@
     @apply font-sans;
   }
 }
-
-/*
- ---break---
- */
 
 .dark {
   --background: oklch(0.145 0 0);

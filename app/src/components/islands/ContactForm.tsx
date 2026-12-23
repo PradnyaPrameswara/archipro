@@ -3,8 +3,9 @@
  * Fields from the raw export: First Name, Last Name, Email, Phone,
  * Service (select), Message. Success/error = w-form-done / w-form-fail.
  */
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -32,7 +33,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" }) {
   const [status, setStatus] = useState<Status>("idle");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     setStatus("submitting");
@@ -121,13 +122,9 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
         <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project..." className="min-h-32 w-full rounded-3xl border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
       </div>
       <div className="sm:col-span-2">
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="cursor-pointer rounded-full border border-brand-primary bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 shadow-[0_4px_8px_#4d91e11a] transition-transform duration-300 hover:scale-[0.98] disabled:opacity-60"
-        >
+        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"} className="shadow-[0_4px_8px_#4d91e11a]">
           {status === "submitting" ? "Please wait..." : "Send message"}
-        </button>
+        </Button>
         {status === "error" && (
           <p className="mt-3 text-sm text-system-red" role="alert">
             Your message could not be sent. Please try again later.

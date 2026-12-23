@@ -21,22 +21,12 @@ const { project } = Astro.props;
 
 const { title, description, heroImage, gallery, category, location, completed } = project.data;
 
-const [aboutRaw, executionBody] = (project.body ?? "").split("## Project execution");
+// Astro has already rendered the Markdown body; split it at the second source heading.
+const [aboutHtml = "", executionHtml = ""] = (project.rendered?.html ?? "")
+  .replace(/<h2[^>]*>About the project<\/h2>/, "")
+  .split(/<h2[^>]*>Project execution<\/h2>/);
 
-const aboutBody = (aboutRaw ?? "").replace(/^##\s+About the project\s*/, "");
-
-function renderBody(markdown) {
-  return (markdown ?? "")
-    .split(/\n\s*\n/)
-    .map((block) => {
-      const heading = block.match(/^##\s+(.+)$/);
-
-      if (heading) return `<h2>${heading[1]}</h2>`;
-
-      return `<p>${block.replace(/\n/g, " ")}</p>`;
-    })
-    .join("");
-}
+const proseClass = "[&_p]:mb-5 [&_p]:text-base [&_p]:leading-[1.7] [&_p]:text-neutral-600";
 
 const projectOrder = [
   "house-architecture-design-in-los-angeles-ca",
@@ -94,7 +84,7 @@ const contentGallery = gallery.slice(1, 4);
         <h2 id="about-project" class="mb-6 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">
           About the project
         </h2>
-        <div class="prose-paragraphs" set:html={renderBody(aboutBody)} />
+        <div class={proseClass} set:html={aboutHtml} />
       </div>
       {contentGallery[0] && (
         <img
@@ -115,7 +105,7 @@ const contentGallery = gallery.slice(1, 4);
         <h2 id="project-execution" class="mb-6 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">
           Project execution
         </h2>
-        <div class="prose-paragraphs" set:html={renderBody(executionBody)} />
+        <div class={proseClass} set:html={executionHtml} />
       </div>
       <div class="mt-12 grid gap-5 sm:grid-cols-2">
         {contentGallery.slice(1, 3).map((image, index) => (
@@ -166,21 +156,3 @@ const contentGallery = gallery.slice(1, 4);
     </div>
   </section>
 </Base>
-
-<style>
-  .prose-paragraphs :global(h2) {
-    margin-bottom: 1.5rem;
-    font-size: 1.875rem;
-    line-height: 1.2;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: #121212;
-  }
-
-  .prose-paragraphs :global(p) {
-    margin-bottom: 1.25rem;
-    font-size: 1rem;
-    line-height: 1.7;
-    color: #717171;
-  }
-</style>

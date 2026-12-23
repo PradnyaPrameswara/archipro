@@ -22,7 +22,7 @@ Use Node 22.12 or newer, from the `app/` directory:
 
 ```sh
 npm ci
-npm run build:lint-plugin
+npm run typecheck
 npm run lint
 npm run build
 npm run check:rewrite -- --require-build
@@ -40,9 +40,9 @@ Webflow export. Compare all actual page routes against their references at
 the source breakpoints, including navigation, forms, animation, keyboard use,
 reduced motion, and responsive imagery.
 
-Some detail pages still have abbreviated content; some sections still have
-image placeholders. Contact, quote, and subscribe endpoints currently
-validate and acknowledge submissions but do not connect to external delivery.
+Contact, quote, and subscribe endpoints forward submissions to the webhook
+configured through `FORM_WEBHOOK_URL` and answer 503 until it is set; see
+`docs/form-delivery.md`.
 
 Remove the original export only in a separate final PR **after** route,
 content, asset, interaction, and visual parity have been verified with

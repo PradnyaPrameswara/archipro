@@ -4,9 +4,13 @@
  * Webflow `w-form-done`/`w-form-fail` blocks → React state set in onSubmit.
  * Posts to the SSR endpoint, which requires a configured downstream receiver.
  */
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 
 import { Check } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -21,7 +25,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
 
   const newsletter = variant === "newsletter";
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -54,33 +58,31 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full" noValidate={false}>
+    <form onSubmit={handleSubmit} className="w-full">
       <input name="website" type="text" autoComplete="off" tabIndex={-1} aria-hidden="true" className="sr-only" />
       <div className={hero ? "flex flex-col items-start gap-3 sm:relative sm:flex-row sm:items-center" : "relative flex items-center"}>
-        <input
+        <Input
           type="email"
           name="Email"
           required
           maxLength={256}
           placeholder="Enter your email"
           aria-label="Email address"
-          className={hero
-            ? "h-12 w-full rounded-full border border-white bg-white px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none sm:h-14 sm:pr-40"
-            : newsletter
-              ? "h-14 w-full rounded-full border border-neutral-300 bg-white pr-32 pl-6 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none"
-              : "h-14 w-full rounded-full border border-neutral-100 bg-neutral-100 pr-32 pl-6 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none"
-          }
+          className={cn(
+            "h-14 rounded-full border-neutral-100 bg-neutral-100 pr-32 pl-6 text-neutral-800 placeholder:text-neutral-500 md:text-base",
+            newsletter && "border-neutral-300",
+            hero && "h-12 px-5 sm:h-14 sm:pr-40",
+          )}
         />
-        <button
+        <Button
           type="submit"
+          variant="brand"
+          size="pill-sm"
           disabled={status === "submitting"}
-          className={hero
-            ? "inline-flex cursor-pointer rounded-full border border-brand-primary bg-brand-primary px-6 py-2.5 text-base font-medium text-neutral-100 transition-transform duration-300 hover:scale-[0.98] disabled:opacity-60 sm:absolute sm:right-1.5"
-            : "absolute right-1.5 cursor-pointer rounded-full border border-brand-primary bg-brand-primary px-6 py-2.5 text-base font-medium text-neutral-100 transition-transform duration-300 hover:scale-[0.98] disabled:opacity-60"
-          }
+          className={hero ? "sm:absolute sm:right-1.5" : "absolute right-1.5"}
         >
           {status === "submitting" ? "Please wait..." : hero ? "Get in touch" : "Subscribe"}
-        </button>
+        </Button>
       </div>
       {status === "error" && (
         <p className="mt-3 text-sm text-system-red" role="alert">

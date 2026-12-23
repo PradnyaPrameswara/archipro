@@ -5,7 +5,7 @@
  * integration at deploy time (guide 2.6).
  */
 import type { APIRoute } from "astro";
-import { z } from "astro:content";
+import { z } from "astro/zod";
 
 import { EMAIL_RE, badRequest, methodNotAllowed, ok, parseJson } from "@/lib/forms";
 import { deliverForm } from "@/server/form-delivery";

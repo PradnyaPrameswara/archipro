@@ -5,7 +5,7 @@
  * state — swap the fetch URL for a form backend (Formspree etc.) at deploy.
  * Bodies are parsed with zod schemas at the I/O boundary (see endpoints).
  */
-import type { z } from "astro:content";
+import type { z } from "astro/zod";
 
 /** Concrete JSON payload shape for endpoint responses. */
 type JsonPayload = Record<string, string | number | boolean>;

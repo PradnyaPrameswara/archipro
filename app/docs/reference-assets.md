@@ -12,9 +12,7 @@ downloads the specifically identified Home V1/V2 hero and studio imagery, the fo
 original Webflow asset host and allowed image types. Files are committed under
 `app/public/assets/` and served locally, without runtime CDN requests.
 
-The PR branch's GitHub Actions workflow runs the import and attempts to
-commit image binaries. If permissions prevent that commit, run the importer
-locally and commit those files. Verify the binary files exist in the PR before
+Run the importer locally and commit the downloaded files. Verify the binary files exist in the PR before
 switching any page to use them. This is only the first image-restoration pass:
 it does not claim parity for the full source export.
 

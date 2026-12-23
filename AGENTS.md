@@ -124,22 +124,21 @@ cd app
 npm run dev                 # Astro dev server (use `astro dev --background` for agents)
 npm run build               # production build → app/dist/{client,server}
 node dist/server/entry.mjs  # serve the production build (pages + /api/*)
-npm run lint                # oxlint + vendored anti-slop rules
+npm run typecheck           # astro check (strict TypeScript for .astro/.ts/.tsx)
+npm run lint                # bundles the vendored anti-slop plugin, then runs oxlint
 npm run build:lint-plugin   # re-bundle anti-slop plugin after editing vendored rules
 ```
 
 ## Quality gates — run before calling any task done
 
 1. `npm run lint` — 0 errors (anti-slop rules included).
-2. `npm run build` — passes with no type errors.
+2. `npm run typecheck` — 0 errors (`astro build` strips types without checking
+   them), and `npm run build` passes.
 3. Visual parity: compare the built page against the corresponding raw
    Webflow HTML (use the Playwright MCP to screenshot both and diff).
 4. `antislop-ui` review for any new UI; no generic AI-slop patterns.
-5. No `useEffect`, no `@radix-ui/*`, no Webflow runtime JS — grep to prove it:
-
-```powershell
-Select-String -Path app\src\**\* -Pattern 'useEffect','radix-ui','webflow.js' # must be empty
-```
+5. No React effect hooks (`useEffect`, `useLayoutEffect`, `useInsertionEffect`),
+   no `@radix-ui/*`, no Webflow runtime JS — enforced by `npm run check:rewrite`.
 
 ## Migration status
 
@@ -153,33 +152,33 @@ Select-String -Path app\src\**\* -Pattern 'useEffect','radix-ui','webflow.js' # 
 - [x] **Phase 1 — foundational primitives** (`app/src/`): `Link.astro` (hover
   text-swap), `SiteButton.astro` (pill + dot/arrow hover), `Badge.astro`
   (3 variants × 2 sizes), `CircleButton.astro`, `lib/icons.ts` (icon-font →
-  lucide map), marquee/reveal-up keyframes + reduced-motion guard in
+  lucide map), marquee keyframes + reduced-motion guard in
   `global.css`; verification page `src/pages/components-preview.astro`
   (dev-only, delete before launch)
 - [x] **Phase 2 — all components** (`app/src/`): `Header.astro` (CSS hover
   mega menu + `[data-open]` mobile menu), `Footer.astro`, `Marquee`,
-  `TextReveal`, `Slider`, `Pagination`, `BackgroundVideo`, `SocialIcon`
-  (inline brand SVGs — lucide v1 dropped brand icons), 5 cards
-  (`cards/`), ShadCN Base UI primitives (input, textarea, select, checkbox,
-  radio-group, label, accordion, tabs, dialog) + islands `SubscribeForm`,
+  `Slider`, `BackgroundVideo`, `SocialIcon`
+  (inline brand SVGs — lucide v1 dropped brand icons), 3 cards
+  (`cards/`), ShadCN Base UI primitives (button, input, textarea, select,
+  label, accordion, tabs, dialog) + islands `SubscribeForm`,
   `ContactForm`, `QuoteForm`, `FaqAccordion`, `SiteTabs`, `Lightbox`;
-  parallax via `parallax-layer` utility. Counter skipped (unused in source).
+  Counter skipped (unused in source).
 - [x] **Phase 3 — Content Collections** (`app/src/content/`): zod schemas in
   `content.config.ts`; 37 entries (services 15, portfolio 4, posts 7,
-  categories 3, team 8) extracted from the raw export by
-  `app/scripts/extract-content.mjs` (Node, idempotent — reads raw HTML
-  read-only).
+  categories 3, team 8) extracted from the raw export.
+  The one-shot frontmatter extractor is retired; it would overwrite the
+  restored bodies.
 - [x] Shared layout: `Base.astro` (SEO props + Header + Footer + global.css),
   used by every page except the standalone `coming-soon`
 - [x] **Phase 4 — page migration**: 60 pages build (23 static routes + 37 CMS
   pages). Section components in `app/src/components/sections/` (PageHero,
-  SectionHeader, QuoteCta, ServicesGrid, PortfolioGrid, PostsGrid, TeamGrid,
-  ProcessTabs, TestimonialsSection); page compositions in
+  SectionHeader, QuoteCta, PostsGrid, TeamGrid,
+  ProcessTabs); page compositions in
   `app/src/components/pages/` (HomeV1–V3). Real headings/copy extracted from
   the raw export (h1/h2s, testimonials, process tabs). Known fidelity gaps for
-  the Phase 6 visual-parity pass: CMS detail bodies render excerpt text only
-  (rich body sections not extracted in Phase 3), some decorative images are
-  placeholder blocks.
+  the Phase 6 visual-parity pass: some decorative images are
+  placeholder blocks. CMS bodies were later restored in full by
+  `app/scripts/extract-richtext-bodies.mjs`.
 - [x] **Phase 5 — asset localization + form endpoints**:
   - `app/scripts/localize-assets.mjs` (idempotent) downloaded the 28 CDN
     assets actually referenced by `app/src` — 18 images →
@@ -200,7 +199,7 @@ Select-String -Path app\src\**\* -Pattern 'useEffect','radix-ui','webflow.js' # 
     prerendered endpoints), so **`@astrojs/node` (standalone) adapter is
     configured** in `astro.config.mjs`: all 59 pages stay prerendered, only
     the 3 endpoints run on demand. Production: `node dist/server/entry.mjs`
-    (dist = `client/` + `server/`). Handlers currently validate + log +
-    `{"ok":true}`; wire a real ESP/CRM at deploy time (guide 2.6).
+    (dist = `client/` + `server/`). Handlers validate and forward to
+    `FORM_WEBHOOK_URL` (`app/docs/form-delivery.md`).
   - `components-preview.astro` deleted (was dev-only).
 - [ ] **Phase 6 — visual-parity pass** per page via Playwright MCP
