@@ -3,14 +3,15 @@
 Website for an architecture studio, built with:
 
 - Astro 7 and TypeScript, with the Astro Node adapter for the form endpoints
-- React 19 islands for forms, tabs, accordion and lightbox
+- React 19 islands for the menus, forms, tabs, accordion and lightbox
+- Sofia Sans and Sofia Sans Condensed, bundled by Astro (`fonts` in `astro.config.ts`)
 - Tailwind CSS 4
 - GSAP with ScrollTrigger for motion, in `src/scripts/motion.ts`
 - shadcn/ui components (`ui-sdk-nova`) built on UI SDK
 
 ## Run and verify
 
-Use Node 22.12 or newer, from the `app/` directory:
+Use Node 22.18 or newer, from the `app/` directory:
 
 ```sh
 npm ci
@@ -39,7 +40,7 @@ To serve the production build, run `node dist/server/entry.mjs` from `app/`.
 domain needs no code change. To build the same output locally:
 
 ```sh
-SITE_URL=https://pradnyaprameswara.github.io BASE_PATH=/property-website-prototype npm run build
+SITE_URL=https://pradnyaprameswara.github.io BASE_PATH=/archipro npm run build
 ```
 
 Write links and asset paths from the root and pass them through `withBase` in

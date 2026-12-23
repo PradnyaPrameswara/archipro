@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -95,7 +94,9 @@
   --color-system-red: var(--system-red);
   --color-system-blue: var(--system-blue);
 
-  --font-sans: "Archivo Variable", "Archivo", sans-serif;
+  /* astro.config.ts declares both families and their fallback metrics */
+  --font-sans: var(--font-sofia-sans);
+  --font-heading: var(--font-sofia-sans-condensed);
   --tracking-tightest: -0.015em;
 
   /* Corners are square: one radius for every size shadcn asks for */
@@ -129,8 +130,6 @@
       transform: translateY(-50%);
     }
   }
-
-  --font-heading: var(--font-sans);
 }
 
 /* Respect reduced motion for every CSS animation */
@@ -154,16 +153,12 @@
     @apply bg-background font-sans text-foreground;
   }
 
-  /* Headings use the wide cut of Archivo; phones keep the normal width. */
+  /* Condensed strokes look lighter, so headings read font-medium one step up. */
   h1,
-  h2 {
+  h2,
+  h3 {
+    --font-weight-medium: 600;
     text-wrap: balance;
-  }
-
-  @media (width >= 40rem) {
-    h1,
-    h2 {
-      font-stretch: 118%;
-    }
+    @apply font-heading;
   }
 }

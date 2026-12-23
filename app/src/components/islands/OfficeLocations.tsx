@@ -17,7 +17,7 @@ export default function OfficeLocations({ offices }: { offices: Office[] }) {
     >
       <TabsList variant="stack" aria-label="Office locations" className="lg:order-2">
         {offices.map((office) => (
-          <TabsTrigger key={office.value} value={office.value} variant="stack" className="py-3 text-xl text-neutral-500 data-[selected]:text-neutral-800 sm:text-2xl">
+          <TabsTrigger key={office.value} value={office.value} variant="stack" className="py-3 font-heading text-xl font-semibold text-neutral-500 data-[selected]:text-neutral-800 sm:text-2xl">
             {office.label}
           </TabsTrigger>
         ))}

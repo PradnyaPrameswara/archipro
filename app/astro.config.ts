@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import { satteri } from '@astrojs/markdown-satteri';
 import node from '@astrojs/node';
@@ -17,6 +17,27 @@ export default defineConfig({
   site,
   base,
   integrations: [react()],
+  // Copied from the installed packages, with fallback metrics derived at build time.
+  fonts: [
+    {
+      name: 'Sofia Sans Variable',
+      cssVariable: '--font-sofia-sans',
+      provider: fontProviders.npm({ remote: false }),
+      weights: ['1 1000'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
+    {
+      name: 'Sofia Sans Condensed Variable',
+      cssVariable: '--font-sofia-sans-condensed',
+      provider: fontProviders.npm({ remote: false }),
+      weights: ['1 1000'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
   markdown: {
     processor: satteri({
       mdastPlugins: [
