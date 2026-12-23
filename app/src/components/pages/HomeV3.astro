@@ -16,6 +16,7 @@ import Rule from "@/components/site/Rule.astro";
 import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 const officeProjects = [
   { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
@@ -38,9 +39,9 @@ const officeProjects = [
     class="absolute inset-0 h-full w-full object-cover object-center"
   />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/35 via-neutral-800/10 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-[1276px] items-end px-6 pb-10 pt-36 sm:min-h-[600px] lg:min-h-[770px] lg:pb-32">
-    <div class="w-full max-w-[626px]">
-      <h1 class="max-w-[16ch] text-[clamp(2rem,3.8vw,4.8rem)] lg:max-w-[22ch] lg:text-[clamp(2rem,3.5vw,3.8rem)] leading-[1.08] font-medium tracking-tightest text-neutral-100">
+  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-page items-end px-6 pb-10 pt-36 sm:min-h-[600px] lg:min-h-[770px] lg:pb-32">
+    <div class="w-full max-w-article">
+      <h1 class="max-w-[16ch] text-[clamp(2rem,3.8vw,4.8rem)] lg:max-w-[22ch] lg:text-[clamp(2rem,3.5vw,3.8rem)] leading-heading font-medium tracking-tightest text-neutral-100">
         <span class="lg:block">Crafting spaces with</span> <span class="lg:block">purpose and personality</span>
       </h1>
       <div class="mt-5 max-w-[402px]">
@@ -54,18 +55,18 @@ const officeProjects = [
 
 {/* Four-project portfolio slider */}
 <section class="bg-neutral-200 px-6 py-24" aria-labelledby="office-projects-heading">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-[440px]">
         <h2 id="office-projects-heading" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
-        <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+        <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
       </div>
-      <a href={withBase("/contact-pages/contact-v1")} class="inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Get in touch</a>
+      <ButtonLink href="/contact-pages/contact-v1">Get in touch</ButtonLink>
     </div>
     <Slider label="Browse featured architecture and interior projects">
       {officeProjects.map((project) => (
-        <a href={withBase("/portfolio/" + project.slug)} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-3xl bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
-          <div class="aspect-[710/428] min-w-0 overflow-hidden rounded-2xl bg-neutral-200">
+        <a href={withBase("/portfolio/" + project.slug)} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-lg bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
+          <div class="aspect-[710/428] min-w-0 overflow-hidden rounded-lg bg-neutral-200">
             <Img
               src={"/assets/img/" + project.image}
               alt={project.title}
@@ -76,9 +77,9 @@ const officeProjects = [
             />
           </div>
           <div>
-            <h3 class="mb-5 text-2xl font-medium leading-[1.2] tracking-tightest text-neutral-800 sm:text-3xl">{project.title}</h3>
-            <p class="mb-6 leading-[1.6] text-neutral-600">Architecture and interior design projects from the Archipro portfolio.</p>
-            <span class="inline-flex rounded-sm border border-neutral-800 px-5 py-2.5 text-sm font-medium transition-colors group-hover:bg-neutral-800 group-hover:text-neutral-100">View project</span>
+            <h3 class="mb-5 text-2xl font-medium leading-tight tracking-tightest text-neutral-800 sm:text-3xl">{project.title}</h3>
+            <p class="mb-6 leading-copy text-neutral-600">Architecture and interior design projects from the Archipro portfolio.</p>
+            <span class="inline-flex rounded-lg border border-neutral-800 px-5 py-2.5 text-sm font-medium transition-colors group-hover:bg-neutral-800 group-hover:text-neutral-100">View project</span>
           </div>
         </a>
       ))}
@@ -98,10 +99,10 @@ const officeProjects = [
     loading="lazy"
     class="absolute inset-x-0 bottom-0 -z-10 h-full w-full object-cover object-bottom"
   />
-  <div class="relative z-10 mx-auto max-w-[1228px]">
+  <div class="relative z-10 mx-auto max-w-site">
     <div class="max-w-[520px] bg-background p-6 sm:p-10">
-      <h2 id="home-v3-inquiry" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
-      <p class="mb-7 max-w-[392px] leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
+      <h2 id="home-v3-inquiry" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
+      <p class="mb-7 max-w-[392px] leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
   </div>
@@ -109,38 +110,38 @@ const officeProjects = [
 
 {/* Trust collage: image testimonial, two statistics and a quote card */}
 <section class="px-6 py-24" aria-labelledby="home-v3-trust">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-12 max-w-[720px]">
+    <div class="mb-12 max-w-intro">
       <h2 id="home-v3-trust" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
-      <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+      <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
     </div>
     <div class="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <a href={withBase("/contact-pages/contact-v1")} class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
+      <a href={withBase("/contact-pages/contact-v1")} class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-lg bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
         <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" height="796" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-neutral-800/90 via-neutral-800/35 to-transparent"></span>
         <span class="relative z-10">
-          <h3 class="mb-5 max-w-[512px] text-3xl font-medium leading-[1.15] tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
+          <h3 class="mb-5 max-w-[512px] text-3xl font-medium leading-heading tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
           <span class="text-sm text-neutral-100">John Carter · VP of Design at Converra</span>
         </span>
       </a>
-      <div class="flex min-h-[330px] flex-col justify-between rounded-3xl bg-neutral-800 p-7 text-neutral-100 sm:p-10">
+      <div class="flex min-h-[330px] flex-col justify-between rounded-lg bg-neutral-800 p-7 text-neutral-100 sm:p-10">
         <div class="text-6xl font-medium tracking-tightest sm:text-7xl">80+</div>
         <div>
           <p class="mb-3 text-2xl font-medium">Clients across sectors</p>
-          <p class="leading-[1.6] text-neutral-200">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
+          <p class="leading-copy text-neutral-200">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
         </div>
       </div>
     </div>
     <div class="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-      <div class="flex min-h-[310px] flex-col justify-between rounded-3xl bg-brand-secondary-200 p-7 text-neutral-800 sm:p-10">
+      <div class="flex min-h-[310px] flex-col justify-between rounded-lg bg-brand-secondary-200 p-7 text-neutral-800 sm:p-10">
         <div class="text-6xl font-medium tracking-tightest sm:text-7xl">340+</div>
         <div>
           <p class="mb-3 text-2xl font-medium">Clients across sectors</p>
-          <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
+          <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
         </div>
       </div>
-      <div class="flex min-h-[310px] flex-col justify-between rounded-3xl bg-neutral-100 p-7 sm:p-10">
+      <div class="flex min-h-[310px] flex-col justify-between rounded-lg bg-neutral-100 p-7 sm:p-10">
         <p class="max-w-[560px] text-2xl font-medium leading-[1.3] tracking-tightest text-neutral-800 sm:text-3xl">Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.</p>
         <p class="mt-7 text-sm text-neutral-600">John Carter · VP of Design at Converra</p>
       </div>
@@ -150,20 +151,20 @@ const officeProjects = [
 
 {/* Social cards, shared with Contact V2 */}
 <section class="overflow-hidden px-6 py-24" aria-labelledby="home-v3-follow">
-  <div class="mx-auto grid max-w-[1228px] items-center gap-8 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,1fr)] lg:gap-14">
+  <div class="mx-auto grid max-w-site grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,1fr)] lg:gap-14">
     <div>
       <h2 id="home-v3-follow" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-      <p class="mb-6 max-w-[310px] leading-[1.6] text-neutral-600">
+      <p class="mb-6 max-w-[310px] leading-copy text-neutral-600">
         Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
       </p>
-      <a href="https://www.instagram.com/archipro" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-sm bg-brand-primary px-6 py-3 text-base font-medium text-neutral-100 hover:bg-neutral-800">@archipro</a>
+      <ButtonLink href="https://www.instagram.com/archipro" variant="brand" size="cta-sm">@archipro</ButtonLink>
     </div>
     <SocialSlider />
   </div>
 </section>
 
 <section class="px-6 py-24">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <SectionHeader eyebrow="Blog" title="Read our latest articles" linkHref="/blog-pages/blog-v3" linkLabel="All articles" />
     <PostsGrid limit={3} />
   </div>

@@ -3,6 +3,7 @@
 import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import OfficeLocations from "@/components/islands/OfficeLocations";
+import { officeLocations } from "@/lib/offices";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import SiteButton from "@/components/site/SiteButton.astro";
 import Img from "@/components/site/Img.astro";
@@ -25,22 +26,22 @@ const gallery = [
   "/assets/img/our-work-gallery-v1.webp",
   "/assets/img/our-work-gallery-v3.webp",
   "/assets/img/our-work-gallery-v4.webp",
-];
+] as const;
 ---
 
 <Base title="Contact" description="Get in touch with the Archipro architecture studio.">
   <section id="get-in-touch" class="px-6 pt-28 pb-20 md:pt-36" aria-labelledby="contact-v1-heading">
-    <div class="mx-auto grid max-w-[1228px] items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] lg:gap-12">
+    <div class="mx-auto grid max-w-site items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.88fr)] lg:gap-12">
       <div class="flex flex-col gap-8">
         <div>
-          <h1 id="contact-v1-heading" class="mb-5 text-[clamp(2.4rem,4.5vw,5.2rem)] font-medium leading-[1.08] tracking-tightest text-neutral-800">
+          <h1 id="contact-v1-heading" class="mb-5 text-[clamp(2.4rem,4.5vw,5.2rem)] font-medium leading-heading tracking-tightest text-neutral-800">
             Let’s work together
           </h1>
-          <p class="max-w-[480px] text-base leading-[1.6] text-neutral-600">{description}</p>
+          <p class="max-w-[480px] text-base leading-copy text-neutral-600">{description}</p>
         </div>
         <ContactForm client:visible />
       </div>
-      <div class="relative min-h-[470px] overflow-hidden rounded-3xl bg-neutral-200 lg:min-h-[730px]">
+      <div class="relative min-h-[470px] overflow-hidden rounded-lg bg-neutral-200 lg:min-h-[730px]">
         <Img
           src="/assets/img/slider-image-v1.webp"
           alt="Warm interior seating with a curved sofa and modern furniture"
@@ -51,7 +52,7 @@ const gallery = [
         />
         <div class="absolute left-6 top-8 z-10 max-w-[340px] px-2 text-neutral-100 sm:left-10 sm:top-12">
           <blockquote>
-            <p class="mb-4 text-2xl font-medium leading-[1.2] tracking-tightest sm:text-3xl">
+            <p class="mb-4 text-2xl font-medium leading-tight tracking-tightest sm:text-3xl">
               From concept to build, every step was smooth and thoughtful.
             </p>
             <footer class="text-sm font-medium">John Carter | New York, NY</footer>
@@ -62,25 +63,25 @@ const gallery = [
   </section>
 
   <section class="px-6 py-24" aria-labelledby="contact-v1-offices">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <Rule class="mb-5 bg-neutral-800" />
-      <div class="mb-10 max-w-[720px]">
+      <div class="mb-10 max-w-intro">
         <h2 id="contact-v1-offices" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           Tour our office space
         </h2>
-        <p class="text-base leading-[1.6] text-neutral-600">{description}</p>
+        <p class="text-base leading-copy text-neutral-600">{description}</p>
       </div>
-      <OfficeLocations client:visible />
+      <OfficeLocations client:visible offices={officeLocations} />
     </div>
   </section>
 
   <section class="bg-brand-secondary-200 px-6 py-24" aria-labelledby="contact-v1-faq">
-    <div class="mx-auto grid max-w-[1228px] items-start gap-10 lg:grid-cols-[0.7fr_1fr]">
+    <div class="mx-auto grid max-w-site items-start gap-10 lg:grid-cols-[0.7fr_1fr]">
       <div>
         <h2 id="contact-v1-faq" class="mb-6 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           You ask, we answer
         </h2>
-        <p class="mb-8 max-w-[350px] text-base leading-[1.6] text-neutral-600">{description}</p>
+        <p class="mb-8 max-w-[350px] text-base leading-copy text-neutral-600">{description}</p>
         <SiteButton href="#get-in-touch" label="Get in touch" />
       </div>
       <FaqAccordion client:visible items={faqs} />
@@ -88,19 +89,19 @@ const gallery = [
   </section>
 
   <section class="overflow-hidden px-6 py-24" aria-labelledby="contact-v1-follow">
-    <div class="relative mx-auto max-w-[1228px] lg:min-h-[620px]">
-      <div class="relative z-10 mx-auto max-w-[426px] text-center lg:pt-[210px]">
+    <div class="relative mx-auto max-w-site lg:min-h-[620px]">
+      <div class="relative z-10 mx-auto max-w-copy text-center lg:pt-[210px]">
         <h2 id="contact-v1-follow" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-        <p class="mb-7 text-base leading-[1.6] text-neutral-600">{description}</p>
+        <p class="mb-7 text-base leading-copy text-neutral-600">{description}</p>
         <div class="flex justify-center">
           <SiteButton href="https://www.instagram.com/archipro" label="@archipro" />
         </div>
       </div>
       <div class="relative mt-10 grid grid-cols-2 gap-4 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
-        <Img src={gallery[0]} alt="Archipro studio gallery" width="888" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:left-0 lg:top-[100px] lg:max-w-[296px]" />
-        <Img src={gallery[1]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:bottom-0 lg:left-[40px] lg:max-w-[202px]" />
-        <Img src={gallery[2]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-[40px] lg:top-0 lg:max-w-[202px]" />
-        <Img src={gallery[3]} alt="Archipro studio gallery" width="636" height="822" loading="lazy" class="w-full rounded-2xl object-cover lg:absolute lg:right-0 lg:bottom-[60px] lg:max-w-[212px]" />
+        <Img src={gallery[0]} alt="Archipro studio gallery" width="888" height="606" loading="lazy" class="w-full rounded-lg object-cover lg:absolute lg:left-0 lg:top-[100px] lg:max-w-[296px]" />
+        <Img src={gallery[1]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-lg object-cover lg:absolute lg:bottom-0 lg:left-[40px] lg:max-w-[202px]" />
+        <Img src={gallery[2]} alt="Archipro studio gallery" width="606" height="606" loading="lazy" class="w-full rounded-lg object-cover lg:absolute lg:right-[40px] lg:top-0 lg:max-w-[202px]" />
+        <Img src={gallery[3]} alt="Archipro studio gallery" width="636" height="822" loading="lazy" class="w-full rounded-lg object-cover lg:absolute lg:right-0 lg:bottom-[60px] lg:max-w-[212px]" />
       </div>
     </div>
   </section>

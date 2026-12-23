@@ -26,7 +26,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
 
   if (status === "success") {
     return (
-      <div className="flex items-center gap-3 rounded-2xl bg-neutral-700 p-5" role="status">
+      <div className="flex items-center gap-3 rounded-lg bg-neutral-700 p-5" role="status">
         <Check className="size-5 text-brand-secondary-500" aria-hidden />
         <p className="text-sm font-medium text-neutral-100">Your subscription request was accepted for processing.</p>
       </div>
@@ -45,7 +45,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
           placeholder="Enter your email"
           aria-label="Email address"
           className={cn(
-            "h-14 rounded-sm border-neutral-100 bg-neutral-100 pr-32 pl-6 text-neutral-800 placeholder:text-neutral-500 md:text-base",
+            "h-14 rounded-lg border-neutral-100 bg-neutral-100 pr-32 pl-6 text-neutral-800 placeholder:text-neutral-500 md:text-base",
             newsletter && "border-neutral-300",
             hero && "h-12 px-5 sm:h-14 sm:pr-40",
           )}
@@ -53,7 +53,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
         <Button
           type="submit"
           variant="brand"
-          size="pill-sm"
+          size="cta-sm"
           disabled={status === "submitting"}
           className={hero ? "sm:absolute sm:right-1.5" : "absolute right-1.5"}
         >

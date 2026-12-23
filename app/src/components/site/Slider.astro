@@ -3,6 +3,10 @@
  * Slider: CSS scroll-snap track with prev/next buttons wired by a small
  * script. Slides are passed through the default slot.
  */
+import { cn } from "cn";
+
+import { buttonVariants } from "@/components/ui/button";
+
 interface Props {
   label: string;
   class?: string;
@@ -26,7 +30,7 @@ const { label, class: className } = Astro.props;
       type="button"
       data-slider-prev
       aria-label="Previous slide"
-      class="flex size-12 cursor-pointer items-center justify-center rounded-sm border border-neutral-800 bg-transparent text-neutral-800 transition-transform duration-300 hover:scale-95"
+      class={cn(buttonVariants({ variant: "ink-outline", size: "icon-xl" }))}
     >
       ←
     </button>
@@ -34,7 +38,7 @@ const { label, class: className } = Astro.props;
       type="button"
       data-slider-next
       aria-label="Next slide"
-      class="flex size-12 cursor-pointer items-center justify-center rounded-sm border border-neutral-800 bg-transparent text-neutral-800 transition-transform duration-300 hover:scale-95"
+      class={cn(buttonVariants({ variant: "ink-outline", size: "icon-xl" }))}
     >
       →
     </button>

@@ -39,7 +39,7 @@ export async function parseJson<T>(request: Request, schema: z.ZodType<T>): Prom
   const maxBytes = 32 * 1024;
 
   try {
-    if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") return null;
+    if (request.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() !== "application/json") return null;
 
     const origin = request.headers.get("origin");
 

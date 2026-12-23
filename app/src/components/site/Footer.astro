@@ -62,14 +62,14 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
 ---
 
 <footer class="bg-neutral-800 text-neutral-100">
-  <div class="mx-auto max-w-[1276px] px-6 py-20 sm:py-24">
+  <div class="mx-auto max-w-page px-6 py-20 sm:py-24">
     {/* CTA + subscribe */}
-    <div class="mb-20 flex flex-col items-start justify-between gap-8 min-[991px]:flex-row min-[991px]:items-end">
+    <div class="mb-20 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
       <div class="max-w-[560px]">
-        <h2 class="mb-3 text-4xl leading-[1.1] font-medium tracking-tightest text-neutral-100">
+        <h2 class="mb-3 text-4xl leading-heading font-medium tracking-tightest text-neutral-100">
           Bringing your vision to life
         </h2>
-        <p class="text-base leading-[1.5em] text-neutral-400">
+        <p class="text-base leading-normal text-neutral-400">
           Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
         </p>
       </div>
@@ -79,7 +79,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
     </div>
 
     {/* Link grid */}
-    <nav aria-label="Footer" class="mb-20 grid grid-cols-2 gap-6 border-t border-neutral-700 pt-12 min-[767px]:grid-cols-4 min-[991px]:gap-12">
+    <nav aria-label="Footer" class="mb-20 grid grid-cols-2 gap-6 border-t border-neutral-700 pt-12 md:grid-cols-4 lg:gap-12">
       {columns.map((col) => (
         <div class="flex flex-col gap-0">
           <span class="sr-only">{col.heading}</span>
@@ -93,7 +93,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
     </nav>
 
     {/* Bottom bar */}
-    <div class="flex flex-col items-start justify-between gap-6 pt-8 min-[767px]:flex-row min-[767px]:items-end">
+    <div class="flex flex-col items-start justify-between gap-6 pt-8 md:flex-row md:items-end">
       <div>
         <a href={withBase("/")} aria-label="Archipro — home">
           <Img src="/assets/brand/logo-dark.svg" alt="Archipro" width="192" height="44" class="h-11 w-auto" />
@@ -108,7 +108,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              class="flex size-10 items-center justify-center rounded-sm text-neutral-100 transition-colors duration-300 hover:text-brand-secondary-400"
+              class="flex size-10 items-center justify-center rounded-lg text-neutral-100 transition-colors duration-300 hover:text-brand-secondary-400"
             >
               <SocialIcon name={icon} />
             </a>

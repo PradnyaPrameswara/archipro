@@ -8,7 +8,9 @@ import OfficeLocations from "@/components/islands/OfficeLocations";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import Lightbox from "@/components/islands/Lightbox";
 import Img from "@/components/site/Img.astro";
+import { officeLocations } from "@/lib/offices";
 import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 
 const summary =
@@ -60,20 +62,18 @@ const faqs = [
 
 <Base title="About" description="About Archipro — an architecture firm designing places that feel as good as they look.">
   <section class="px-6 pt-32 pb-12 max-md:pt-28" aria-labelledby="about-title">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="mb-8 grid items-start gap-8 md:grid-cols-[minmax(0,420px)_minmax(0,424px)] md:justify-between">
-        <h1 id="about-title" class="max-w-[420px] text-[clamp(2.5rem,5vw,5.5rem)] leading-[1.08] font-medium tracking-tightest text-neutral-800">
+        <h1 id="about-title" class="max-w-copy text-[clamp(2.5rem,5vw,5.5rem)] leading-heading font-medium tracking-tightest text-neutral-800">
           About our architecture firm
         </h1>
         <div class="flex flex-col items-start gap-6">
-          <p class="max-w-[424px] text-lg leading-[1.6] text-neutral-600">{summary}</p>
-          <a href={withBase("/portfolio-pages/portfolio")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">
-            Browse portfolio
-          </a>
+          <p class="max-w-[424px] text-lg leading-copy text-neutral-600">{summary}</p>
+          <ButtonLink href="/portfolio-pages/portfolio" variant="ink-outline">Browse portfolio</ButtonLink>
         </div>
       </div>
 
-      <div class="relative isolate min-h-[320px] overflow-hidden rounded-3xl sm:min-h-[400px] lg:min-h-[420px]">
+      <div class="relative isolate min-h-[320px] overflow-hidden rounded-lg sm:min-h-[400px] lg:min-h-[420px]">
         <Img
           src="/assets/img/scenic-mountain-terrace.webp"
           alt="Scenic mountain terrace designed by Archipro"
@@ -83,10 +83,10 @@ const faqs = [
           loading="eager"
           class="absolute inset-0 h-full w-full object-cover"
         />
-        <div class="absolute bottom-5 left-5 z-10 rounded-2xl bg-neutral-800/70 p-3 sm:bottom-8 sm:left-8" >
+        <div class="absolute bottom-5 left-5 z-10 rounded-lg bg-neutral-800/70 p-3 sm:bottom-8 sm:left-8" >
           <Lightbox client:visible label="Watch Archipro studio video" videoSrc="/assets/video/hero-home-v3.mp4">
             <span class="flex cursor-pointer items-center gap-3 text-neutral-100">
-              <span class="flex size-10 items-center justify-center rounded-sm bg-brand-primary">
+              <span class="flex size-10 items-center justify-center rounded-lg bg-brand-primary">
                 <Img src="/assets/img/play-button-icon.svg" alt="" width="20" height="20" aria-hidden="true" class="size-5" />
               </span>
               <span class="text-sm font-medium">Watch our studio</span>
@@ -98,7 +98,7 @@ const faqs = [
   </section>
 
   <section class="px-6 py-36">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <p class="max-w-[980px] text-2xl leading-[1.45] font-medium tracking-tightest text-neutral-800 sm:text-3xl">
         From concept to construction, Archipro designs with intention, merging creativity and technology to shape environments that truly make a difference.
       </p>
@@ -117,16 +117,16 @@ const faqs = [
             </div>
           ))}
         </div>
-        <a href={withBase("/company-pages/about#more-about-us")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">More about us</a>
+        <ButtonLink href="/company-pages/about#more-about-us" variant="ink-outline">More about us</ButtonLink>
       </div>
     </div>
   </section>
 
-  <section class="px-6 py-12" aria-labelledby="about-values">
-    <div class="mx-auto max-w-[1228px]">
+  <section id="more-about-us" class="scroll-mt-8 px-6 py-12" aria-labelledby="about-values">
+    <div class="mx-auto max-w-site">
       <div class="mb-10 max-w-[600px]">
         <h2 id="about-values" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">What guides every step we take</h2>
-        <p class="text-lg leading-[1.6] text-neutral-600">
+        <p class="text-lg leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus at a diam sed id dui lectus nullam platea mi non mattis elit tincidunt condimentum eget id in auctor aliquet orci.
         </p>
       </div>
@@ -137,13 +137,13 @@ const faqs = [
         ].map((column) => (
           <div class="grid gap-4">
             {column.map((value) => (
-              <div class="flex items-start gap-5 rounded-3xl bg-brand-secondary-200 p-6 sm:p-8">
+              <div class="flex items-start gap-5 rounded-lg bg-brand-secondary-200 p-6 sm:p-8">
                 <div class="flex size-16 shrink-0 items-center justify-center bg-brand-primary">
                   <Img src={"/assets/img/" + value.icon} alt="" width="48" height="48" loading="lazy" class="size-12 object-contain" />
                 </div>
                 <div>
                   <h3 class="mb-2 text-xl font-medium tracking-tightest text-neutral-800">{value.title}</h3>
-                  <p class="text-base leading-[1.5] text-neutral-600">
+                  <p class="text-base leading-normal text-neutral-600">
                     Lorem ipsum dolor sit amet consectetur eualiquam.
                   </p>
                 </div>
@@ -166,34 +166,34 @@ const faqs = [
       class="absolute inset-0 h-full w-full object-cover"
     />
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/80 to-neutral-800/10" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto flex min-h-[420px] max-w-[1276px] items-center px-6 py-20 sm:min-h-[550px]">
+    <div class="relative z-10 mx-auto flex min-h-[420px] max-w-page items-center px-6 py-20 sm:min-h-[550px]">
       <div class="max-w-[338px]">
         <h2 id="about-studio" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-100 sm:text-5xl">Inside the firm</h2>
-        <p class="mb-7 text-base leading-[1.6] text-neutral-200">{summary}</p>
+        <p class="mb-7 text-base leading-copy text-neutral-200">{summary}</p>
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
       </div>
     </div>
   </section>
 
   <section class="px-6 py-24" aria-labelledby="about-team">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 id="about-team" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Our creative minds</h2>
-          <p class="mt-4 max-w-[322px] text-base leading-[1.6] text-neutral-600">{summary}</p>
+          <p class="mt-4 max-w-[322px] text-base leading-copy text-neutral-600">{summary}</p>
         </div>
-        <a href={withBase("/company-pages/team")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">Browse all team members</a>
+        <ButtonLink href="/company-pages/team" variant="ink-outline">Browse all team members</ButtonLink>
       </div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {teamCards.map((member) => (
-          <a href={withBase("/team/" + member.slug)} class="group relative aspect-[280/366] overflow-hidden rounded-3xl bg-neutral-200">
+          <a href={withBase("/team/" + member.slug)} class="group relative aspect-[280/366] overflow-hidden rounded-lg bg-neutral-200">
             <Img src={"/assets/img/" + member.image} alt={member.name} width="280" height="366" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-neutral-800/80 to-transparent p-5 text-neutral-100">
               <div>
                 <h3 class="text-xl font-medium tracking-tightest">{member.name}</h3>
                 <p class="text-sm text-neutral-200">{member.role}</p>
               </div>
-              <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-sm bg-white text-lg leading-none text-neutral-800">+</span>
+              <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-lg leading-none text-neutral-800">+</span>
             </div>
           </a>
         ))}
@@ -202,24 +202,24 @@ const faqs = [
   </section>
 
   <section class="px-6 py-24" aria-labelledby="about-offices">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <Rule class="mb-5 bg-neutral-800" />
-      <div class="mb-10 max-w-[720px]">
+      <div class="mb-10 max-w-intro">
         <h2 id="about-offices" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
-        <p class="text-base leading-[1.6] text-neutral-600">{summary}</p>
+        <p class="text-base leading-copy text-neutral-600">{summary}</p>
       </div>
-      <OfficeLocations client:visible />
+      <OfficeLocations client:visible offices={officeLocations} />
     </div>
   </section>
 
   <section class="bg-brand-secondary-200 px-6 py-24" aria-labelledby="about-faq">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="grid items-start gap-10 lg:grid-cols-[0.75fr_1fr]">
         <div>
-          <h2 id="about-faq" class="max-w-[420px] text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
+          <h2 id="about-faq" class="max-w-copy text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
             You ask, we answer
           </h2>
-          <p class="mt-5 max-w-[350px] text-base leading-[1.6] text-neutral-600">{summary}</p>
+          <p class="mt-5 max-w-[350px] text-base leading-copy text-neutral-600">{summary}</p>
           <div class="mt-8">
             <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
           </div>
@@ -231,10 +231,10 @@ const faqs = [
 
   {/* Gallery: four floating photo cards around the Instagram link */}
   <section class="overflow-hidden px-6 py-20 lg:py-24" aria-labelledby="about-follow-work">
-    <div class="relative mx-auto max-w-[1228px] lg:min-h-[650px]">
-      <div class="relative z-10 mx-auto max-w-[426px] text-center lg:pt-[202px]">
+    <div class="relative mx-auto max-w-site lg:min-h-[650px]">
+      <div class="relative z-10 mx-auto max-w-copy text-center lg:pt-[202px]">
         <h2 id="about-follow-work" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-        <p class="mb-7 text-base leading-[1.6] text-neutral-600">{summary}</p>
+        <p class="mb-7 text-base leading-copy text-neutral-600">{summary}</p>
         <div class="flex justify-center">
           <SiteButton href="https://www.instagram.com/archipro" label="@archipro" />
         </div>
@@ -246,7 +246,7 @@ const faqs = [
           width="888"
           height="606"
           loading="lazy"
-          class="w-full rounded-2xl object-cover lg:absolute lg:left-[46px] lg:top-[84px] lg:max-w-[296px]"
+          class="w-full rounded-lg object-cover lg:absolute lg:left-[46px] lg:top-[84px] lg:max-w-[296px]"
         />
         <Img
           src="/assets/img/our-work-gallery-v1.webp"
@@ -254,7 +254,7 @@ const faqs = [
           width="606"
           height="606"
           loading="lazy"
-          class="w-full rounded-2xl object-cover lg:absolute lg:bottom-[91px] lg:left-0 lg:max-w-[202px]"
+          class="w-full rounded-lg object-cover lg:absolute lg:bottom-[91px] lg:left-0 lg:max-w-[202px]"
         />
         <Img
           src="/assets/img/our-work-gallery-v3.webp"
@@ -262,7 +262,7 @@ const faqs = [
           width="606"
           height="606"
           loading="lazy"
-          class="w-full rounded-2xl object-cover lg:absolute lg:right-[92px] lg:top-0 lg:max-w-[202px]"
+          class="w-full rounded-lg object-cover lg:absolute lg:right-[92px] lg:top-0 lg:max-w-[202px]"
         />
         <Img
           src="/assets/img/our-work-gallery-v4.webp"
@@ -270,7 +270,7 @@ const faqs = [
           width="636"
           height="822"
           loading="lazy"
-          class="w-full rounded-2xl object-cover lg:absolute lg:bottom-0 lg:right-0 lg:max-w-[212px]"
+          class="w-full rounded-lg object-cover lg:absolute lg:bottom-0 lg:right-0 lg:max-w-[212px]"
         />
       </div>
     </div>

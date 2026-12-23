@@ -35,11 +35,11 @@ export default function Lightbox({ children, label, imageSrc, imageAlt = "", vid
         <DialogTitle className="sr-only">{label}</DialogTitle>
         <DialogDescription className="sr-only">{label}</DialogDescription>
         {videoSrc ? (
-          <video className="max-h-[80vh] w-full rounded-2xl" controls autoPlay playsInline>
+          <video className="max-h-[80vh] w-full rounded-lg" controls autoPlay playsInline>
             <source src={withBase(videoSrc)} type="video/mp4" />
           </video>
         ) : (
-          imageSrc && <img src={withBase(imageSrc)} alt={imageAlt} className="max-h-[80vh] w-full rounded-2xl object-contain" />
+          imageSrc && <img src={withBase(imageSrc)} alt={imageAlt} className="max-h-[80vh] w-full rounded-lg object-contain" />
         )}
       </DialogContent>
     </Dialog>

@@ -27,6 +27,9 @@ npm run check:site -- --require-build
 npm run test:forms
 ```
 
+`npm run test:browser` checks navigation, tabs and the accordion against a server
+on port 4321. Run `npx playwright install chromium` once before it.
+
 To serve the production build, run `node dist/server/entry.mjs` from `app/`.
 
 ## GitHub Pages
@@ -41,7 +44,7 @@ SITE_URL=https://pradnyaprameswara.github.io BASE_PATH=/property-website-prototy
 
 Write links and asset paths from the root and pass them through `withBase` in
 `src/lib/url.ts`. `Link`, `SiteButton`, `Img` and the cards already do this, and
-Markdown is handled in `astro.config.mjs`.
+Markdown is handled in `astro.config.ts`.
 
 Pages cannot run the form endpoints, so forms there show their error message.
 

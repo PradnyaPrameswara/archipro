@@ -3,9 +3,10 @@
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
-import Badge from "@/components/site/Badge.astro";
+import { Badge } from "@/components/ui/badge";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 const posts = await getCollection("posts");
 
@@ -40,10 +41,10 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
       fetchpriority="high"
       class="absolute inset-0 h-full w-full object-cover object-bottom"
     />
-    <div class="relative z-10 mx-auto flex max-w-[1228px] justify-start sm:justify-end">
+    <div class="relative z-10 mx-auto flex max-w-site justify-start sm:justify-end">
       <div class="w-full max-w-[520px] bg-background p-6 sm:p-10">
         <h1 id="blog-v3-title" class="mb-4 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Our blog</h1>
-        <p class="mb-7 max-w-[460px] text-base leading-[1.6] text-neutral-600">
+        <p class="mb-7 max-w-[460px] text-base leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
         </p>
         <div class="max-w-[480px]">
@@ -54,30 +55,30 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
   </section>
 
   <section class="px-6 py-24" aria-labelledby="blog-v3-latest">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="mb-8 flex flex-wrap items-center justify-between gap-6 border-b border-neutral-300 pb-6">
         <h2 id="blog-v3-latest" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
         <nav aria-label="Article categories" class="flex flex-wrap gap-2">
-          <a href={withBase("/blog-pages/blog-v3")} aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
-          <a href={withBase("/blog-categories/construction")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
-          <a href={withBase("/blog-categories/design")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
-          <a href={withBase("/blog-categories/remodeling")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
+          <ButtonLink href="/blog-pages/blog-v3" size="chip" aria-current="page">All</ButtonLink>
+          <ButtonLink href="/blog-categories/construction" variant="secondary" size="chip">Construction</ButtonLink>
+          <ButtonLink href="/blog-categories/design" variant="secondary" size="chip">Design</ButtonLink>
+          <ButtonLink href="/blog-categories/remodeling" variant="secondary" size="chip">Remodeling</ButtonLink>
         </nav>
       </div>
       <div class="divide-y divide-neutral-300">
         {articles.map(({ post, image }) => (
           <a href={withBase("/blog-posts/" + post.id)} class="group grid items-center gap-6 py-7 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] sm:gap-12">
             <div>
-              <h3 class="mb-4 max-w-[380px] text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-800 group-hover:text-brand-primary sm:text-3xl">
+              <h3 class="mb-4 max-w-[380px] text-2xl font-medium leading-heading tracking-tightest text-neutral-800 group-hover:text-brand-primary sm:text-3xl">
                 {post.data.title}
               </h3>
-              <p class="mb-5 max-w-[430px] text-base leading-[1.55] text-neutral-600">{post.data.excerpt}</p>
+              <p class="mb-5 max-w-copy text-base leading-copy text-neutral-600">{post.data.excerpt}</p>
               <div class="flex flex-wrap items-center gap-3">
-                <Badge label={post.data.category} variant="tertiary" />
+                <Badge variant="secondary">{post.data.category}</Badge>
                 <time datetime={post.data.date.toISOString()} class="text-sm text-neutral-600">{display(post.data.date)}</time>
               </div>
             </div>
-            <div class="aspect-[1.55/1] overflow-hidden rounded-3xl bg-neutral-200">
+            <div class="aspect-[1.55/1] overflow-hidden rounded-lg bg-neutral-200">
               <Img
                 src={"/assets/img/" + image}
                 alt={post.data.title}
@@ -91,7 +92,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
         ))}
       </div>
       <div class="mt-8 flex justify-end">
-        <a href={withBase("/blog-pages/blog-v1")} class="inline-flex items-center rounded-sm bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 hover:opacity-90">Browse all articles</a>
+        <ButtonLink href="/blog-pages/blog-v1" variant="brand" size="cta">Browse all articles</ButtonLink>
       </div>
     </div>
   </section>

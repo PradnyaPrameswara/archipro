@@ -6,7 +6,7 @@ import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
 import Img from "@/components/site/Img.astro";
-import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 export const getStaticPaths = (async () => {
   const members = await getCollection("team");
@@ -47,7 +47,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
 
 <Base title={name} description={bio ?? "About " + name + ", " + (role ?? "team member") + " at Archipro"} ogImage={photo || undefined}>
   <section class="px-6 pt-36 pb-24 max-md:pt-28">
-    <div class="mx-auto grid max-w-[1228px] items-start justify-between gap-10 lg:grid-cols-[minmax(0,490px)_minmax(0,564px)] lg:gap-16">
+    <div class="mx-auto grid max-w-site items-start justify-between gap-10 lg:grid-cols-[minmax(0,490px)_minmax(0,564px)] lg:gap-16">
       {photo ? (
         <Img
           src={photo}
@@ -55,13 +55,13 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
           width="490"
           height="512"
           loading="eager"
-          class="aspect-[490/512] w-full rounded-3xl object-cover"
+          class="aspect-[490/512] w-full rounded-lg object-cover"
         />
       ) : (
-        <div class="aspect-[490/512] w-full rounded-3xl bg-neutral-200" role="img" aria-label={"Portrait of " + name} />
+        <div class="aspect-[490/512] w-full rounded-lg bg-neutral-200" role="img" aria-label={"Portrait of " + name} />
       )}
       <div>
-        <h1 class="mb-6 text-5xl font-medium leading-[1.08] tracking-tightest text-neutral-800 max-lg:text-4xl">About me</h1>
+        <h1 class="mb-6 text-5xl font-medium leading-heading tracking-tightest text-neutral-800 max-lg:text-4xl">About me</h1>
         <RichText class="max-w-[564px]">
           <Content />
         </RichText>
@@ -70,13 +70,13 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
   </section>
 
   <section class="px-6 pb-24" aria-labelledby="team-articles-heading">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
         <div>
           <h2 id="team-articles-heading" class="mb-3 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">Articles by</h2>
           <p class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">{name}</p>
         </div>
-        <a href={withBase("/blog-pages/blog-v1")} class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">Browse all articles</a>
+        <ButtonLink href="/blog-pages/blog-v1">Browse all articles</ButtonLink>
       </div>
       {authoredPosts.length > 0 ? (
         <div class="grid gap-6 md:grid-cols-2">
@@ -92,7 +92,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
           ))}
         </div>
       ) : (
-        <p class="rounded-2xl bg-neutral-200 px-6 py-7 text-neutral-600">No items found.</p>
+        <p class="rounded-lg bg-neutral-200 px-6 py-7 text-neutral-600">No items found.</p>
       )}
     </div>
   </section>

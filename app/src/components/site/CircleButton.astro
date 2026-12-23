@@ -17,7 +17,7 @@ const { label = "Open", variant = "default", class: className } = Astro.props;
   role="img"
   aria-label={label}
   class:list={[
-    "relative z-10 flex size-12 min-h-12 min-w-12 cursor-pointer items-center justify-center self-start overflow-hidden rounded-sm max-lg:size-10 max-lg:min-h-10 max-lg:min-w-10",
+    "relative z-10 flex size-12 min-h-12 min-w-12 cursor-pointer items-center justify-center self-start overflow-hidden rounded-lg max-lg:size-10 max-lg:min-h-10 max-lg:min-w-10",
     variant === "light"
       ? "bg-neutral-200"
       : "bg-neutral-100",
@@ -26,10 +26,10 @@ const { label = "Open", variant = "default", class: className } = Astro.props;
 >
   <span
     aria-hidden="true"
-    class="absolute h-[1.5px] w-3 rounded-sm bg-neutral-800 transition-transform duration-300 group-hover/card:rotate-45"
+    class="absolute h-[1.5px] w-3 rounded-lg bg-neutral-800 transition-transform duration-300 group-hover/card:rotate-45"
   ></span>
   <span
     aria-hidden="true"
-    class="absolute h-[1.5px] w-3 rotate-90 rounded-sm bg-neutral-800 transition-transform duration-300 group-hover/card:rotate-[135deg]"
+    class="absolute h-[1.5px] w-3 rotate-90 rounded-lg bg-neutral-800 transition-transform duration-300 group-hover/card:rotate-[135deg]"
   ></span>
 </span>

@@ -30,12 +30,12 @@ const dark = variant === "light";
     <div class="max-w-[760px]">
       {eyebrow && <p class:list={["mb-3 text-base font-medium", dark ? "text-neutral-400" : "text-brand-primary"]}>{eyebrow}</p>}
       <h2 id={id} class:list={[
-        "text-3xl leading-[1.08] font-medium tracking-tightest sm:text-5xl",
+        "text-3xl leading-heading font-medium tracking-tightest sm:text-5xl",
         dark ? "text-neutral-100" : "text-neutral-800",
       ]}>
         {title}
       </h2>
-      {intro && <p class:list={["mt-4 max-w-[60ch] text-base leading-[1.55]", dark ? "text-neutral-400" : "text-neutral-600"]}>{intro}</p>}
+      {intro && <p class:list={["mt-4 max-w-[60ch] text-base leading-copy", dark ? "text-neutral-400" : "text-neutral-600"]}>{intro}</p>}
     </div>
     {linkHref && linkLabel && <Link href={linkHref} label={linkLabel} variant={dark ? "light" : "default"} />}
   </div>

@@ -3,7 +3,7 @@
  * PostCard: image with a hover zoom and overlaid CircleButton, then title,
  * category badge and date.
  */
-import Badge from "@/components/site/Badge.astro";
+import { Badge } from "@/components/ui/badge";
 import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
@@ -25,7 +25,7 @@ const { href, title, category, date, imageSrc, imageAlt = "", class: className }
   href={withBase(href)}
   class:list={["group/card block w-full no-underline", className]}
 >
-  <div data-motion="reveal" class="relative mb-6 h-[452px] overflow-hidden rounded-3xl max-lg:h-[320px]">
+  <div data-motion="reveal" class="relative mb-6 h-[452px] overflow-hidden rounded-lg max-lg:h-[320px]">
     {
       imageSrc ? (
         <Img
@@ -43,9 +43,9 @@ const { href, title, category, date, imageSrc, imageAlt = "", class: className }
     </span>
   </div>
   <div class="max-w-[456px] max-lg:max-w-full">
-    <h3 class="mb-3 text-[30px] leading-[1.25em] font-medium tracking-tightest text-neutral-800">{title}</h3>
+    <h3 class="mb-3 text-[30px] leading-tight font-medium tracking-tightest text-neutral-800">{title}</h3>
     <div class="flex items-center justify-start gap-3">
-      <Badge label={category} variant="tertiary" />
+      <Badge variant="secondary">{category}</Badge>
       <span class="text-base font-medium text-neutral-800">{date}</span>
     </div>
   </div>

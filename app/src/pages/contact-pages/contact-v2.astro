@@ -7,6 +7,7 @@ import SocialSlider from "@/components/sections/SocialSlider.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
 import Rule from "@/components/site/Rule.astro";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 const officeIntro =
   "Lorem ipsum dolor sit amet consectetur ultricies enim sagittis aenean malesuada nunc molestie nam a tortor sed morbi facilisi ante tincidunt scelerisque nunc imperdiet nec convallis porttitor enim accumsan lacus.";
@@ -95,21 +96,21 @@ const faqGroups = [
       class="pointer-events-none absolute inset-0 h-full w-full object-contain object-center opacity-55"
     />
     <div class="relative z-10 mx-auto max-w-[1100px] text-center">
-      <h1 id="contact-v2-title" class="mx-auto max-w-[780px] text-[clamp(2rem,4.4vw,4.5rem)] font-medium leading-[1.08] tracking-tightest text-neutral-800">
+      <h1 id="contact-v2-title" class="mx-auto max-w-[780px] text-[clamp(2rem,4.4vw,4.5rem)] font-medium leading-heading tracking-tightest text-neutral-800">
         Our offices around the world
       </h1>
-      <p class="mx-auto mt-4 max-w-[700px] text-base leading-[1.55] text-neutral-600">
+      <p class="mx-auto mt-4 max-w-[700px] text-base leading-copy text-neutral-600">
         {officeIntro}
       </p>
       <div class="mx-auto mt-9 grid max-w-[958px] gap-4 text-left sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
         {offices.map((office) => (
-          <div class="flex min-w-0 flex-col gap-5 rounded-3xl bg-neutral-100 px-6 py-7 shadow-sm">
+          <div class="flex min-w-0 flex-col gap-5 rounded-lg bg-neutral-100 px-6 py-7 shadow-sm">
             <div>
               <Img src={"/assets/img/" + office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
               <h2 class="text-xl font-medium tracking-tightest text-neutral-800">{office.city}</h2>
             </div>
             <div>
-              <p class="text-sm leading-[1.5] text-neutral-600">Email address</p>
+              <p class="text-sm leading-normal text-neutral-600">Email address</p>
               <a href={"mailto:" + office.email} class="break-words text-sm font-medium text-neutral-800 underline-offset-2 hover:underline">{office.email}</a>
             </div>
           </div>
@@ -119,7 +120,7 @@ const faqGroups = [
   </section>
 
   <section class="px-6 py-24" aria-labelledby="contact-v2-form">
-    <div class="mx-auto grid max-w-[1228px] items-start gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="mx-auto grid max-w-site items-start gap-12 lg:grid-cols-2 lg:gap-20">
       <div class="max-w-[460px]">
         <div class="mb-7 flex -space-x-2" aria-label="Our worldwide team">
           {[
@@ -133,7 +134,7 @@ const faqGroups = [
               width="24"
               height="24"
               loading="lazy"
-              class="size-8 rounded-sm border-2 border-neutral-100 object-cover"
+              class="size-8 rounded-lg border-2 border-neutral-100 object-cover"
             />
           ))}
         </div>
@@ -141,14 +142,14 @@ const faqGroups = [
           "We work from different parts of the world, but we're always connected and ready to help you whenever you need it."
         </p>
         <div class="mb-6 grid gap-3">
-          <a href="mailto:info@archipro.com" class="flex items-center gap-4 rounded-3xl bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
+          <a href="mailto:info@archipro.com" class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
             <Img src="/assets/img/envelope-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 bg-brand-primary object-contain p-1.5" />
             <span>
               <span class="block text-sm text-neutral-600">Send us an email</span>
               <span class="block break-all text-lg font-medium">info@archipro.com</span>
             </span>
           </a>
-          <a href="tel:(456)789-123" class="flex items-center gap-4 rounded-3xl bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
+          <a href="tel:(456)789-123" class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
             <Img src="/assets/img/phone-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 bg-brand-primary object-contain p-1.5" />
             <span>
               <span class="block text-sm text-neutral-600">Give us a call</span>
@@ -158,7 +159,7 @@ const faqGroups = [
         </div>
         <div class="flex items-center gap-3">
           {socialLinks.map((social) => (
-            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Archipro on ${social.name}`} class="flex size-10 items-center justify-center rounded-sm border border-neutral-300 text-neutral-800 transition-colors hover:border-brand-primary hover:text-brand-primary">
+            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Archipro on ${social.name}`} class="flex size-10 items-center justify-center rounded-lg border border-neutral-300 text-neutral-800 transition-colors hover:border-brand-primary hover:text-brand-primary">
               <SocialIcon name={social.name} />
             </a>
           ))}
@@ -166,7 +167,7 @@ const faqGroups = [
       </div>
       <div>
         <h2 id="contact-v2-form" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Send us a message</h2>
-        <p class="mb-8 max-w-[432px] text-base leading-[1.6] text-neutral-600">
+        <p class="mb-8 max-w-[432px] text-base leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
         </p>
         <ContactForm client:visible variant="v2" />
@@ -175,15 +176,13 @@ const faqGroups = [
   </section>
 
   <section class="overflow-hidden px-6 py-24" aria-labelledby="contact-v2-work">
-    <div class="mx-auto grid max-w-[1228px] grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] lg:gap-12">
+    <div class="mx-auto grid max-w-site grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] lg:gap-12">
       <div class="min-w-0">
         <h2 id="contact-v2-work" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-        <p class="mb-6 text-base leading-[1.6] text-neutral-600">
+        <p class="mb-6 text-base leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
         </p>
-        <a href="https://www.instagram.com/archipro" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-sm bg-brand-primary px-6 py-3 text-base font-medium text-neutral-100">
-          @archipro
-        </a>
+        <ButtonLink href="https://www.instagram.com/archipro" variant="brand" size="cta-sm">@archipro</ButtonLink>
       </div>
       <SocialSlider />
     </div>
@@ -195,12 +194,12 @@ const faqGroups = [
       <h2 id="contact-v2-faq" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
         Got questions? We've got you
       </h2>
-      <p class="mb-10 max-w-[560px] text-base leading-[1.6] text-neutral-600">
+      <p class="mb-10 max-w-[560px] text-base leading-copy text-neutral-600">
         Lorem ipsum dolor sit amet consectetur cras suspendisse velit urna nibh tristique morbi adipiscing interdum mi ut blandit sit ullamcorper leo ut lacinia viverra habitasse eget.
       </p>
       <div class="space-y-6">
         {faqGroups.map((group, index) => (
-          <div class="rounded-3xl bg-brand-secondary-200 p-6 sm:p-8">
+          <div class="rounded-lg bg-brand-secondary-200 p-6 sm:p-8">
             <div class="mb-5 flex items-center gap-3">
               <Img
                 src={"/assets/img/" + [

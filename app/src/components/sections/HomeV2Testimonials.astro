@@ -1,9 +1,10 @@
 ---
-/** Four photo testimonials with keyboard-operable tabs. */
-import Img from "@/components/site/Img.astro";
+/** Four photo testimonials in tabs. */
+import TestimonialTabs from "@/components/islands/TestimonialTabs";
 import Rule from "@/components/site/Rule.astro";
+import { responsiveImage } from "@/lib/image";
 
-const testimonials = [
+const reviews = [
   {
     author: "John Carter",
     city: "New York, NY",
@@ -29,67 +30,23 @@ const testimonials = [
     image: "cozy-beige-living-room.webp",
   },
 ];
+
+const testimonials = await Promise.all(
+  reviews.map(async ({ image, ...review }) => ({
+    ...review,
+    value: review.author.toLowerCase().replace(" ", "-"),
+    photo: await responsiveImage("/assets/img/" + image),
+  })),
+);
 ---
 
-<section class="overflow-hidden px-6 py-24" aria-labelledby="home-v2-client-reviews" data-reviews>
-  <div class="mx-auto max-w-[1228px]">
+<section class="overflow-hidden px-6 py-24" aria-labelledby="home-v2-client-reviews">
+  <div class="mx-auto max-w-site">
     <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-10 max-w-[720px]">
-      <h2 id="home-v2-client-reviews" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
-      <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+    <div class="mb-10 max-w-intro">
+      <h2 id="home-v2-client-reviews" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
+      <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
     </div>
-    <div role="tablist" aria-label="Client testimonials" class="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
-      {testimonials.map((item, index) => (
-        <button
-          id={`home-v2-review-tab-${index}`}
-          type="button"
-          role="tab"
-          aria-controls={`home-v2-review-panel-${index}`}
-          aria-selected={index === 0 ? "true" : "false"}
-          tabindex={index === 0 ? "0" : "-1"}
-          data-review-tab={index}
-          data-active={index === 0 ? "true" : "false"}
-          class="cursor-pointer rounded-2xl border border-neutral-300 px-3 py-4 text-center text-sm font-medium text-neutral-800 transition-colors hover:border-neutral-800 data-[active=true]:border-neutral-800 data-[active=true]:bg-neutral-800 data-[active=true]:text-neutral-100 sm:text-base"
-        >
-          {item.author}
-        </button>
-      ))}
-    </div>
-    {testimonials.map((item, index) => (
-      <div
-        id={`home-v2-review-panel-${index}`}
-        role="tabpanel"
-        aria-labelledby={`home-v2-review-tab-${index}`}
-        data-review-panel={index}
-        hidden={index !== 0}
-        class="relative h-[400px] overflow-hidden rounded-3xl bg-neutral-800 sm:h-[500px] lg:h-[590px]"
-      >
-        <Img
-          src={"/assets/img/" + item.image}
-          alt={`Archipro project for ${item.author}`}
-          width="2800"
-          height="1356"
-          loading="lazy"
-          class="absolute inset-0 h-full w-full object-cover"
-        />
-        <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-neutral-800/90 via-neutral-800/20 to-transparent"></div>
-        <div class="absolute bottom-8 left-6 z-10 max-w-[650px] sm:bottom-12 sm:left-12">
-          <p class="mb-5 text-2xl font-medium leading-[1.2] tracking-tightest text-neutral-100 sm:text-4xl">{item.quote}</p>
-          <p class="text-sm text-neutral-100 sm:text-base">{item.author} · {item.city}</p>
-        </div>
-      </div>
-    ))}
+    <TestimonialTabs client:visible testimonials={testimonials} />
   </div>
 </section>
-
-<script>
-  import { initTabs } from "@/lib/tabs";
-
-  document.querySelectorAll("[data-reviews]").forEach((root) => {
-    initTabs(root, (index) => {
-      root.querySelectorAll<HTMLElement>("[data-review-panel]").forEach((panel) => {
-        panel.hidden = Number(panel.dataset.reviewPanel) !== index;
-      });
-    });
-  });
-</script>

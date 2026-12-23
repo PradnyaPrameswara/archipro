@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
 import { satteri } from '@astrojs/markdown-satteri';
@@ -11,8 +10,7 @@ const site = process.env.SITE_URL || undefined;
 
 const base = process.env.BASE_PATH || '/';
 
-/** @param {string} url */
-const withBase = (url) => url.startsWith('/') ? base.replace(/\/$/, '') + url : url;
+const withBase = (url: string) => url.startsWith('/') ? base.replace(/\/$/, '') + url : url;
 
 // https://astro.build/config
 export default defineConfig({

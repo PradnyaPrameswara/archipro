@@ -1,10 +1,11 @@
 ---
-/** Three project tabs driven by a small accessible Astro script. */
-import Img from "@/components/site/Img.astro";
+/** Three selected projects in tabs. */
+import ProjectTabs from "@/components/islands/ProjectTabs";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 import Rule from "@/components/site/Rule.astro";
-import { withBase } from "@/lib/url";
+import { responsiveImage } from "@/lib/image";
 
-const projects = [
+const works = [
   {
     title: "House architecture design in Los Angeles, CA",
     large: "house-los-angeles-default.webp",
@@ -22,91 +23,27 @@ const projects = [
   },
 ];
 
+const projects = await Promise.all(
+  works.map(async ({ title, large, thumb }) => ({
+    value: large.replace("-default.webp", ""),
+    title,
+    photo: await responsiveImage("/assets/img/" + large, 1062),
+    thumbnail: await responsiveImage("/assets/img/" + thumb, 320),
+  })),
+);
+
 const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
-<section class="px-6 py-24" aria-labelledby="home-v1-portfolio-heading" data-portfolio>
-  <div class="mx-auto max-w-[1228px]">
+<section class="px-6 py-24" aria-labelledby="home-v1-portfolio-heading">
+  <div class="mx-auto max-w-site">
     <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-12 max-w-[720px]">
+    <div class="mb-12 max-w-intro">
       <h2 id="home-v1-portfolio-heading" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Selected works</h2>
-      <p class="leading-[1.6] text-neutral-600">{intro}</p>
+      <p class="leading-copy text-neutral-600">{intro}</p>
     </div>
-    <div class="grid items-stretch gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-[60px]">
-      <div role="tablist" aria-label="Selected architecture projects" class="flex flex-col lg:order-2">
-        {projects.map((project, index) => (
-          <button
-            type="button"
-            role="tab"
-            id={`home-v1-portfolio-tab-${index}`}
-            aria-controls="home-v1-portfolio-panel"
-            aria-selected={index === 0 ? "true" : "false"}
-            tabindex={index === 0 ? "0" : "-1"}
-            data-portfolio-tab={index}
-            data-active={index === 0 ? "true" : "false"}
-            class="group w-full cursor-pointer border-b border-neutral-300 px-5 py-7 text-left sm:px-7"
-          >
-            <span class="block text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-500 group-data-[active=true]:text-neutral-800 sm:text-3xl">{project.title}</span>
-            <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-data-[active=true]:grid-rows-[1fr]">
-              <div class="overflow-hidden">
-                <p class="mt-4 max-w-[420px] text-sm leading-[1.55] text-neutral-600">{intro}</p>
-                <span aria-hidden="true" class="mt-5 flex size-11 items-center justify-center rounded-sm bg-brand-secondary-200 text-2xl leading-none text-neutral-800">+</span>
-              </div>
-            </div>
-          </button>
-        ))}
-      </div>
-      <div id="home-v1-portfolio-panel" role="tabpanel" aria-labelledby="home-v1-portfolio-tab-0" class="min-w-0 lg:order-1" data-portfolio-panel>
-        <div class="relative aspect-[1062/726] w-full">
-          {projects.map((project, index) => (
-            <Img
-              src={"/assets/img/" + project.large}
-              alt={project.title}
-              width="1062"
-              height="726"
-              loading="lazy"
-              hidden={index !== 0}
-              data-portfolio-image={index}
-              class="absolute inset-0 h-full w-full object-cover"
-            />
-          ))}
-        </div>
-        <div class="flex items-center justify-between gap-4 pt-4 sm:pt-6">
-          <a href={withBase("/portfolio-pages/portfolio")} class="inline-flex rounded-sm bg-neutral-800 px-4 py-3 text-sm font-medium whitespace-nowrap text-neutral-100 transition-colors hover:bg-brand-primary sm:px-6">Browse all portfolio</a>
-          <div class="flex items-center gap-3">
-            {projects.map((project, index) => (
-              <Img
-                src={"/assets/img/" + project.thumb}
-                alt=""
-                width="320"
-                height="320"
-                loading="lazy"
-                data-portfolio-thumb={index}
-                data-active={index === 0 ? "true" : "false"}
-                class="size-12 shrink-0 rounded-2xl object-cover ring-2 ring-transparent transition-[box-shadow] data-[active=true]:ring-neutral-800 sm:size-[88px]"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    <ProjectTabs client:visible projects={projects} description={intro}>
+      <ButtonLink href="/portfolio-pages/portfolio" class="px-4 sm:px-6">Browse all portfolio</ButtonLink>
+    </ProjectTabs>
   </div>
 </section>
-
-<script>
-  import { initTabs } from "@/lib/tabs";
-
-  document.querySelectorAll("[data-portfolio]").forEach((root) => {
-    initTabs(root, (index, tab) => {
-      root.querySelector("[data-portfolio-panel]")?.setAttribute("aria-labelledby", tab.id);
-
-      root.querySelectorAll<HTMLImageElement>("[data-portfolio-image]").forEach((image) => {
-        image.hidden = Number(image.dataset.portfolioImage) !== index;
-      });
-
-      root.querySelectorAll<HTMLImageElement>("[data-portfolio-thumb]").forEach((thumb) => {
-        thumb.dataset.active = String(Number(thumb.dataset.portfolioThumb) === index);
-      });
-    });
-  });
-</script>

@@ -20,14 +20,21 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         brand:
           "cursor-pointer border-brand-primary bg-brand-primary text-neutral-100 duration-300 hover:scale-[0.98]",
+        light:
+          "cursor-pointer border-neutral-100 bg-neutral-100 text-neutral-800 duration-300 hover:scale-[0.98]",
+        ink: "bg-neutral-800 text-neutral-100 hover:bg-brand-primary",
+        "ink-outline":
+          "cursor-pointer border-neutral-800 text-neutral-800 hover:bg-neutral-800 hover:text-neutral-100",
       },
       size: {
         default:
           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        pill: "h-auto rounded-sm px-8 py-3 text-base",
-        "pill-sm": "h-auto rounded-sm px-6 py-2.5 text-base",
+        cta: "h-auto px-8 py-3 text-base leading-tight",
+        "cta-sm": "h-auto px-6 py-2.5 text-base",
+        action: "h-auto px-6 py-3",
+        chip: "h-auto px-4 py-2 font-normal",
         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         icon: "size-8",
         "icon-xs":
@@ -35,6 +42,7 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        "icon-xl": "size-12",
       },
     },
     defaultVariants: {

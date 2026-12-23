@@ -1,26 +1,19 @@
 ---
 /**
- * Marquee: CSS keyframes from global.css. The track is duplicated in markup
- * (second copy aria-hidden) so translateX(-50%) loops seamlessly. The global
+ * Marquee: a strip that scrolls sideways and pauses on hover. The content is
+ * repeated (later copies aria-hidden) so the loop has no gap. The global
  * reduced-motion rule stops it.
  */
 interface Props {
-  /** seconds per loop (default 30) */
-  duration?: number;
-  /** pause the loop on hover */
-  pauseOnHover?: boolean;
-  /** Number of identical item groups inside the track. */
+  /** Even number of identical groups inside the track */
   copies?: number;
-  class?: string;
 }
 
-const { duration = 30, pauseOnHover = false, copies = 2, class: className } = Astro.props;
+const { copies = 2 } = Astro.props;
 ---
 
-<div
-  class:list={["marquee overflow-hidden", pauseOnHover && "marquee-track-paused-on-hover", className]}
->
-  <div class="marquee-track" style={`animation-duration: ${duration}s`}>
+<div class="group/marquee overflow-hidden">
+  <div class="flex w-max animate-marquee group-hover/marquee:[animation-play-state:paused]">
     {Array.from({ length: copies }, (_, index) => (
       <div class="flex flex-none items-center gap-9 pr-9" aria-hidden={index === 0 ? undefined : "true"}>
         <slot />

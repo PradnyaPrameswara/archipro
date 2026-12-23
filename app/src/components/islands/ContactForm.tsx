@@ -44,14 +44,14 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
 
   if (status === "success") {
     return (
-      <div className="rounded-3xl bg-neutral-200 p-8 text-center" role="status">
+      <div className="rounded-lg bg-neutral-200 p-8 text-center" role="status">
         <p className="text-lg font-medium text-neutral-800">Your message was accepted for processing.</p>
       </div>
     );
   }
 
   const fieldClass =
-    "h-12 w-full rounded-sm border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
+    "h-12 w-full rounded-lg border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -84,7 +84,7 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
       <div className="space-y-2">
         <Label htmlFor="Service">Service</Label>
         <Select name="Service">
-          <SelectTrigger id="Service" className="w-full data-[size=default]:h-12 rounded-sm border-neutral-300 bg-neutral-100 px-5 text-base">
+          <SelectTrigger id="Service" className="w-full data-[size=default]:h-12 rounded-lg border-neutral-300 bg-neutral-100 px-5 text-base">
             <SelectValue placeholder="ex. General construction" />
           </SelectTrigger>
           <SelectContent>
@@ -96,10 +96,10 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
       </div>
       <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="Message">Message</Label>
-        <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project..." className="min-h-32 w-full rounded-3xl border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
+        <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project..." className="min-h-32 w-full rounded-lg border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
       </div>
       <div className="sm:col-span-2">
-        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"} >
+        <Button type="submit" variant="brand" size="cta" disabled={status === "submitting"}>
           {status === "submitting" ? "Please wait..." : "Send message"}
         </Button>
         {status === "error" && (

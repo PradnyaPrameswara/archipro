@@ -18,7 +18,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
 
 <div class:list={["group/card", className]}>
   <a href={withBase(href)} class="block no-underline">
-    <div data-motion="reveal" class="mb-5 h-[380px] overflow-hidden rounded-3xl max-lg:h-[300px]">
+    <div data-motion="reveal" class="mb-5 h-[380px] overflow-hidden rounded-lg max-lg:h-[300px]">
       {
         photoSrc ? (
           <Img
@@ -32,7 +32,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
         )
       }
     </div>
-    <h3 class="mb-1 text-2xl leading-[1.25em] font-medium tracking-tightest text-neutral-800">{name}</h3>
+    <h3 class="mb-1 text-2xl leading-tight font-medium tracking-tightest text-neutral-800">{name}</h3>
     <p class="text-base text-neutral-600">{role}</p>
   </a>
   {
@@ -48,7 +48,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${name} on ${s.label}`}
-                class="flex size-9 items-center justify-center rounded-sm border border-neutral-300 text-neutral-800 no-underline transition-colors duration-300 hover:border-brand-primary hover:text-brand-primary"
+                class="flex size-9 items-center justify-center rounded-lg border border-neutral-300 text-neutral-800 no-underline transition-colors duration-300 hover:border-brand-primary hover:text-brand-primary"
               >
                 {isKnown ? (
                   <SocialIcon name={iconName as "facebook" | "instagram" | "linkedin" | "pinterest"} class="size-4" />

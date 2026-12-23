@@ -30,15 +30,15 @@ export default function QuoteForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-3xl bg-neutral-200 p-8">
+      <div role="status" className="rounded-lg bg-neutral-200 p-8">
         <p className="text-xl font-medium text-neutral-800">Your quote request was accepted for processing.</p>
         <p className="mt-3 text-base text-neutral-600">The submission service acknowledged your request.</p>
       </div>
     );
   }
 
-  const fieldClass = "h-12 w-full rounded-sm border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
-  const selectClass = "data-[size=default]:h-12 w-full rounded-sm border-neutral-300 bg-neutral-100 px-5 text-base";
+  const fieldClass = "h-12 w-full rounded-lg border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
+  const selectClass = "data-[size=default]:h-12 w-full rounded-lg border-neutral-300 bg-neutral-100 px-5 text-base";
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -86,7 +86,7 @@ export default function QuoteForm() {
         <Input id="Quote-Company" name="Company" required maxLength={256} placeholder="ex. Company" className={fieldClass} />
       </div>
       <div className="sm:col-span-2">
-        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"}>
+        <Button type="submit" variant="brand" size="cta" disabled={status === "submitting"}>
           {status === "submitting" ? "Please wait..." : "Get more information"}
         </Button>
         {status === "error" && (

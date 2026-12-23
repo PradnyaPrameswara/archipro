@@ -36,18 +36,18 @@ const { Content } = await render(service);
       />
     )}
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/85 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
-    <div class="relative z-10 mx-auto max-w-[1228px]">
+    <div class="relative z-10 mx-auto max-w-site">
       <div class="max-w-[680px]">
-        <h1 id="service-detail-title" class="mb-5 text-[clamp(2.6rem,5vw,5.5rem)] font-medium leading-[1.08] tracking-tightest text-neutral-100">
+        <h1 id="service-detail-title" class="mb-5 text-[clamp(2.6rem,5vw,5.5rem)] font-medium leading-heading tracking-tightest text-neutral-100">
           {title}
         </h1>
-        <p class="max-w-[338px] text-base leading-[1.55] text-neutral-100">{excerpt}</p>
+        <p class="max-w-[338px] text-base leading-copy text-neutral-100">{excerpt}</p>
       </div>
     </div>
   </section>
 
   <section class="px-6 py-12 sm:py-16" aria-label="Service description">
-    <div class="mx-auto max-w-[626px]">
+    <div class="mx-auto max-w-article">
       <RichText>
         <Content />
       </RichText>
