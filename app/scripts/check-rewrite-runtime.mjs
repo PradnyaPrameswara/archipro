@@ -53,8 +53,8 @@ const runtimePatterns = [
 
 const sourcePatterns = [
   ...runtimePatterns,
-  ["useEffect call", /\b(?:React\.)?useEffect\s*\(/],
-  ["useEffect import", /\bimport\s*\{[^}]*\buseEffect\b[^}]*\}\s*from\s*["']react["']/s],
+  ["React effect hook call", /\b(?:React\.)?use(?:Layout|Insertion)?Effect\s*\(/],
+  ["React effect hook import", /\bimport\s*\{[^}]*\buse(?:Layout|Insertion)?Effect\b[^}]*\}\s*from\s*["']react["']/s],
   ["legacy runtime import", /(?:\bfrom\s*|\bimport\s*|\brequire\s*\()\s*["'](?:@radix-ui\/|@webflow\/|jquery(?:\/|["'])|gsap(?:\/|["'])|webflow(?:\/|["']))/i],
   ["Webflow interaction markup", /\bdata-wf-(?:page|site|domain|[a-z-]+)=|\bdata-w-id=/i],
 ];

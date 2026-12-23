@@ -2,7 +2,8 @@
  * Request A Quote form matched to landing-pages/request-a-quote.html.
  * The API requires a configured server-side webhook; no direct email is sent.
  */
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -22,7 +23,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 export default function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form));
@@ -106,9 +107,9 @@ export default function QuoteForm() {
         <Input id="Quote-Company" name="Company" required maxLength={256} placeholder="ex. Company" className={fieldClass} />
       </div>
       <div className="sm:col-span-2">
-        <button type="submit" disabled={status === "submitting"} className="cursor-pointer rounded-full border border-brand-primary bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 transition-transform hover:scale-[0.98] disabled:opacity-60">
+        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"}>
           {status === "submitting" ? "Please wait..." : "Get more information"}
-        </button>
+        </Button>
         {status === "error" && (
           <p className="mt-3 text-sm text-system-red" role="alert">Your quote request could not be sent. Please try again later.</p>
         )}

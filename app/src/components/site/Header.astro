@@ -153,7 +153,7 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
 
   const mobileMenu = document.getElementById("mobile-menu");
 
-  const pagesDropdown = header?.querySelector("[data-pages-dropdown]");
+  const pagesDropdown = header?.querySelector<HTMLElement>("[data-pages-dropdown]");
 
   const pagesToggle = document.getElementById("pages-toggle");
 
@@ -165,16 +165,6 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
     header?.toggleAttribute("data-open", open);
 
     mobileMenu?.toggleAttribute("data-open", open);
-
-    if (mobileMenu) {
-      mobileMenu.style.display = open ? "block" : "";
-
-      mobileMenu.style.visibility = open ? "visible" : "";
-
-      mobileMenu.style.opacity = open ? "1" : "";
-
-      mobileMenu.style.transform = open ? "translateY(0)" : "";
-    }
 
     mobileToggle?.setAttribute("aria-expanded", String(open));
 
@@ -296,27 +286,6 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none;
-  }
-
-  @media (max-width: 990px) {
-    #site-header #mobile-menu[data-open] {
-      visibility: visible;
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    #site-header #nav-toggle[aria-expanded="true"] span:first-child {
-      transform: translateY(6.5px) rotate(45deg);
-    }
-
-    #site-header #nav-toggle[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0;
-    }
-
-    #site-header #nav-toggle[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-6.5px) rotate(-45deg);
-    }
   }
 </style>
 
