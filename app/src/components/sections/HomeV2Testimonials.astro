@@ -83,36 +83,12 @@ const testimonials = [
 </section>
 
 <script>
+  import { initTabs } from "@/lib/tabs";
+
   document.querySelectorAll("[data-reviews]").forEach((root) => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-review-tab]")];
-
-    function activate(index: number) {
-      tabs.forEach((tab, tabIndex) => {
-        const active = index === tabIndex;
-        tab.dataset.active = String(active);
-        tab.setAttribute("aria-selected", String(active));
-        tab.tabIndex = active ? 0 : -1;
-      });
-
+    initTabs(root, (index) => {
       root.querySelectorAll<HTMLElement>("[data-review-panel]").forEach((panel) => {
         panel.hidden = Number(panel.dataset.reviewPanel) !== index;
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activate(index));
-      tab.addEventListener("keydown", (event) => {
-        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
-
-        event.preventDefault();
-
-        const next = event.key === "Home" ? 0
-          : event.key === "End" ? tabs.length - 1
-          : event.key === "ArrowRight" || event.key === "ArrowDown" ? (index + 1) % tabs.length
-          : (index + tabs.length - 1) % tabs.length;
-
-        activate(next);
-        tabs[next]?.focus();
       });
     });
   });

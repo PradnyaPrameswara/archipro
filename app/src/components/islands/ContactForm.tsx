@@ -2,8 +2,6 @@
  * ContactForm: shared by the three contact pages. Posts to /api/contact and
  * swaps to a success or error message in place.
  */
-import { useState, type SubmitEvent } from "react";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useFormSubmission } from "@/hooks/use-form-submission";
 
 const services = [
   "Architectural design",
@@ -27,42 +26,21 @@ const services = [
   "Project management",
 ];
 
-type Status = "idle" | "submitting" | "success" | "error";
+function toFields(data: FormData) {
+  const fields = Object.fromEntries(data);
+
+  // The v2 layout asks for one full name; the API takes the two parts.
+  if (!data.has("Full Name")) return fields;
+
+  const [firstName = "", ...lastName] = String(fields["Full Name"]).trim().split(/\s+/);
+
+  delete fields["Full Name"];
+
+  return { ...fields, "First Name": firstName, "Last Name": lastName.join(" ") };
+}
 
 export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" }) {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setStatus("submitting");
-
-    try {
-      const data = Object.fromEntries(new FormData(form));
-
-      if (variant === "v2") {
-        const [firstName = "", ...lastName] = String(data["Full Name"] ?? "").trim().split(/\s+/);
-
-        data["First Name"] = firstName;
-
-        data["Last Name"] = lastName.join(" ");
-
-        delete data["Full Name"];
-      }
-
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-  }
+  const { status, handleSubmit } = useFormSubmission("/api/contact", toFields);
 
   if (status === "success") {
     return (

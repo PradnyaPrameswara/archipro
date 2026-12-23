@@ -6,7 +6,7 @@ Website for an architecture studio, built with:
 - React 19 islands for forms, tabs, accordion and lightbox
 - Tailwind CSS 4
 - GSAP with ScrollTrigger for motion, in `src/scripts/motion.ts`
-- shadcn/ui components built on Base UI (no Radix)
+- shadcn/ui components (`ui-sdk-nova`) built on UI SDK
 
 ## Run and verify
 

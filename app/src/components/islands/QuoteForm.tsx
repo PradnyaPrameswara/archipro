@@ -2,11 +2,11 @@
  * Request a quote form. The API requires a configured server-side webhook;
  * no direct email is sent.
  */
-import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useFormSubmission } from "@/hooks/use-form-submission";
 
 const services = [
   "Architectural design", "Interior design", "Urban planning",
@@ -18,36 +18,15 @@ const services = [
 
 const locations = ["Los Angeles, CA", "San Francisco, CA"];
 
-type Status = "idle" | "submitting" | "success" | "error";
+function toFields(data: FormData) {
+  return {
+    ...Object.fromEntries(data),
+    Name: [data.get("First Name"), data.get("Last Name")].filter(Boolean).join(" ").trim(),
+  };
+}
 
 export default function QuoteForm() {
-  const [status, setStatus] = useState<Status>("idle");
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
-
-    // Preserve the existing API contract without introducing a new backend.
-    data.Name = [data["First Name"], data["Last Name"]].filter(Boolean).join(" ").trim();
-
-    setStatus("submitting");
-
-    try {
-      const response = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) throw new Error("Quote endpoint rejected the request");
-
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-  }
+  const { status, handleSubmit } = useFormSubmission("/api/quote", toFields);
 
   if (status === "success") {
     return (

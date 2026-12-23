@@ -93,7 +93,7 @@ try {
   await amsterdam.click();
 
   await page.waitForFunction(() =>
-    Boolean(document.querySelector('[role="tab"][data-active]')?.textContent?.includes("Amsterdam")),
+    Boolean(document.querySelector('[role="tab"][data-selected]')?.textContent?.includes("Amsterdam")),
   );
 
   const officeImage = page.getByRole("img", { name: "Archipro office in Amsterdam, NL" });

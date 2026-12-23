@@ -2,49 +2,27 @@
  * SubscribeForm: newsletter form. Posts to /api/subscribe, which requires a
  * configured downstream receiver.
  */
-import { useState, type SubmitEvent } from "react";
-
 import { Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-
-type Status = "idle" | "submitting" | "success" | "error";
+import { cn } from "cn";
+import { useFormSubmission } from "@/hooks/use-form-submission";
 
 interface SubscribeFormProps {
   variant?: "footer" | "hero" | "newsletter";
 }
 
+function toFields(data: FormData) {
+  return { email: data.get("Email"), website: data.get("website") };
+}
+
 export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps) {
-  const [status, setStatus] = useState<Status>("idle");
+  const { status, handleSubmit } = useFormSubmission("/api/subscribe", toFields);
 
   const hero = variant === "hero";
 
   const newsletter = variant === "newsletter";
-
-  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const formData = new FormData(form);
-    const email = formData.get("Email");
-    const website = formData.get("website");
-    setStatus("submitting");
-
-    try {
-      const response = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, website }),
-      });
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      setStatus("success");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
-  }
 
   if (status === "success") {
     return (

@@ -42,7 +42,7 @@ function* walk(directory) {
   }
 }
 
-const forbiddenPackages = /^(?:@radix-ui\/|@webflow\/|jquery$|webflow$|webflow-js$)/i;
+const forbiddenPackages = /^(?:@radix-ui\/|@base-ui\/|@webflow\/|jquery$|webflow$|webflow-js$)/i;
 
 const manifest = JSON.parse(readFileSync(join(appRoot, "package.json"), "utf8"));
 
@@ -63,7 +63,7 @@ const vendorPatterns = [
 const sourcePatterns = [
   ...vendorPatterns,
   ["React effect hook", /\buse(?:Layout|Insertion)?Effect\b/],
-  ["legacy import", /(?:\bfrom\s*|\bimport\s*|\brequire\s*\()\s*["'](?:@radix-ui\/|jquery(?:\/|["']))/i],
+  ["legacy import", /(?:\bfrom\s*|\bimport\s*|\brequire\s*\()\s*["'](?:@radix-ui\/|@base-ui\/|jquery(?:\/|["']))/i],
   ["CommonJS", /\brequire\s*\(|\bmodule\.exports\b/],
 ];
 

@@ -55,7 +55,7 @@ export default function ContactOfficeTabs() {
           <TabsTrigger
             key={office.id}
             value={office.id}
-            className="flex-none rounded-sm px-3 py-2 text-xs font-medium text-neutral-100 data-active:bg-neutral-100 data-active:text-neutral-800 sm:px-5 sm:text-sm"
+            className="flex-none rounded-sm px-3 py-2 text-xs font-medium text-neutral-100 data-[selected]:bg-neutral-100 data-[selected]:text-neutral-800 sm:px-5 sm:text-sm"
           >
             {office.city}
           </TabsTrigger>

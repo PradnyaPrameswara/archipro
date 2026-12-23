@@ -93,43 +93,18 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 </section>
 
 <script>
+  import { initTabs } from "@/lib/tabs";
+
   document.querySelectorAll("[data-portfolio]").forEach((root) => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-portfolio-tab]")];
-    const panel = root.querySelector<HTMLElement>("[data-portfolio-panel]");
+    initTabs(root, (index, tab) => {
+      root.querySelector("[data-portfolio-panel]")?.setAttribute("aria-labelledby", tab.id);
 
-    function select(index: number) {
-      tabs.forEach((tab, tabIndex) => {
-        const active = tabIndex === index;
-        tab.dataset.active = String(active);
-        tab.setAttribute("aria-selected", String(active));
-        tab.tabIndex = active ? 0 : -1;
-      });
-
-      panel?.setAttribute("aria-labelledby", tabs[index]?.id ?? "");
-
-      root.querySelectorAll<HTMLImageElement>("[data-portfolio-image]").forEach((img) => {
-        img.hidden = Number(img.dataset.portfolioImage) !== index;
+      root.querySelectorAll<HTMLImageElement>("[data-portfolio-image]").forEach((image) => {
+        image.hidden = Number(image.dataset.portfolioImage) !== index;
       });
 
       root.querySelectorAll<HTMLImageElement>("[data-portfolio-thumb]").forEach((thumb) => {
         thumb.dataset.active = String(Number(thumb.dataset.portfolioThumb) === index);
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => select(index));
-      tab.addEventListener("keydown", (event) => {
-        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
-
-        event.preventDefault();
-
-        const next = event.key === "Home" ? 0
-          : event.key === "End" ? tabs.length - 1
-          : event.key === "ArrowRight" || event.key === "ArrowDown" ? (index + 1) % tabs.length
-          : (index + tabs.length - 1) % tabs.length;
-
-        select(next);
-        tabs[next]?.focus();
       });
     });
   });
