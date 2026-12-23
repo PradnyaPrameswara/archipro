@@ -1,4 +1,4 @@
-name: Verify Astro rewrite
+name: Verify site
 
 on:
   pull_request:
@@ -34,11 +34,8 @@ jobs:
       - name: Build Astro
         run: npm run build
 
-      - name: Reject legacy runtime dependencies
-        run: npm run check:rewrite -- --require-build
-
-      - name: Check migrated routes and local assets
-        run: npm run check:readiness
+      - name: Check for legacy code and broken or unused assets
+        run: npm run check:site -- --require-build
 
       - name: Verify form delivery and failure contracts
         run: npm run test:forms
