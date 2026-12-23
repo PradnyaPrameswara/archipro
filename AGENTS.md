@@ -12,8 +12,10 @@
    `useInsertionEffect`). Use, in order of preference: CSS, an Astro
    `<script>`, React event handlers, state derived during render, ref
    callbacks, and `key`-based remounts.
-4. **No Radix UI.** shadcn/ui components use the Base UI style (`base-nova`,
-   `@base-ui/react`). Never add `@radix-ui/*` packages.
+4. **UI SDK only.** shadcn/ui components use the `ui-sdk-nova` style on
+   `@ui-sdk/react`. Never add `@radix-ui/*` or `@base-ui/*`. Before using UI
+   SDK, read `app/node_modules/@ui-sdk/react/docs/llms.txt`. Both `@ui-sdk`
+   packages are betas: keep them pinned to the same exact version.
 5. **No legacy code**: no Webflow runtime, markup or hotlinks, no jQuery, no
    class-based React, no CommonJS, no `var`.
 6. **Images are WebP**, stored in `app/public/assets` and rendered with
@@ -31,7 +33,7 @@
 | Framework | Astro 7: prerendered pages, `@astrojs/node` standalone adapter for `/api/*` |
 | Language | TypeScript (`astro/tsconfigs/strict`) |
 | Islands | React 19 |
-| Components | shadcn/ui, style `base-nova` (Base UI, no Radix) |
+| Components | shadcn/ui, style `ui-sdk-nova` (`@ui-sdk/react`) |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), tokens in `src/styles/global.css` |
 | Motion | GSAP with ScrollTrigger, in `src/scripts/motion.ts` only |
 | Font | Archivo variable (`@fontsource-variable/archivo`, width axis) |
@@ -53,6 +55,7 @@ wide cut of Archivo. Bands run the full width of the page. Change values in
 - `components/pages/`: home page compositions. `components/sections/`: page sections.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
 - `components/site/`: header, footer, buttons, links, image wrapper.
+- `hooks/use-form-submission.ts`: submission state for every form. `lib/tabs.ts`: tab lists that ship no React.
 - `layouts/Base.astro`: head, SEO metadata, header and footer.
 
 ## Installed agent tooling (verified working)

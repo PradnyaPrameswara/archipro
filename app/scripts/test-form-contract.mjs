@@ -49,7 +49,14 @@ const { port: receiverPort } = receiver.address();
 const endpoint = "http://127.0.0.1:" + receiverPort;
 
 function startAstro(port, webhook) {
-  const env = { ...process.env, FORM_WEBHOOK_URL: webhook, FORM_WEBHOOK_TOKEN: "test-token" };
+  const env = {
+    ...process.env,
+    FORM_WEBHOOK_URL: webhook,
+    FORM_WEBHOOK_TOKEN: "test-token",
+    // Astro detaches `astro dev` when it detects a coding agent, which would
+    // leave this script without a server to control. This skips the detection.
+    ASTRO_DEV_BACKGROUND: "1",
+  };
 
   // On Windows npm is a .cmd shim, which Node's spawn cannot execute without
   // a shell (EINVAL). Invoke cmd.exe directly instead of shell: true to avoid
@@ -94,7 +101,7 @@ function stopAstro({ child }) {
 }
 
 async function ready(base, logs) {
-  for (let attempt = 0; attempt < 80; attempt += 1) {
+  for (let attempt = 0; attempt < 360; attempt += 1) {
     try {
       const response = await fetch(base + "/api/contact", { method: "GET" });
 

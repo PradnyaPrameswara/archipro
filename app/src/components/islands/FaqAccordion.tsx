@@ -1,5 +1,5 @@
 /**
- * FaqAccordion: rounded question cards with a +/- affordance. Base UI
+ * FaqAccordion: rounded question cards with a +/- affordance. UI SDK
  * Accordion owns the open state, so there is no effect.
  */
 import {

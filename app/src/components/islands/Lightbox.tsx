@@ -1,5 +1,5 @@
 /**
- * Lightbox: Base UI Dialog with focus trap, Escape and scroll lock built in.
+ * Lightbox: UI SDK Dialog with focus trap, Escape and scroll lock built in.
  * Video content mounts only while open (conditional render, no effects).
  * Usage from Astro: pass the trigger as the default slot (children).
  */

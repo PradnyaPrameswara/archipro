@@ -32,7 +32,7 @@ export default function OfficeLocations() {
             <TabsTrigger
               key={location.value}
               value={location.value}
-              className="w-full justify-start border-0 bg-transparent p-0 text-left text-xl font-medium text-neutral-500 data-active:text-neutral-800 sm:text-2xl"
+              className="w-full justify-start border-0 bg-transparent p-0 text-left text-xl font-medium text-neutral-500 data-[selected]:text-neutral-800 sm:text-2xl"
             >
               {location.label}
             </TabsTrigger>

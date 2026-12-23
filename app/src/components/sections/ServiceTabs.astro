@@ -65,39 +65,14 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 </section>
 
 <script>
+  import { initTabs } from "@/lib/tabs";
+
   document.querySelectorAll("[data-services]").forEach((root) => {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-service-tab]")];
-    const panel = root.querySelector<HTMLElement>("[data-service-panel]");
-
-    function activate(index: number) {
-      tabs.forEach((tab, tabIndex) => {
-        const selected = tabIndex === index;
-        tab.dataset.active = String(selected);
-        tab.setAttribute("aria-selected", String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-      });
-
-      panel?.setAttribute("aria-labelledby", tabs[index]?.id ?? "");
+    initTabs(root, (index, tab) => {
+      root.querySelector("[data-service-panel]")?.setAttribute("aria-labelledby", tab.id);
 
       root.querySelectorAll<HTMLElement>("[data-service-image], [data-service-description]").forEach((element) => {
         element.hidden = Number(element.dataset.serviceImage ?? element.dataset.serviceDescription) !== index;
-      });
-    }
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => activate(index));
-      tab.addEventListener("keydown", (event) => {
-        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) return;
-
-        event.preventDefault();
-
-        const next = event.key === "Home" ? 0
-          : event.key === "End" ? tabs.length - 1
-          : event.key === "ArrowRight" || event.key === "ArrowDown" ? (index + 1) % tabs.length
-          : (index + tabs.length - 1) % tabs.length;
-
-        activate(next);
-        tabs[next]?.focus();
       });
     });
   });
