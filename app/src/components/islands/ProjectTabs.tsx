@@ -31,7 +31,7 @@ export default function ProjectTabs({ projects, description, children }: Project
       <TabsList variant="stack" aria-label="Selected architecture projects" className="lg:order-2">
         {projects.map((project) => (
           <TabsTrigger variant="stack" key={project.value} value={project.value} className="group flex-col items-start px-5 py-7 sm:px-7">
-            <span className="block text-2xl leading-heading tracking-tightest text-neutral-500 group-data-[selected]:text-neutral-800 sm:text-3xl">{project.title}</span>
+            <span className="block font-heading text-2xl font-semibold leading-heading tracking-tightest text-neutral-500 group-data-[selected]:text-neutral-800 sm:text-3xl">{project.title}</span>
             <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-data-[selected]:grid-rows-[1fr]">
               <span className="overflow-hidden">
                 <span className="mt-4 block max-w-copy text-sm leading-copy font-normal text-neutral-600">{description}</span>

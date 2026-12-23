@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { chromium } from "playwright";
+import { chromium, type Locator } from "playwright";
 
 const browser = await chromium.launch({ headless: true });
 
@@ -8,72 +8,65 @@ try {
 
   await page.goto("http://127.0.0.1:4321/home-pages/home-v1", { waitUntil: "networkidle" });
 
-  const mobileToggle = page.locator("#nav-toggle");
+  const hydrated = (name: string) =>
+    page.waitForFunction((part) => {
+      const island = document.querySelector('astro-island[component-url*="' + part + '"]');
 
-  const mobileMenu = page.locator("#mobile-menu");
+      return island && !island.hasAttribute("ssr");
+    }, name, { timeout: 15000 });
+
+  const hasFocus = (locator: Locator) => locator.evaluate((element) => element.contains(document.activeElement));
+
+  await hydrated("MobileNav");
+
+  const mobileToggle = page.getByRole("button", { name: "Open menu" });
+
+  const sheet = page.getByRole("dialog", { name: "Menu" });
 
   await mobileToggle.click();
+  await sheet.getByRole("link", { name: "Portfolio", exact: true }).waitFor({ timeout: 3000 });
 
-  if ((await mobileToggle.getAttribute("aria-expanded")) !== "true") {
-    throw new Error("Mobile menu did not report expanded=true");
-  }
-
-  // The menu fades in over 300 ms; checking in the same event-loop tick
-  // reports an opacity close to zero even when the open state is correct.
-  await page.waitForFunction(() => {
-    const menu = document.getElementById("mobile-menu");
-
-    if (!menu?.hasAttribute("data-open")) return false;
-
-    const styles = getComputedStyle(menu);
-
-    return styles.visibility === "visible" && Number(styles.opacity) >= 0.95;
-  }, undefined, { timeout: 3000 });
-
-  if (!(await mobileMenu.isVisible())) {
-    const diagnostics = await mobileMenu.evaluate((menu) => {
-      const style = getComputedStyle(menu);
-
-      const rect = menu.getBoundingClientRect();
-
-      return {
-        open: menu.hasAttribute("data-open"),
-        display: style.display,
-        visibility: style.visibility,
-        opacity: style.opacity,
-        width: rect.width,
-        height: rect.height,
-        headerOpen: menu.closest("header")?.hasAttribute("data-open"),
-      };
-    });
-
-    console.error("Mobile menu diagnostics:", JSON.stringify(diagnostics));
-
-    throw new Error("Mobile menu did not become visible");
-  }
+  if (!(await hasFocus(sheet))) throw new Error("Opening the mobile menu did not move focus into it");
 
   await page.keyboard.press("Escape");
+  await sheet.waitFor({ state: "hidden", timeout: 3000 });
 
-  if ((await mobileToggle.getAttribute("aria-expanded")) !== "false") {
-    throw new Error("Escape failed to close mobile navigation");
-  }
+  if (!(await hasFocus(mobileToggle))) throw new Error("Escape did not return focus to the menu button");
 
+  // Widening the window hands over to the desktop menu.
+  await mobileToggle.click();
+  await sheet.waitFor({ timeout: 3000 });
   await page.setViewportSize({ width: 1440, height: 900 });
+  await sheet.waitFor({ state: "hidden", timeout: 3000 });
+  await hydrated("DesktopNav");
 
-  await page.reload({ waitUntil: "networkidle" });
+  const pagesToggle = page.getByRole("button", { name: "Pages" });
 
-  const pagesToggle = page.locator("#pages-toggle");
+  const panelLink = page.getByRole("link", { name: "Home V2", exact: true });
 
+  await pagesToggle.hover();
+  await panelLink.waitFor({ timeout: 3000 });
+  await page.mouse.move(700, 800);
+  await panelLink.waitFor({ state: "hidden", timeout: 3000 });
   await pagesToggle.focus();
+  await page.keyboard.press("Enter");
+  await panelLink.waitFor({ timeout: 3000 });
 
   if ((await pagesToggle.getAttribute("aria-expanded")) !== "true") {
-    throw new Error("Keyboard focus failed to expand the desktop menu");
+    throw new Error("Enter did not report the Pages menu as expanded");
+  }
+
+  await page.keyboard.press("Tab");
+
+  if (!(await hasFocus(page.getByRole("link", { name: "Home V1", exact: true })))) {
+    throw new Error("Tab did not move into the open Pages menu");
   }
 
   await page.keyboard.press("Escape");
+  await panelLink.waitFor({ state: "hidden", timeout: 3000 });
 
-  if ((await pagesToggle.getAttribute("aria-expanded")) !== "false") {
-    throw new Error("Escape failed to dismiss desktop dropdown");
+  if ((await pagesToggle.getAttribute("aria-expanded")) !== "false" || !(await hasFocus(pagesToggle))) {
+    throw new Error("Escape did not close the Pages menu and return focus to its button");
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -84,11 +77,7 @@ try {
 
   await amsterdam.scrollIntoViewIfNeeded();
 
-  await page.waitForFunction(() => {
-    const island = document.querySelector('astro-island[component-url*="OfficeLocations"]');
-
-    return island && !island.hasAttribute("ssr");
-  }, undefined, { timeout: 15000 });
+  await hydrated("OfficeLocations");
 
   await amsterdam.click();
 
@@ -106,12 +95,7 @@ try {
 
   await faq.scrollIntoViewIfNeeded();
 
-  await page.waitForFunction(() => {
-    const island = [...document.querySelectorAll("astro-island")]
-      .find((element) => element.getAttribute("component-url")?.includes("FaqAccordion"));
-
-    return island && !island.hasAttribute("ssr");
-  }, undefined, { timeout: 15000 });
+  await hydrated("FaqAccordion");
 
   await faq.click();
 

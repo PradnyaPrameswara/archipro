@@ -36,7 +36,7 @@ export default function SiteTabs({ items }: { items: TabItem[] }) {
                 key={item.value}
                 value={item.value}
                 variant="stack"
-                className="group py-6 text-2xl tracking-tightest text-neutral-500 data-[selected]:text-neutral-800 sm:text-3xl"
+                className="group py-6 font-heading text-2xl font-semibold tracking-tightest text-neutral-500 data-[selected]:text-neutral-800 sm:text-3xl"
               >
                 <span className="block w-full">
                   <span className="flex items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export default function SiteTabs({ items }: { items: TabItem[] }) {
                       <span className="hidden group-data-[selected]:inline">−</span>
                     </span>
                   </span>
-                  <span className="hidden max-w-[300px] pt-4 text-base leading-copy font-normal tracking-normal text-neutral-600 group-data-[selected]:block">
+                  <span className="hidden max-w-[300px] pt-4 font-sans text-base leading-copy font-normal tracking-normal text-neutral-600 group-data-[selected]:block">
                     {item.content}
                   </span>
                 </span>

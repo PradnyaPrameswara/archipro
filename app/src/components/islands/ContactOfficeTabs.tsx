@@ -29,7 +29,7 @@ export default function ContactOfficeTabs({ offices }: { offices: Office[] }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-neutral-800/70 to-transparent" />
           <div className="relative z-10 max-w-[330px] p-6 text-neutral-100 sm:p-10">
-            <p className="mb-5 text-2xl font-medium">{office.name}</p>
+            <p className="mb-5 font-heading text-2xl font-semibold">{office.name}</p>
             <p className="text-sm text-neutral-200">Email address</p>
             <a href={"mailto:" + office.email} className="mb-4 block text-sm font-medium underline-offset-2 hover:underline">{office.email}</a>
             <p className="text-sm text-neutral-200">Phone number</p>

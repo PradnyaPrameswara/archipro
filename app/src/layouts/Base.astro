@@ -1,6 +1,7 @@
 ---
 /** Base layout: document head, SEO metadata, header and footer. */
 import "@/styles/global.css";
+import { Font } from "astro:assets";
 import Header from "@/components/site/Header.astro";
 import Footer from "@/components/site/Footer.astro";
 import { withBase } from "@/lib/url";
@@ -33,6 +34,8 @@ const socialImage = ogImage && (Astro.site ? new URL(withBase(ogImage), Astro.si
     {socialImage && <meta property="og:image" content={socialImage} />}
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
+    <Font cssVariable="--font-sofia-sans" preload={[{ subset: "latin", style: "normal" }]} />
+    <Font cssVariable="--font-sofia-sans-condensed" preload={[{ subset: "latin", style: "normal" }]} />
     <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
     <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />

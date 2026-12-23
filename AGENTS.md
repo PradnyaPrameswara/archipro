@@ -43,7 +43,7 @@
 | Components | shadcn/ui, style `ui-sdk-nova` (`@ui-sdk/react`) |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), tokens in `src/styles/global.css` |
 | Motion | GSAP with ScrollTrigger, in `src/scripts/motion.ts` only |
-| Font | Archivo variable (`@fontsource-variable/archivo`, width axis) |
+| Fonts | Sofia Sans for text, Sofia Sans Condensed for headings (`fonts` in `astro.config.ts`) |
 | Icons | lucide-react; brand icons in `SocialIcon.astro` |
 | Linting | oxlint + vendored `anti-slop` plugin (dmmulroy) |
 
@@ -51,9 +51,13 @@
 
 A drawing sheet: cool paper background, navy ink, blueprint-blue primary,
 yellow only as a small accent. Corners are square (radius tokens are 1 to 2px).
-Sections open with a hairline (`Rule.astro`) and a left-aligned heading in the
-wide cut of Archivo. Bands run the full width of the page. Change values in
-`global.css`, not in components.
+Sections open with a hairline (`Rule.astro`) and a left-aligned heading in
+Sofia Sans Condensed. h1 to h3 get it from the base layer; other large labels
+use `font-heading font-semibold`. Its narrow, sign-lettering shapes suit the
+drawing sheet and keep the site apart from the ProForma site
+(`property-landingpage-prototype`), which sets wide Archivo
+headlines. Bands run the full width of the page. Change values in `global.css`,
+not in components.
 
 ## Layout of `app/src`
 
@@ -61,6 +65,7 @@ wide cut of Archivo. Bands run the full width of the page. Change values in
 - `content/`: Markdown collections (services, portfolio, posts, categories, team), schemas in `content.config.ts`.
 - `components/pages/`: home page compositions. `components/sections/`: page sections.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
+- `lib/navigation.ts`: menu links. `islands/DesktopNav` (Navigation Menu) and `islands/MobileNav` (Sheet) render them, and each hydrates only at its own widths.
 - `components/site/`: header, footer, buttons, links, image wrapper.
 - `hooks/use-form-submission.ts`: submission state for every form. `lib/image.ts`: responsive image attributes for `Img` and islands.
 - `layouts/Base.astro`: head, SEO metadata, header and footer.
