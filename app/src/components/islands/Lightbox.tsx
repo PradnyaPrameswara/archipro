@@ -12,6 +12,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { withBase } from "@/lib/url";
 
 interface LightboxProps {
   children: ReactNode;
@@ -35,10 +36,10 @@ export default function Lightbox({ children, label, imageSrc, imageAlt = "", vid
         <DialogDescription className="sr-only">{label}</DialogDescription>
         {videoSrc ? (
           <video className="max-h-[80vh] w-full rounded-2xl" controls autoPlay playsInline>
-            <source src={videoSrc} type="video/mp4" />
+            <source src={withBase(videoSrc)} type="video/mp4" />
           </video>
         ) : (
-          imageSrc && <img src={imageSrc} alt={imageAlt} className="max-h-[80vh] w-full rounded-2xl object-contain" />
+          imageSrc && <img src={withBase(imageSrc)} alt={imageAlt} className="max-h-[80vh] w-full rounded-2xl object-contain" />
         )}
       </DialogContent>
     </Dialog>

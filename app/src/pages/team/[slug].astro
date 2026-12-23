@@ -6,6 +6,7 @@ import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 export const getStaticPaths = (async () => {
   const members = await getCollection("team");
@@ -75,7 +76,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
           <h2 id="team-articles-heading" class="mb-3 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">Articles by</h2>
           <p class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">{name}</p>
         </div>
-        <a href="/blog-pages/blog-v1" class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">Browse all articles</a>
+        <a href={withBase("/blog-pages/blog-v1")} class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">Browse all articles</a>
       </div>
       {authoredPosts.length > 0 ? (
         <div class="grid gap-6 md:grid-cols-2">

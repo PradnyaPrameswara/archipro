@@ -4,6 +4,7 @@
  * slides in from the left and the text shifts right (CSS only).
  */
 import { ArrowUpRight } from "lucide-react";
+import { withBase } from "@/lib/url";
 
 interface Props {
   href: string;
@@ -21,7 +22,7 @@ const isSmall = variant === "small";
 ---
 
 <a
-  href={href}
+  href={withBase(href)}
   class:list={[
     "group/btn inline-flex items-center justify-center gap-1.5 rounded-sm border text-center font-medium leading-[1.25em] no-underline transition-transform duration-300 hover:scale-[0.98]",
     isSmall ? "px-4 py-2 text-sm" : "px-8 py-3 text-base",

@@ -3,6 +3,7 @@
  * bodies. UI SDK manages the selection; no React effects.
  */
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { withBase } from "@/lib/url";
 
 export interface TabItem {
   value: string;
@@ -19,7 +20,7 @@ export default function SiteTabs({ items }: { items: TabItem[] }) {
           {items.map((item) => (
             <TabsContent key={item.value} value={item.value} className="mt-0">
               <img
-                src={item.image}
+                src={withBase(item.image)}
                 alt={"Project process: " + item.label}
                 width={1292}
                 height={1196}

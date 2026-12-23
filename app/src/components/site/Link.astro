@@ -1,8 +1,10 @@
 ---
+import { withBase } from "@/lib/url";
 /**
  * Link: two stacked copies of the label; on hover the top copy slides up and
  * the other slides in from below (CSS only).
  */
+
 interface Props {
   href: string;
   label: string;
@@ -31,7 +33,7 @@ const colorClass =
 ---
 
 <a
-  href={href}
+  href={withBase(href)}
   class:list={[
     "group/link inline-block align-top text-base leading-[1.25em] no-underline transition-colors duration-300",
     colorClass,

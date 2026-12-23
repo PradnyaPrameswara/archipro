@@ -29,6 +29,22 @@ npm run test:forms
 
 To serve the production build, run `node dist/server/entry.mjs` from `app/`.
 
+## GitHub Pages
+
+`.github/workflows/deploy-pages.yml` publishes `dist/client` on every push to
+`main`. It reads the site URL and subpath from the Pages settings, so a custom
+domain needs no code change. To build the same output locally:
+
+```sh
+SITE_URL=https://pradnyaprameswara.github.io BASE_PATH=/property-website-prototype npm run build
+```
+
+Write links and asset paths from the root and pass them through `withBase` in
+`src/lib/url.ts`. `Link`, `SiteButton`, `Img` and the cards already do this, and
+Markdown is handled in `astro.config.mjs`.
+
+Pages cannot run the form endpoints, so forms there show their error message.
+
 ## Images
 
 Photographs live in `public/assets/img` as WebP. Render them with

@@ -9,6 +9,7 @@ import Link from "@/components/site/Link.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import { ChevronDown } from "lucide-react";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const topLevel = [
   { href: "/", label: "Home" },
@@ -68,7 +69,7 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
 <header id="site-header" class="absolute top-0 right-0 left-0 z-50 border-b border-neutral-300 bg-background">
   <div class="mx-auto flex max-w-[1276px] items-center gap-4 px-6 py-3">
     {/* Brand */}
-    <a href="/" aria-label="Archipro — home" class="block shrink-0">
+    <a href={withBase("/")} aria-label="Archipro — home" class="block shrink-0">
       <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto max-w-none" />
     </a>
 
@@ -251,7 +252,7 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
 
       setPagesExpanded(false);
 
-      header?.querySelector<HTMLElement>('a[href="/company-pages/about"]')?.focus();
+      header?.querySelector<HTMLElement>('a[href$="/company-pages/about"]')?.focus();
     }
   });
 

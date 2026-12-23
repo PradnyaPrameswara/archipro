@@ -3,9 +3,10 @@
  * Static checks for the site: no legacy runtime or vendor leftovers in the
  * source, public files or build output, no React effect hooks, and an asset
  * folder where every reference resolves, nothing is unused and photographs
- * are WebP.
+ * are WebP. In the build output every local link and asset must exist and sit
+ * under BASE_PATH when that is set.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -131,6 +132,21 @@ if (requireBuild && !existsSync(clientDirectory)) {
 
 let outputCount = 0;
 
+// Built with BASE_PATH set, every local URL must carry that prefix.
+const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
+
+function checkLocalUrl(url) {
+  const path = decodeURI(url.replace(/[?#].*$/, ""));
+
+  if (path !== base && !path.startsWith(base + "/")) return "URL outside the base path";
+
+  const target = join(clientDirectory, path.slice(base.length));
+
+  const candidates = [target, target + ".html", join(target, "index.html")];
+
+  return candidates.some((candidate) => existsSync(candidate) && statSync(candidate).isFile()) ? "" : "broken local URL";
+}
+
 for (const file of walk(clientDirectory)) {
   if (!emittedTypes.has(extname(file))) continue;
   const content = readFileSync(file, "utf8");
@@ -139,9 +155,14 @@ for (const file of walk(clientDirectory)) {
 
   if (extname(file) !== ".html") continue;
 
-  for (const [reference] of content.matchAll(assetReference)) {
-    if (!existsSync(join(clientDirectory, reference))) {
-      violations.push(relative(appRoot, file) + ": missing asset " + reference);
+  for (const [, attribute, value] of content.matchAll(/\s(href|src|srcset|poster|component-url|renderer-url)="([^"]*)"/g)) {
+    const urls = attribute === "srcset" ? value.split(",").map((part) => part.trim().split(" ")[0]) : [value];
+
+    for (const url of urls) {
+      if (!url.startsWith("/") || url.startsWith("//")) continue;
+      const problem = checkLocalUrl(url);
+
+      if (problem) violations.push(relative(appRoot, file) + ": " + problem + " " + url);
     }
   }
 }
@@ -157,5 +178,5 @@ if (violations.length > 0) {
   for (const message of violations) console.error("FAIL " + message);
   process.exitCode = 1;
 } else {
-  console.log("PASS no legacy runtime or vendor references, no effect hooks, all assets resolve.");
+  console.log("PASS no legacy runtime or vendor references, no effect hooks, all local URLs resolve.");
 }

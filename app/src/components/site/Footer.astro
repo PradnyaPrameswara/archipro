@@ -8,6 +8,7 @@ import SubscribeForm from "@/components/islands/SubscribeForm";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Credit from "@/components/site/Credit.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const columns: { heading: string; links: { href: string; label: string }[] }[] = [
   {
@@ -94,7 +95,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
     {/* Bottom bar */}
     <div class="flex flex-col items-start justify-between gap-6 pt-8 min-[767px]:flex-row min-[767px]:items-end">
       <div>
-        <a href="/" aria-label="Archipro — home">
+        <a href={withBase("/")} aria-label="Archipro — home">
           <Img src="/assets/brand/logo-dark.svg" alt="Archipro" width="192" height="44" class="h-11 w-auto" />
         </a>
         <p class="mt-2 text-sm text-neutral-400">Copyright © Archipro — Architecture Studio</p>

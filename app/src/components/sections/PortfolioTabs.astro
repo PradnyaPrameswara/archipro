@@ -2,6 +2,7 @@
 /** Three project tabs driven by a small accessible Astro script. */
 import Img from "@/components/site/Img.astro";
 import Rule from "@/components/site/Rule.astro";
+import { withBase } from "@/lib/url";
 
 const projects = [
   {
@@ -71,7 +72,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
           ))}
         </div>
         <div class="flex items-center justify-between gap-4 pt-4 sm:pt-6">
-          <a href="/portfolio-pages/portfolio" class="inline-flex rounded-sm bg-neutral-800 px-4 py-3 text-sm font-medium whitespace-nowrap text-neutral-100 transition-colors hover:bg-brand-primary sm:px-6">Browse all portfolio</a>
+          <a href={withBase("/portfolio-pages/portfolio")} class="inline-flex rounded-sm bg-neutral-800 px-4 py-3 text-sm font-medium whitespace-nowrap text-neutral-100 transition-colors hover:bg-brand-primary sm:px-6">Browse all portfolio</a>
           <div class="flex items-center gap-3">
             {projects.map((project, index) => (
               <Img

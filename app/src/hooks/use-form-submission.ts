@@ -1,5 +1,7 @@
 import { useState, type SubmitEvent } from "react";
 
+import { withBase } from "@/lib/url";
+
 type SubmissionStatus = "idle" | "submitting" | "success" | "error";
 
 type FormFields = Record<string, FormDataEntryValue | null>;
@@ -20,7 +22,7 @@ export function useFormSubmission(endpoint: string, toFields: (data: FormData) =
     setStatus("submitting");
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(withBase(endpoint), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body,

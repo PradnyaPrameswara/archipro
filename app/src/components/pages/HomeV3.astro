@@ -15,6 +15,7 @@ import Rule from "@/components/site/Rule.astro";
 
 import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const officeProjects = [
   { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
@@ -59,11 +60,11 @@ const officeProjects = [
         <h2 id="office-projects-heading" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
         <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
       </div>
-      <a href="/contact-pages/contact-v1" class="inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Get in touch</a>
+      <a href={withBase("/contact-pages/contact-v1")} class="inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Get in touch</a>
     </div>
     <Slider label="Browse featured architecture and interior projects">
       {officeProjects.map((project) => (
-        <a href={"/portfolio/" + project.slug} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-3xl bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
+        <a href={withBase("/portfolio/" + project.slug)} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-3xl bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
           <div class="aspect-[710/428] min-w-0 overflow-hidden rounded-2xl bg-neutral-200">
             <Img
               src={"/assets/img/" + project.image}
@@ -115,7 +116,7 @@ const officeProjects = [
       <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
     </div>
     <div class="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <a href="/contact-pages/contact-v1" class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
+      <a href={withBase("/contact-pages/contact-v1")} class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-3xl bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
         <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" height="796" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
         <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-neutral-800/90 via-neutral-800/35 to-transparent"></span>
         <span class="relative z-10">

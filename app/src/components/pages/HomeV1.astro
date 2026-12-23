@@ -12,6 +12,7 @@ import PostsGrid from "@/components/sections/PostsGrid.astro";
 import HomeV1Testimonials from "@/components/sections/HomeV1Testimonials.astro";
 import ProcessCards from "@/components/sections/ProcessCards.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 
 const heroImage = "/assets/img/designing-places.webp";
@@ -90,7 +91,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         <p class="mb-6 max-w-[420px] leading-[1.6] text-neutral-600">
           {serviceDescription}
         </p>
-        <a href="/service-pages/services" class="inline-flex w-fit rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">
+        <a href={withBase("/service-pages/services")} class="inline-flex w-fit rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">
           Browse all services
         </a>
       </div>

@@ -5,6 +5,7 @@ import SubscribeForm from "@/components/islands/SubscribeForm";
 import Credit from "@/components/site/Credit.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const socials = [
   { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
@@ -20,11 +21,11 @@ const socials = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Coming soon - Archipro</title>
     <meta name="description" content="Something new is coming from the Archipro architecture studio." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
   </head>
   <body class="min-h-screen bg-background font-sans tracking-tightest text-neutral-800">
     <header class="flex justify-center px-6 py-6">
-      <a href="/" aria-label="Archipro home">
+      <a href={withBase("/")} aria-label="Archipro home">
         <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto" />
       </a>
     </header>
