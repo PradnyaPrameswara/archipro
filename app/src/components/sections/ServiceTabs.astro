@@ -2,6 +2,7 @@
 /** Service tabs with one photograph per service. */
 import SiteButton from "@/components/site/SiteButton.astro";
 import Img from "@/components/site/Img.astro";
+import Rule from "@/components/site/Rule.astro";
 
 const services = [
   { title: "Exterior design", image: "exterior-design-service-tab.webp" },
@@ -15,10 +16,11 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 
 <section class="px-6 pb-24 pt-28 sm:pt-40" aria-labelledby="home-v3-services-title" data-services>
   <div class="mx-auto max-w-[1228px]">
-    <div class="mx-auto mb-14 max-w-[500px] text-center">
+    <Rule class="mb-5 bg-neutral-800" />
+    <div class="mb-14 max-w-[720px]">
       <h2 id="home-v3-services-title" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">From concept to completion</h2>
-      <p class="mx-auto mb-7 max-w-[426px] leading-[1.6] text-neutral-600">{intro}</p>
-      <div class="flex justify-center">
+      <p class="mb-7 max-w-[426px] leading-[1.6] text-neutral-600">{intro}</p>
+      <div class="flex">
         <SiteButton href="/service-pages/services" label="Browse all services" />
       </div>
     </div>
@@ -38,7 +40,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
           >
             <span class="flex items-center justify-between gap-4">
               <span class="text-2xl font-medium leading-[1.2] tracking-tightest text-neutral-800 sm:text-3xl">{service.title}</span>
-              <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full border border-neutral-800 text-xl text-neutral-800">+</span>
+              <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-sm border border-neutral-800 text-xl text-neutral-800">+</span>
             </span>
             <span data-service-description={index} hidden={index !== 0} class="mt-4 block max-w-[320px] text-sm leading-[1.6] text-neutral-600">{intro}</span>
           </button>

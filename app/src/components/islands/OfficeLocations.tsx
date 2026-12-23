@@ -27,12 +27,12 @@ export default function OfficeLocations() {
   return (
     <Tabs defaultValue={locations[0].value} className="w-full">
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_minmax(240px,0.65fr)] lg:gap-12">
-        <TabsList className="flex h-auto w-full flex-col items-stretch gap-5 bg-transparent p-0 lg:order-2">
+        <TabsList className="flex h-auto group-data-horizontal/tabs:h-auto w-full flex-col items-stretch gap-5 bg-transparent p-0 lg:order-2">
           {locations.map((location) => (
             <TabsTrigger
               key={location.value}
               value={location.value}
-              className="w-full justify-start border-0 bg-transparent p-0 text-left text-xl font-medium text-neutral-400 data-active:text-neutral-800 sm:text-2xl"
+              className="w-full justify-start border-0 bg-transparent p-0 text-left text-xl font-medium text-neutral-500 data-active:text-neutral-800 sm:text-2xl"
             >
               {location.label}
             </TabsTrigger>

@@ -6,6 +6,7 @@ import OfficeLocations from "@/components/islands/OfficeLocations";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import SiteButton from "@/components/site/SiteButton.astro";
 import Img from "@/components/site/Img.astro";
+import Rule from "@/components/site/Rule.astro";
 
 const description =
   "Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.";
@@ -62,7 +63,8 @@ const gallery = [
 
   <section class="px-6 py-24" aria-labelledby="contact-v1-offices">
     <div class="mx-auto max-w-[1228px]">
-      <div class="mx-auto mb-10 max-w-[520px] text-center">
+      <Rule class="mb-5 bg-neutral-800" />
+      <div class="mb-10 max-w-[720px]">
         <h2 id="contact-v1-offices" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           Tour our office space
         </h2>
@@ -72,7 +74,7 @@ const gallery = [
     </div>
   </section>
 
-  <section class="mx-4 rounded-3xl bg-brand-secondary-200 px-6 py-24 sm:mx-6" aria-labelledby="contact-v1-faq">
+  <section class="bg-brand-secondary-200 px-6 py-24" aria-labelledby="contact-v1-faq">
     <div class="mx-auto grid max-w-[1228px] items-start gap-10 lg:grid-cols-[0.7fr_1fr]">
       <div>
         <h2 id="contact-v1-faq" class="mb-6 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">

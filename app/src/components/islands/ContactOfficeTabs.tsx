@@ -50,12 +50,12 @@ export default function ContactOfficeTabs() {
           </div>
         </TabsContent>
       ))}
-      <TabsList className="relative z-20 mx-auto -mt-[64px] mb-5 flex h-auto w-fit max-w-[calc(100%-24px)] flex-wrap gap-1 rounded-full bg-neutral-800/60 p-1.5 backdrop-blur-sm sm:-mt-[72px]">
+      <TabsList className="relative z-20 mx-auto -mt-[64px] mb-5 flex h-auto group-data-horizontal/tabs:h-auto w-fit max-w-[calc(100%-24px)] flex-wrap gap-1 rounded-sm bg-neutral-800/60 p-1.5 backdrop-blur-sm sm:-mt-[72px]">
         {offices.map((office) => (
           <TabsTrigger
             key={office.id}
             value={office.id}
-            className="flex-none rounded-full px-3 py-2 text-xs font-medium text-neutral-100 data-active:bg-neutral-100 data-active:text-neutral-800 sm:px-5 sm:text-sm"
+            className="flex-none rounded-sm px-3 py-2 text-xs font-medium text-neutral-100 data-active:bg-neutral-100 data-active:text-neutral-800 sm:px-5 sm:text-sm"
           >
             {office.city}
           </TabsTrigger>

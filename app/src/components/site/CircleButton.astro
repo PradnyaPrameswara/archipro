@@ -17,10 +17,10 @@ const { label = "Open", variant = "default", class: className } = Astro.props;
   role="img"
   aria-label={label}
   class:list={[
-    "relative z-10 flex size-12 min-h-12 min-w-12 cursor-pointer items-center justify-center self-start overflow-hidden rounded-full max-lg:size-10 max-lg:min-h-10 max-lg:min-w-10",
+    "relative z-10 flex size-12 min-h-12 min-w-12 cursor-pointer items-center justify-center self-start overflow-hidden rounded-sm max-lg:size-10 max-lg:min-h-10 max-lg:min-w-10",
     variant === "light"
       ? "bg-neutral-200"
-      : "bg-neutral-100 shadow-[0_1px_1px_#0e0e0e0f,0_4px_4px_#d3d3d30f]",
+      : "bg-neutral-100",
     className,
   ]}
 >

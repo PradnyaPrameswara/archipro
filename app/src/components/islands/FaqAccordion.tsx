@@ -25,7 +25,7 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         >
           <AccordionTrigger className="w-full justify-between gap-4 py-0 text-left text-base leading-[1.35] font-medium text-neutral-800 hover:no-underline [&_[data-slot=accordion-trigger-icon]]:hidden sm:text-lg">
             <span>{item.question}</span>
-            <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-lg leading-none text-neutral-800 group-aria-expanded/accordion-trigger:bg-neutral-800 group-aria-expanded/accordion-trigger:text-white">
+            <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-white text-lg leading-none text-neutral-800 group-aria-expanded/accordion-trigger:bg-neutral-800 group-aria-expanded/accordion-trigger:text-white">
               <span className="group-aria-expanded/accordion-trigger:hidden">+</span>
               <span className="hidden group-aria-expanded/accordion-trigger:inline">−</span>
             </span>

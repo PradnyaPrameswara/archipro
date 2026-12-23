@@ -67,7 +67,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
           placeholder="Enter your email"
           aria-label="Email address"
           className={cn(
-            "h-14 rounded-full border-neutral-100 bg-neutral-100 pr-32 pl-6 text-neutral-800 placeholder:text-neutral-500 md:text-base",
+            "h-14 rounded-sm border-neutral-100 bg-neutral-100 pr-32 pl-6 text-neutral-800 placeholder:text-neutral-500 md:text-base",
             newsletter && "border-neutral-300",
             hero && "h-12 px-5 sm:h-14 sm:pr-40",
           )}

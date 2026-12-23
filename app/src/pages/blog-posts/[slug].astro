@@ -95,7 +95,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         {authorInfo && author && (
           <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-neutral-200 px-6 py-5">
             <a href={"/team/" + authorInfo.slug} class="flex min-w-0 items-center gap-3">
-              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-full object-cover" loading="lazy" />
+              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-sm object-cover" loading="lazy" />
               <span>
                 <span class="block text-sm font-medium text-neutral-800">{author.name}</span>
                 <span class="block text-xs text-neutral-600">{author.role}</span>
@@ -132,7 +132,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         <h2 id="related-articles-heading" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           Related articles
         </h2>
-        <a href="/blog-pages/blog-v1" class="rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">
+        <a href="/blog-pages/blog-v1" class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">
           Browse all articles
         </a>
       </div>

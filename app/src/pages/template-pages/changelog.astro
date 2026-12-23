@@ -4,6 +4,16 @@ import Base from "@/layouts/Base.astro";
 
 const releases = [
   {
+    version: "3.0",
+    date: "2026-12-23",
+    title: "Drawing sheet identity",
+    changes: [
+      "New palette, wide Archivo headings, square corners and full-width bands.",
+      "GSAP draws section rules, uncovers cards and moves photographs on scroll.",
+      "Icons on About and Contact V2 are visible again.",
+    ],
+  },
+  {
     version: "2.0",
     date: "2026-12-23",
     title: "Independent Astro site",
@@ -29,7 +39,7 @@ const display = (date: string) => new Date(date).toLocaleDateString("en-US", { d
           <article class="rounded-3xl bg-brand-secondary-200 px-7 py-9 sm:px-10">
             <div class="mb-5 flex flex-wrap items-center gap-5">
               <time datetime={release.date} class="text-sm text-neutral-600">{display(release.date)}</time>
-              <span class="rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{release.version}</span>
+              <span class="rounded-sm bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{release.version}</span>
             </div>
             <h2 class="mb-3 text-3xl font-medium tracking-tightest text-neutral-800">{release.title}</h2>
             <ul class="list-disc space-y-1 pl-5 text-base leading-[1.6] text-neutral-600">

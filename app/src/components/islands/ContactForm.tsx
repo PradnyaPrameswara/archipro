@@ -73,7 +73,7 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
   }
 
   const fieldClass =
-    "h-12 w-full rounded-full border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
+    "h-12 w-full rounded-sm border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -106,7 +106,7 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
       <div className="space-y-2">
         <Label htmlFor="Service">Service</Label>
         <Select name="Service">
-          <SelectTrigger id="Service" className="h-12 w-full rounded-full border-neutral-300 bg-neutral-100 px-5 text-base">
+          <SelectTrigger id="Service" className="w-full data-[size=default]:h-12 rounded-sm border-neutral-300 bg-neutral-100 px-5 text-base">
             <SelectValue placeholder="ex. General construction" />
           </SelectTrigger>
           <SelectContent>
@@ -121,7 +121,7 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
         <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project..." className="min-h-32 w-full rounded-3xl border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
       </div>
       <div className="sm:col-span-2">
-        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"} className="shadow-[0_4px_8px_#4d91e11a]">
+        <Button type="submit" variant="brand" size="pill" disabled={status === "submitting"} >
           {status === "submitting" ? "Please wait..." : "Send message"}
         </Button>
         {status === "error" && (

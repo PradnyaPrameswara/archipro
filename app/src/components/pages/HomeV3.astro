@@ -11,6 +11,7 @@ import ServiceTabs from "@/components/sections/ServiceTabs.astro";
 import PostsGrid from "@/components/sections/PostsGrid.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import ProcessTabs from "@/components/sections/ProcessTabs.astro";
+import Rule from "@/components/site/Rule.astro";
 
 import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
@@ -25,7 +26,7 @@ const officeProjects = [
 ---
 
 {/* Hero: photographic card with a responsive email form */}
-<section class="relative isolate mx-4 mt-4 min-h-[426px] overflow-hidden rounded-3xl bg-neutral-800 sm:mx-6 sm:min-h-[600px] lg:min-h-[770px]">
+<section class="relative isolate min-h-[426px] overflow-hidden bg-neutral-800 sm:min-h-[600px] lg:min-h-[770px]">
   <Img
     src="/assets/img/modern-mountain-house.webp"
     alt="Modern mountain house with exterior deck"
@@ -36,7 +37,7 @@ const officeProjects = [
     class="absolute inset-0 h-full w-full object-cover object-center"
   />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/35 via-neutral-800/10 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-[1228px] items-end px-5 pb-10 pt-36 sm:min-h-[600px] sm:px-10 lg:min-h-[770px] lg:pb-32">
+  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-[1276px] items-end px-6 pb-10 pt-36 sm:min-h-[600px] lg:min-h-[770px] lg:pb-32">
     <div class="w-full max-w-[626px]">
       <h1 class="max-w-[16ch] text-[clamp(2rem,3.8vw,4.8rem)] lg:max-w-[22ch] lg:text-[clamp(2rem,3.5vw,3.8rem)] leading-[1.08] font-medium tracking-tightest text-neutral-100">
         <span class="lg:block">Crafting spaces with</span> <span class="lg:block">purpose and personality</span>
@@ -58,7 +59,7 @@ const officeProjects = [
         <h2 id="office-projects-heading" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
         <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
       </div>
-      <a href="/contact-pages/contact-v1" class="inline-flex rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Get in touch</a>
+      <a href="/contact-pages/contact-v1" class="inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Get in touch</a>
     </div>
     <Slider label="Browse featured architecture and interior projects">
       {officeProjects.map((project) => (
@@ -76,7 +77,7 @@ const officeProjects = [
           <div>
             <h3 class="mb-5 text-2xl font-medium leading-[1.2] tracking-tightest text-neutral-800 sm:text-3xl">{project.title}</h3>
             <p class="mb-6 leading-[1.6] text-neutral-600">Architecture and interior design projects from the Archipro portfolio.</p>
-            <span class="inline-flex rounded-full border border-neutral-800 px-5 py-2.5 text-sm font-medium transition-colors group-hover:bg-neutral-800 group-hover:text-neutral-100">View project</span>
+            <span class="inline-flex rounded-sm border border-neutral-800 px-5 py-2.5 text-sm font-medium transition-colors group-hover:bg-neutral-800 group-hover:text-neutral-100">View project</span>
           </div>
         </a>
       ))}
@@ -86,7 +87,7 @@ const officeProjects = [
 
 <ProcessTabs variant="v3" />
 
-{/* Dark photo-backed inquiry band */}
+{/* Photo-backed inquiry band */}
 <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 py-24 sm:py-32" aria-labelledby="home-v3-inquiry">
   <Img
     src="/assets/img/minimalist-beige-sofa-setup.webp"
@@ -97,10 +98,10 @@ const officeProjects = [
     class="absolute inset-x-0 bottom-0 -z-10 h-full w-full object-cover object-bottom"
   />
   <div class="relative z-10 mx-auto max-w-[1228px]">
-    <div class="max-w-[450px]">
-      <h2 id="home-v3-inquiry" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-100 sm:text-5xl">Let’s work together. Get a quote today.</h2>
-      <p class="mb-7 max-w-[392px] leading-[1.6] text-neutral-200">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
-      <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
+    <div class="max-w-[520px] bg-background p-6 sm:p-10">
+      <h2 id="home-v3-inquiry" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
+      <p class="mb-7 max-w-[392px] leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
+      <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
   </div>
 </section>
@@ -108,7 +109,8 @@ const officeProjects = [
 {/* Trust collage: image testimonial, two statistics and a quote card */}
 <section class="px-6 py-24" aria-labelledby="home-v3-trust">
   <div class="mx-auto max-w-[1228px]">
-    <div class="mx-auto mb-12 max-w-[470px] text-center">
+    <Rule class="mb-5 bg-neutral-800" />
+    <div class="mb-12 max-w-[720px]">
       <h2 id="home-v3-trust" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
       <p class="leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
     </div>
@@ -153,7 +155,7 @@ const officeProjects = [
       <p class="mb-6 max-w-[310px] leading-[1.6] text-neutral-600">
         Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
       </p>
-      <a href="https://www.instagram.com/archipro" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-full bg-brand-primary px-6 py-3 text-base font-medium text-neutral-100 hover:bg-neutral-800">@archipro</a>
+      <a href="https://www.instagram.com/archipro" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-sm bg-brand-primary px-6 py-3 text-base font-medium text-neutral-100 hover:bg-neutral-800">@archipro</a>
     </div>
     <SocialSlider />
   </div>

@@ -23,11 +23,11 @@ const isSmall = variant === "small";
 <a
   href={href}
   class:list={[
-    "group/btn inline-flex items-center justify-center gap-1.5 rounded-full border text-center font-medium leading-[1.25em] no-underline transition-transform duration-300 hover:scale-[0.98]",
+    "group/btn inline-flex items-center justify-center gap-1.5 rounded-sm border text-center font-medium leading-[1.25em] no-underline transition-transform duration-300 hover:scale-[0.98]",
     isSmall ? "px-4 py-2 text-sm" : "px-8 py-3 text-base",
     isLight
       ? "border-neutral-100 bg-neutral-100 text-neutral-800"
-      : "border-brand-primary bg-brand-primary text-neutral-100 shadow-[0_4px_8px_#4d91e11a]",
+      : "border-brand-primary bg-brand-primary text-neutral-100",
     className,
   ]}
 >
@@ -36,7 +36,7 @@ const isSmall = variant === "small";
     <span
       aria-hidden="true"
       class:list={[
-        "size-3 min-h-3 min-w-3 rounded-full transition-all duration-300 group-hover/btn:w-0 group-hover/btn:min-w-0 group-hover/btn:scale-0 group-hover/btn:opacity-0",
+        "size-3 min-h-3 min-w-3 rounded-sm transition-all duration-300 group-hover/btn:w-0 group-hover/btn:min-w-0 group-hover/btn:scale-0 group-hover/btn:opacity-0",
         isLight ? "bg-neutral-800" : "bg-neutral-100",
       ]}
     ></span>

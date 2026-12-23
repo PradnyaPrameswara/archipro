@@ -1,6 +1,6 @@
 ---
 /**
- * HomeV1: centred hero, partner marquee, services, studio teaser, selected
+ * HomeV1: hero, partner marquee, services, studio teaser, selected
  * works, quote call to action, process cards, testimonials, latest articles.
  */
 import SiteButton from "@/components/site/SiteButton.astro";
@@ -15,8 +15,6 @@ import Img from "@/components/site/Img.astro";
 
 
 const heroImage = "/assets/img/designing-places.webp";
-
-const heroOverlay = "/assets/img/hero-linear-bg.webp";
 
 const studioImage = "/assets/img/inside-firm.webp";
 
@@ -34,26 +32,25 @@ const partners = [
 const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
-{/* Hero: centred heading over the house photograph. */}
-<section class="relative isolate mx-4 mt-4 min-h-[450px] overflow-hidden rounded-3xl bg-brand-secondary-200 sm:mx-6 sm:min-h-[660px] lg:min-h-[770px]" aria-labelledby="home-v1-title">
-  <Img src={heroOverlay} alt="" aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full object-cover" />
-  <Img
-    src={heroImage}
-    alt="Minimalist architecture exterior"
-    width="1584"
-    height="900"
-    fetchpriority="high"
-    loading="eager"
-    class="pointer-events-none absolute inset-0 h-full w-full object-contain object-bottom lg:translate-y-24"
-  />
-  <div class="relative z-10 mx-auto flex max-w-[730px] flex-col items-center px-6 pt-36 text-center sm:pt-36 lg:pt-36">
-    <h1 id="home-v1-title" class="text-[clamp(2rem,4vw,3.8rem)] leading-[1.05] font-medium tracking-tightest text-neutral-800">
-      <span class="lg:block">Designing places that feel</span> <span class="lg:block">as good as they look</span>
+{/* Hero: the house cut-out standing on a blueprint-blue field. */}
+<section class="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-brand-primary pt-32 lg:pt-36" aria-labelledby="home-v1-title">
+  <div class="mx-auto grid w-full max-w-[1276px] items-end gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+    <h1 id="home-v1-title" class="max-w-[14ch] text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.98] font-medium tracking-tightest text-neutral-100">
+      Designing places that feel as good as they look
     </h1>
-    <div class="mt-4 sm:mt-7">
-      <SiteButton href="/contact-pages/contact-v1" label="Get in touch" class="max-sm:px-5 max-sm:py-2" />
+    <div class="lg:pb-3">
+      <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
     </div>
   </div>
+  <Img
+    src={heroImage}
+    alt="Timber-clad house with a terrace and pool"
+    width="1584"
+    fetchpriority="high"
+    loading="eager"
+    data-motion="rise"
+    class="pointer-events-none mt-10 h-[300px] w-full max-w-none object-cover object-left-bottom sm:h-auto lg:-mb-px"
+  />
 </section>
 
 {/* Partner logos */}
@@ -93,7 +90,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         <p class="mb-6 max-w-[420px] leading-[1.6] text-neutral-600">
           {serviceDescription}
         </p>
-        <a href="/service-pages/services" class="inline-flex w-fit rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">
+        <a href="/service-pages/services" class="inline-flex w-fit rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">
           Browse all services
         </a>
       </div>
@@ -105,6 +102,8 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         image="/assets/img/construction.webp"
         alt="Decorative ceramic vases and candles"
         description={serviceDescription}
+        fit="contain"
+        tall
       />
       <ServiceFeatureCard
         href="/service-pages/services"
@@ -119,10 +118,10 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 </section>
 
 {/* Studio photograph behind the quote call to action */}
-<section class="relative isolate mx-4 overflow-hidden rounded-3xl bg-neutral-800 sm:mx-6">
-  <Img src={studioImage} alt="" width="2800" height="1308" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+<section class="relative isolate overflow-hidden bg-neutral-800">
+  <Img src={studioImage} alt="" width="2800" height="1308" loading="lazy" data-motion="drift" class="absolute inset-0 h-full w-full object-cover" />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/90 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto max-w-[1228px] px-6 py-24 sm:py-36 lg:py-48">
+  <div class="relative z-10 mx-auto max-w-[1276px] px-6 py-24 sm:py-36 lg:py-48">
     <div class="max-w-[350px]">
       <h2 class="mb-5 text-4xl leading-[1.08] font-medium tracking-tightest text-neutral-100 sm:text-5xl">Inside the firm</h2>
       <p class="mb-8 text-lg leading-[1.55] text-neutral-200">
@@ -151,7 +150,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
       width="2160"
       height="1005"
       loading="lazy"
-      class="mx-auto -mt-16 w-full object-contain object-bottom sm:-mt-24"
+      class="mx-auto mt-10 w-full object-contain object-bottom sm:-mt-24"
     />
   </div>
 </section>

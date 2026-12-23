@@ -8,29 +8,24 @@ interface Props {
   alt: string;
   description: string;
   tall?: boolean;
+  /** contain keeps a tall cut-out whole; cover fills the card width */
+  fit?: "contain" | "cover";
   class?: string;
 }
 
-const { href, title, image, alt, description, tall = false, class: className } = Astro.props;
+const { href, title, image, alt, description, tall = false, fit = "cover", class: className } = Astro.props;
 ---
 
 <a
+  data-motion="reveal"
   href={href}
   class:list={[
-    "group relative block overflow-hidden rounded-3xl bg-neutral-200",
-    tall ? "h-[464px]" : "h-[375px]",
+    "group flex flex-col overflow-hidden bg-brand-secondary-200",
+    tall ? "h-[520px]" : "h-[440px]",
     className,
   ]}
 >
-  <Img
-    src={image}
-    alt={alt}
-    width="1160"
-    height={tall ? 928 : 748}
-    loading="lazy"
-    class="absolute inset-0 h-full w-full object-cover object-bottom transition-transform duration-500 group-hover:scale-[1.02]"
-  />
-  <div class="relative z-10 max-w-[360px] p-6 sm:p-8">
+  <div class="max-w-[440px] p-6 sm:p-8">
     <h3 class="mb-3 text-2xl font-medium tracking-tightest text-neutral-800">
       {title}
     </h3>
@@ -38,4 +33,15 @@ const { href, title, image, alt, description, tall = false, class: className } =
       {description}
     </p>
   </div>
+  <Img
+    src={image}
+    alt={alt}
+    width="1160"
+    height={tall ? 928 : 748}
+    loading="lazy"
+    class:list={[
+      "min-h-0 w-full flex-1 origin-bottom object-bottom transition-transform duration-500 group-hover:scale-[1.02]",
+      fit === "cover" ? "object-cover" : "object-contain",
+    ]}
+  />
 </a>

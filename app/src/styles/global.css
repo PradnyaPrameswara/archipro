@@ -1,39 +1,39 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* Design tokens. Components read these through the theme below. */
 :root {
-  --radius: 0.625rem;
+  --radius: 2px;
 
   /* Neutrals */
   --neutral-100: #ffffff;
-  --neutral-200: #f6f6f6;
-  --neutral-300: #e7e7e7;
-  --neutral-400: #d0d0d0;
-  --neutral-500: #a0a0a0;
-  --neutral-600: #717171;
-  --neutral-700: #424242;
-  --neutral-800: #121212;
+  --neutral-200: #dfe7ee;
+  --neutral-300: #c6d1db;
+  --neutral-400: #a3b3c1;
+  --neutral-500: #5d7083;
+  --neutral-600: #40566b;
+  --neutral-700: #21384f;
+  --neutral-800: #0e1e31;
 
   /* Brand colours */
-  --brand-primary: #f6694b;
-  --brand-secondary-100: #80896d;
-  --brand-secondary-200: #fef9f3;
-  --brand-secondary-300: #c4afa1;
-  --brand-secondary-400: #ffa693;
-  --brand-secondary-500: #ced8ba;
+  --brand-primary: #2346c7;
+  --brand-secondary-100: #1c3a5e;
+  --brand-secondary-200: #dae5f0;
+  --brand-secondary-300: #a8bdd1;
+  --brand-secondary-400: #f2dc4e;
+  --brand-secondary-500: #b7d0ec;
 
   /* System colours */
-  --system-green: #74d184;
-  --system-red: #fe566b;
-  --system-blue: #64a7ff;
+  --system-green: #1f7a4d;
+  --system-red: #c4263a;
+  --system-blue: #2f6fd6;
 
   /* shadcn semantic tokens mapped onto the palette */
-  --background: var(--neutral-100);
+  --background: #eff3f6;
   --foreground: var(--neutral-800);
   --card: var(--neutral-100);
   --card-foreground: var(--neutral-800);
@@ -111,13 +111,13 @@
   --color-system-red: var(--system-red);
   --color-system-blue: var(--system-blue);
 
-  --font-sans: "Inter Tight Variable", "Inter Tight", sans-serif;
-  --tracking-tightest: -0.03em;
+  --font-sans: "Archivo Variable", "Archivo", sans-serif;
+  --tracking-tightest: -0.015em;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
 
   --breakpoint-container: 1228px;
 
@@ -158,11 +158,11 @@
 
   --color-chart-1: var(--chart-1);
 
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-2xl: 2px;
 
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-3xl: 2px;
 
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-4xl: 2px;
 }
 
 @utility marquee-track {
@@ -198,11 +198,24 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.005em;
     @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
+  }
+
+  /* Headings use the wide cut of Archivo; phones keep the normal width. */
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  @media (width >= 40rem) {
+    h1,
+    h2 {
+      font-stretch: 118%;
+    }
   }
 }
 
