@@ -1,0 +1,44 @@
+---
+/** Three social cards, used on Contact V2 and Home V3. */
+import Slider from "@/components/site/Slider.astro";
+import Img from "@/components/site/Img.astro";
+
+const assets = "/assets/img/";
+
+const posts = [
+  "work-thumbnail-v1.webp",
+  "work-thumbnail-v2.webp",
+  "work-thumbnail-v3.webp",
+];
+
+const logo = assets + "circle-logo.svg";
+
+const verified = assets + "account-verified.svg";
+---
+
+<Slider label="Archipro Instagram projects">
+  {posts.map((image, index) => (
+    <a
+      href="https://www.instagram.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`View Archipro project ${index + 1} on Instagram`}
+      class="group relative block h-[470px] w-[min(82vw,354px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-neutral-800 text-neutral-100 no-underline"
+    >
+      <Img
+        src={assets + image}
+        alt={`Archipro design project ${index + 1}`}
+        width="708"
+        height="940"
+        loading="lazy"
+        class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      />
+      <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-800/65 via-transparent to-neutral-800/20"></span>
+      <span class="absolute left-5 top-5 flex items-center gap-2">
+        <Img src={logo} alt="" width="32" height="32" loading="lazy" class="size-8 shrink-0 rounded-full" />
+        <span class="text-sm font-semibold text-neutral-100">Archipro</span>
+        <Img src={verified} alt="" width="16" height="16" loading="lazy" class="size-4 shrink-0" />
+      </span>
+    </a>
+  ))}
+</Slider>

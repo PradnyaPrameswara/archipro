@@ -1,7 +1,6 @@
 /**
- * ContactForm — contact pages v1–v3 (guide 2.6).
- * Fields from the raw export: First Name, Last Name, Email, Phone,
- * Service (select), Message. Success/error = w-form-done / w-form-fail.
+ * ContactForm: shared by the three contact pages. Posts to /api/contact and
+ * swaps to a success or error message in place.
  */
 import { useState, type SubmitEvent } from "react";
 

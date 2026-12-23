@@ -1,9 +1,7 @@
 ---
-/**
- * TeamCard — team grid card (guide 2.7).
- * Photo (zoom on hover), name, role, social links row.
- */
+/** TeamCard: photo with a hover zoom, name, role and social links. */
 import SocialIcon from "@/components/site/SocialIcon.astro";
+import Img from "@/components/site/Img.astro";
 
 interface Props {
   href: string;
@@ -22,7 +20,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
     <div class="mb-5 h-[380px] overflow-hidden rounded-3xl max-lg:h-[300px]">
       {
         photoSrc ? (
-          <img
+          <Img
             src={photoSrc}
             alt={name}
             loading="lazy"

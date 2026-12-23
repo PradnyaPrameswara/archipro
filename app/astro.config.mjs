@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   integrations: [react()],
-  // Static pages + on-demand /api/* form endpoints (Phase 5, guide 2.6).
+  // Static pages plus on-demand /api/* form endpoints.
   // Pages stay prerendered; only the three endpoints run on the server.
   adapter: node({ mode: 'standalone' }),
   vite: {

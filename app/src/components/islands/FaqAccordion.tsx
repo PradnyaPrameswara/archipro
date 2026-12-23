@@ -1,8 +1,6 @@
 /**
- * FaqAccordion — FAQ accordions (guide 2.16).
- * Source: reference/components/accordion-faq.html — rounded cards with a
- * circular +/- affordance. Base UI Accordion holds open-state internally,
- * so there is no effect or Webflow runtime.
+ * FaqAccordion: rounded question cards with a +/- affordance. Base UI
+ * Accordion owns the open state, so there is no effect.
  */
 import {
   Accordion,

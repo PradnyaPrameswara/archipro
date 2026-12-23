@@ -1,8 +1,6 @@
 /**
- * SubscribeForm — footer newsletter form (guide 2.6).
- * Source: reference/components/form-footer.html ("Footer Form").
- * Webflow `w-form-done`/`w-form-fail` blocks → React state set in onSubmit.
- * Posts to the SSR endpoint, which requires a configured downstream receiver.
+ * SubscribeForm: newsletter form. Posts to /api/subscribe, which requires a
+ * configured downstream receiver.
  */
 import { useState, type SubmitEvent } from "react";
 

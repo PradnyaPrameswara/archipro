@@ -1,9 +1,7 @@
 /**
- * Shared helpers for the /api/* form endpoints (guide 2.6, Phase 5).
- * Endpoints work under `astro dev` and any SSR deployment; on a pure static
- * host the POST is not servable and the islands fall back to their error
- * state — swap the fetch URL for a form backend (Formspree etc.) at deploy.
- * Bodies are parsed with zod schemas at the I/O boundary (see endpoints).
+ * Shared helpers for the /api/* form endpoints. Bodies are parsed with zod
+ * schemas at the I/O boundary (see the endpoints). A static-only host cannot
+ * serve these routes; the islands then show their error state.
  */
 import type { z } from "astro/zod";
 

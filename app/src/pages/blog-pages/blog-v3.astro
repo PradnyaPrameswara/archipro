@@ -1,19 +1,20 @@
 ---
-/** Blog V3: source photographic hero and editorial article list. */
+/** Blog V3: photographic hero and editorial article list. */
 import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import Badge from "@/components/site/Badge.astro";
+import Img from "@/components/site/Img.astro";
 
 const posts = await getCollection("posts");
 
 const sources = [
-  { id: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "6883f9491f1a3770faa02b07_12-tricks-perfect-color-palette-3-2-archipro-webflow-template.jpg" },
-  { id: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "6883f90f7e8cd68bd6b46e83_top-25-color-trends-2026-3-2-archipro-webflow-template.jpg" },
-  { id: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "6883f8e21f7c1c43849ac72a_easy-diy-home-improvements-3-2-archipro-webflow-template.jpg" },
-  { id: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "6883f8b747069b9ac5a309f0_15-stunning-floor-designs-3-2-archipro-webflow-template.jpg" },
-  { id: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "6883f88ec3e8f2d92924c821_wood-furniture-care-guide-3-2-archipro-webflow-template.jpg" },
-  { id: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6883f79cda015d4f717e36da_6-front-door-design-ideas-3-2-archipro-webflow-template.jpg" },
+  { id: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "12-tricks-perfect-color-palette-3-2.webp" },
+  { id: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "top-25-color-trends-2026-3-2.webp" },
+  { id: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "easy-diy-home-improvements-3-2.webp" },
+  { id: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "15-stunning-floor-designs-3-2.webp" },
+  { id: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "wood-furniture-care-guide-3-2.webp" },
+  { id: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6-front-door-design-ideas-3-2.webp" },
 ];
 
 const postById = new Map(posts.map((post) => [post.id, post]));
@@ -29,8 +30,8 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
 
 <Base title="Blog V3" description="Articles and news about architecture, design, and remodeling by Archipro.">
   <section class="relative isolate mx-4 mt-4 min-h-[420px] overflow-hidden rounded-3xl bg-brand-secondary-300 px-6 pt-28 pb-12 sm:mx-6 sm:min-h-[560px]" aria-labelledby="blog-v3-title">
-    <img
-      src="/assets/img/688d42520c02f884c86fcff0_our-blog-archipro-webflow-template.png"
+    <Img
+      src="/assets/img/our-blog.webp"
       alt="Warm contemporary sitting area"
       width="2800"
       height="1150"
@@ -76,7 +77,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
               </div>
             </div>
             <div class="aspect-[1.55/1] overflow-hidden rounded-3xl bg-neutral-200">
-              <img
+              <Img
                 src={"/assets/img/" + image}
                 alt={post.data.title}
                 width="580"

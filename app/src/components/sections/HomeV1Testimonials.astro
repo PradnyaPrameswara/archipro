@@ -1,31 +1,32 @@
 ---
-/** Home V1's vertical dual-column quote marquee from the Webflow source. */
+/** Vertical two-column quote marquee. */
 import SiteButton from "@/components/site/SiteButton.astro";
+import Img from "@/components/site/Img.astro";
 
 const left = [
   {
     quote: "The best architectural experience we’ve had—professional, creative, and incredibly responsive from beginning to end.",
     author: "Lilly Woods",
     location: "Los Angeles, CA",
-    photo: "692dea0f3690d8c3a8b5b7ba_lily-woods-avatar-image-archipro-webflow-template.jpg",
+    photo: "lily-woods-avatar-image.webp",
   },
   {
     quote: "Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.",
     author: "John Carter",
     location: "New York, NY",
-    photo: "692dea0fc0e65e45b0a42fd0_john-carter-avatar-image-archipro-webflow-template.jpg",
+    photo: "john-carter-avatar-image.webp",
   },
   {
     quote: "They understood our vision perfectly and delivered a design beyond our expectations—efficient, elegant, and inspiring.",
     author: "Sophie Moore",
     location: "San Francisco, CA",
-    photo: "692dea0f1b454905b95b07cf_sophie-moore-avatar-image-archipro-webflow-template.jpg",
+    photo: "sophie-moore-avatar-image.webp",
   },
   {
     quote: "They combined artistic vision with practical function—an exceptional architectural collaboration throughout our entire project.",
     author: "Andy Smith",
     location: "Chicago, IL",
-    photo: "692dea0f0a1383ce5c76ea11_andy-smith-avatar-image-archipro-webflow-template.jpg",
+    photo: "andy-smith-avatar-image.webp",
   },
 ];
 
@@ -34,25 +35,25 @@ const right = [
     quote: "From our first call to the final reveal, every detail was handled with care—precise, elegant, and made for living.",
     author: "Sandy Houston",
     location: "Amsterdam, NL",
-    photo: "692dea0f67f8815052591c4e_sandy-houston-avatar-image-archipro-webflow-template.jpg",
+    photo: "sandy-houston-avatar-image.webp",
   },
   {
     quote: "Inspired ideas, detailed planning, and a result that elevates everyday life—smart, timeless, and stunning in every way.",
     author: "Matt Cannon",
     location: "Ottawa, CA",
-    photo: "692dea0f0b45bcb02883a2e4_matt-cannon-avatar-image-archipro-webflow-template.jpg",
+    photo: "matt-cannon-avatar-image.webp",
   },
   {
     quote: "Creative minds, clear communication, and a space that reflects who we are—functional, beautiful, and uniquely ours.",
     author: "Lilly Woods",
     location: "Chicago, FL",
-    photo: "692dea0f71b184755cc05b23_lily-woods-avatar-image-archipro-webflow-template-1.jpg",
+    photo: "lily-woods-avatar-image-1.webp",
   },
   {
     quote: "Their work blends vision with practicality, creating something truly special—subtle, sophisticated, and deeply livable.",
     author: "Andy Smith",
     location: "Chicago, IL",
-    photo: "692dea0f0a1383ce5c76ea11_andy-smith-avatar-image-archipro-webflow-template.jpg",
+    photo: "andy-smith-avatar-image.webp",
   },
 ];
 ---
@@ -64,12 +65,12 @@ const right = [
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-brand-secondary-200 to-transparent"></div>
       <div class="grid grid-cols-2 gap-4">
         {[left, right].map((column, columnIndex) => (
-          <div class:list={["source-testimonial-track space-y-4", columnIndex === 1 && "source-testimonial-track-reverse"]}>
+          <div class:list={["testimonial-track space-y-4", columnIndex === 1 && "testimonial-track-reverse"]}>
             {[...column, ...column].map((item, index) => (
               <figure class="m-0 rounded-2xl bg-neutral-100 p-4 shadow-sm sm:p-6" aria-hidden={index >= column.length ? "true" : undefined}>
                 <blockquote class="mb-5 text-sm leading-[1.55] text-neutral-800 sm:text-base">{item.quote}</blockquote>
                 <figcaption class="flex items-center gap-3">
-                  <img src={"/assets/img/" + item.photo} alt="" width="24" height="24" loading="lazy" class="size-7 shrink-0 rounded-full object-cover" />
+                  <Img src={"/assets/img/" + item.photo} alt="" width="24" height="24" loading="lazy" class="size-7 shrink-0 rounded-full object-cover" />
                   <span class="min-w-0">
                     <span class="block text-sm font-medium text-neutral-800">{item.author}</span>
                     <span class="block text-xs text-neutral-600">{item.location}</span>
@@ -94,16 +95,16 @@ const right = [
 </section>
 
 <style>
-  .source-testimonial-track {
-    animation: source-testimonial-scroll 42s linear infinite;
+  .testimonial-track {
+    animation: testimonial-scroll 42s linear infinite;
   }
-  .source-testimonial-track-reverse {
+  .testimonial-track-reverse {
     animation-direction: reverse;
   }
-  @keyframes source-testimonial-scroll {
+  @keyframes testimonial-scroll {
     to { transform: translateY(-50%); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .source-testimonial-track { animation: none; }
+    .testimonial-track { animation: none; }
   }
 </style>

@@ -1,7 +1,6 @@
 /**
- * POST /api/subscribe — footer newsletter form (SubscribeForm island).
- * Validates the email and acknowledges; wire a real ESP (Mailchimp, …)
- * at deploy time (guide 2.6).
+ * POST /api/subscribe: validates the email and forwards it to the configured
+ * webhook.
  */
 import type { APIRoute } from "astro";
 import { z } from "astro/zod";

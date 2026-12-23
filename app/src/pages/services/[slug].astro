@@ -1,13 +1,10 @@
 ---
-/**
- * Shared detail layout for all 15 services.
- * The source export shows a rounded photographic hero and one narrow article;
- * it does not have a project sidebar, related grid, or extra quote section.
- */
+/** Service detail: photographic hero and one narrow article. */
 import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
+import Img from "@/components/site/Img.astro";
 
 export const getStaticPaths = (async () => {
   const services = await getCollection("services");
@@ -28,7 +25,7 @@ const { Content } = await render(service);
 <Base title={title} description={excerpt} ogImage={image || undefined}>
   <section class="relative isolate mx-4 mt-4 min-h-[430px] overflow-hidden rounded-3xl bg-neutral-700 px-6 pb-16 pt-36 sm:mx-6 sm:min-h-[600px] sm:px-10 sm:pt-44 lg:min-h-[715px]" aria-labelledby="service-detail-title">
     {image && (
-      <img
+      <Img
         src={image}
         alt=""
         width="1392"

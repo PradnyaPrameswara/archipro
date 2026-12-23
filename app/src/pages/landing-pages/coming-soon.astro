@@ -1,11 +1,17 @@
 ---
-/**
- * Coming soon — landing-pages/coming-soon.html. Standalone layout (the raw
- * page has no shared Header/Footer): centered wordmark, rounded photo hero
- * with heading and subscribe form, then the original footer band.
- */
+/** Coming soon: standalone page without the shared header and footer. */
 import "@/styles/global.css";
 import SubscribeForm from "@/components/islands/SubscribeForm";
+import Credit from "@/components/site/Credit.astro";
+import SocialIcon from "@/components/site/SocialIcon.astro";
+import Img from "@/components/site/Img.astro";
+
+const socials = [
+  { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
+  { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
+  { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
+  { label: "Pinterest", href: "https://www.pinterest.com", icon: "pinterest" },
+] as const;
 ---
 
 <html lang="en">
@@ -19,14 +25,14 @@ import SubscribeForm from "@/components/islands/SubscribeForm";
   <body class="min-h-screen bg-white font-sans tracking-tightest text-neutral-800">
     <header class="flex justify-center px-6 py-6">
       <a href="/" aria-label="Archipro home">
-        <img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto" />
+        <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto" />
       </a>
     </header>
 
     <main class="px-4 pb-16 sm:px-6">
       <section class="relative isolate mx-auto max-w-[1440px] overflow-hidden rounded-3xl" aria-labelledby="coming-soon-title">
-        <img
-          src="/assets/img/688cf18185030577e478a230_modern-wooden-house-with-pool-archipro-webflow-template.jpg"
+        <Img
+          src="/assets/img/modern-wooden-house-with-pool.webp"
           alt="Modern wooden house with a pool"
           width="2800"
           height="1568"
@@ -46,23 +52,24 @@ import SubscribeForm from "@/components/islands/SubscribeForm";
 
     <footer class="mx-auto flex max-w-[1228px] flex-col gap-10 px-6 pb-16 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <img src="/assets/brand/logo-light.svg" alt="Archipro" width="192" height="42" class="h-10 w-auto" />
+        <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="192" height="42" class="h-10 w-auto" />
         <p class="mt-4 text-sm leading-[1.6] text-neutral-600">
-          Copyright © Archipro | Designed by<br />
-          <a href="https://www.brixtemplates.com" class="font-medium text-neutral-800 hover:underline">BRIX Templates</a> · Powered by Webflow
+          Copyright © Archipro, Architecture Studio
         </p>
       </div>
       <div class="flex flex-col items-start gap-6 sm:items-end">
         <div class="w-full max-w-[402px]">
           <SubscribeForm client:visible />
         </div>
-        <div class="flex items-center gap-5 text-neutral-800">
-          <a href="https://www.facebook.com" aria-label="Facebook" class="text-lg font-medium">f</a>
-          <a href="https://www.instagram.com" aria-label="Instagram" class="text-lg font-medium">◎</a>
-          <a href="https://www.linkedin.com" aria-label="LinkedIn" class="text-lg font-medium">in</a>
-          <a href="https://www.pinterest.com" aria-label="Pinterest" class="text-lg font-medium">p</a>
+        <div class="flex items-center gap-1 text-neutral-800">
+          {socials.map(({ label, href, icon }) => (
+            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} class="flex size-10 items-center justify-center">
+              <SocialIcon name={icon} />
+            </a>
+          ))}
         </div>
       </div>
     </footer>
+    <Credit class="mx-auto max-w-[1228px] border-t border-neutral-300 px-6 py-6 text-neutral-600" />
   </body>
 </html>

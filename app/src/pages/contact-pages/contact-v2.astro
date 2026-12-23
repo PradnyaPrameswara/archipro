@@ -1,10 +1,11 @@
 ---
-/** Contact V2 — layout recovered from contact-pages/contact-v2.html. */
+/** Contact V2. */
 import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import FaqAccordion from "@/components/islands/FaqAccordion";
-import SourceSocialSlider from "@/components/sections/SourceSocialSlider.astro";
+import SocialSlider from "@/components/sections/SocialSlider.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
+import Img from "@/components/site/Img.astro";
 
 const officeIntro =
   "Lorem ipsum dolor sit amet consectetur ultricies enim sagittis aenean malesuada nunc molestie nam a tortor sed morbi facilisi ante tincidunt scelerisque nunc imperdiet nec convallis porttitor enim accumsan lacus.";
@@ -13,22 +14,22 @@ const offices = [
   {
     city: "Ottawa,CA",
     email: "ottawa@archipro.com",
-    flag: "6890ff6586d8a2d1c92de66d_canada-flag-archipro-webflow-template.png",
+    flag: "canada-flag.webp",
   },
   {
     city: "New York, NY",
     email: "newyork@archipro.com",
-    flag: "6890ff6581202a2eae3cd93a_eeuu-flag-archipro-webflow-template.png",
+    flag: "eeuu-flag.webp",
   },
   {
     city: "London, UK",
     email: "london@archipro.com",
-    flag: "6890ff652a55cd09a6aa52e5_england-flag-archipro-webflow-template.png",
+    flag: "england-flag.webp",
   },
   {
     city: "Amsterdam, NL",
     email: "amsterdam@archipro.com",
-    flag: "6939da3f24c5e246714d3a59_netherlands-flag-archipro-webflow-template.png",
+    flag: "netherlands-flag.webp",
   },
 ];
 
@@ -84,8 +85,8 @@ const faqGroups = [
 
 <Base title="Contact V2" description="Get in touch with Archipro offices around the world.">
   <section class="relative isolate mx-4 mt-4 overflow-hidden rounded-3xl bg-brand-secondary-200 px-5 pt-32 pb-16 sm:mx-6 sm:px-8 sm:pt-36 sm:pb-20" aria-labelledby="contact-v2-title">
-    <img
-      src="/assets/img/6890ff65e70d6583d6a8d3ce_world-map-archipro-webflow-template.png"
+    <Img
+      src="/assets/img/world-map.webp"
       alt=""
       width="1680"
       height="692"
@@ -103,7 +104,7 @@ const faqGroups = [
         {offices.map((office) => (
           <div class="flex min-w-0 flex-col gap-5 rounded-3xl bg-neutral-100 px-6 py-7 shadow-sm">
             <div>
-              <img src={"/assets/img/" + office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
+              <Img src={"/assets/img/" + office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
               <h2 class="text-xl font-medium tracking-tightest text-neutral-800">{office.city}</h2>
             </div>
             <div>
@@ -121,11 +122,11 @@ const faqGroups = [
       <div class="max-w-[460px]">
         <div class="mb-7 flex -space-x-2" aria-label="Our worldwide team">
           {[
-            "6890ff65bd48b361c53af1d1_avatar-user-v1-archipro-webflow-template.png",
-            "6890ff65f049f4f556a3416d_avatar-user-v2-archipro-webflow-template.png",
-            "6890ff65116aae79c5821c0e_avatar-user-v3-archipro-webflow-template.png",
+            "avatar-user-v1.webp",
+            "avatar-user-v2.webp",
+            "avatar-user-v3.webp",
           ].map((avatar, index) => (
-            <img
+            <Img
               src={"/assets/img/" + avatar}
               alt={`Archipro team member ${index + 1}`}
               width="24"
@@ -140,14 +141,14 @@ const faqGroups = [
         </p>
         <div class="mb-6 grid gap-3">
           <a href="mailto:info@archipro.com" class="flex items-center gap-4 rounded-3xl bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
-            <img src="/assets/img/6883dda4c1f87854848857c2_envelope-icon-archipro-webflow-template.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 object-contain" />
+            <Img src="/assets/img/envelope-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 object-contain" />
             <span>
               <span class="block text-sm text-neutral-600">Send us an email</span>
               <span class="block break-all text-lg font-medium">info@archipro.com</span>
             </span>
           </a>
           <a href="tel:(456)789-123" class="flex items-center gap-4 rounded-3xl bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
-            <img src="/assets/img/6883dda6f2e27d87ebd3a469_phone-icon-archipro-webflow-template.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 object-contain" />
+            <Img src="/assets/img/phone-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 object-contain" />
             <span>
               <span class="block text-sm text-neutral-600">Give us a call</span>
               <span class="block text-lg font-medium">(456) 789 - 123</span>
@@ -183,7 +184,7 @@ const faqGroups = [
           @archipro
         </a>
       </div>
-      <SourceSocialSlider />
+      <SocialSlider />
     </div>
   </section>
 
@@ -199,11 +200,11 @@ const faqGroups = [
         {faqGroups.map((group, index) => (
           <div class="rounded-3xl bg-brand-secondary-200 p-6 sm:p-8">
             <div class="mb-5 flex items-center gap-3">
-              <img
+              <Img
                 src={"/assets/img/" + [
-                  "6883dda6f2e27d87ebd3a469_phone-icon-archipro-webflow-template.svg",
-                  "6883dda679ee33db288eb53b_message-icon-archipro-webflow-template.svg",
-                  "6883dda4eac60697f741f8c5_couch-icon-archipro-webflow-template.svg",
+                  "phone-icon.svg",
+                  "message-icon.svg",
+                  "couch-icon.svg",
                 ][index]}
                 alt=""
                 width="40"

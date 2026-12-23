@@ -1,5 +1,5 @@
 ---
-/** Native Astro wrapper for V2/V3 source project-stage tabs. */
+/** Astro wrapper for the project-stage tabs on Home V2 and V3. */
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import SiteTabs from "@/components/islands/SiteTabs";
@@ -16,24 +16,24 @@ const steps = [
     label: "Let’s talk",
     content: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
     image: variant === "v3"
-      ? "/assets/img/688baf889b365be36edf7cf1_lets-talk-accordion-archipro-webflow-template.png"
-      : "/assets/img/688aab66eed9538f8533544b_lets-talk-tab-image-archipro-webflow-template.png",
+      ? "/assets/img/lets-talk-accordion.webp"
+      : "/assets/img/lets-talk-tab-image.webp",
   },
   {
     value: "create",
     label: "We start creating",
     content: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
     image: variant === "v3"
-      ? "/assets/img/688baf88fbd0ee4629a88cd3_we-start-creating-accordion-archipro-webflow-template.png"
-      : "/assets/img/688aab6635a8d6af3bf99e73_we-start-creating-tab-image-archipro-webflow-template.png",
+      ? "/assets/img/we-start-creating-accordion.webp"
+      : "/assets/img/we-start-creating-tab-image.webp",
   },
   {
     value: "build",
     label: variant === "v3" ? "Building" : "Time to build",
     content: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
     image: variant === "v3"
-      ? "/assets/img/688baf8844fa57e225875894_time-to-build-accordion-archipro-webflow-template.png"
-      : "/assets/img/688aab67b033e5878d73f15c_time-to-build-tab-image-archipro-webflow-template.png",
+      ? "/assets/img/time-to-build-accordion.webp"
+      : "/assets/img/time-to-build-tab-image.webp",
   },
 ];
 ---
@@ -43,7 +43,7 @@ const steps = [
     <SectionHeader eyebrow="Our process" title="Check how our process is done" />
     <SiteTabs client:visible items={steps} />
   </div>
-  {/* Source CTA floats at the bottom-right of the section; it is not in flow. */}
+  {/* The action floats at the bottom right of the section; it is not in flow. */}
   <div class="absolute right-4 bottom-8 lg:right-[12.5%] lg:translate-x-1/2">
     <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
   </div>

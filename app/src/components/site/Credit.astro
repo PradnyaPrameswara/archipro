@@ -1,0 +1,37 @@
+---
+/** Credit: who built the site, with GitHub and LinkedIn profile links. */
+import SocialIcon from "@/components/site/SocialIcon.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const author = "Anak Agung Gede Pradnya Prameswara";
+
+const profiles = [
+  { label: "GitHub", href: "https://github.com/PradnyaPrameswara", icon: "github" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/pradnyaprameswara/", icon: "linkedin" },
+] as const;
+---
+
+<div class:list={["flex flex-col gap-x-6 gap-y-2 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:justify-between", className]}>
+  <p>Designed and developed by {author}</p>
+  <ul class="flex list-none flex-wrap gap-x-6 p-0">
+    {profiles.map(({ label, href, icon }) => (
+      <li>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${author} on ${label} (opens in a new tab)`}
+          class="flex min-h-11 items-center gap-2 underline-offset-4 hover:underline focus-visible:underline"
+        >
+          <SocialIcon name={icon} class="size-4" />
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

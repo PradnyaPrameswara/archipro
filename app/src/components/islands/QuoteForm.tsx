@@ -1,6 +1,6 @@
 /**
- * Request A Quote form matched to landing-pages/request-a-quote.html.
- * The API requires a configured server-side webhook; no direct email is sent.
+ * Request a quote form. The API requires a configured server-side webhook;
+ * no direct email is sent.
  */
 import { useState, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";

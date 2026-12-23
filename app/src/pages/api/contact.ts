@@ -1,8 +1,6 @@
 /**
- * POST /api/contact — contact pages v1–v3 (ContactForm island).
- * Fields mirror the raw Webflow form: First/Last Name, Email, Phone,
- * Service, Message. Validates and acknowledges; wire a real mail/CRM
- * integration at deploy time (guide 2.6).
+ * POST /api/contact: validates the ContactForm fields and forwards them to the
+ * configured webhook.
  */
 import type { APIRoute } from "astro";
 import { z } from "astro/zod";

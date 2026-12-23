@@ -1,7 +1,7 @@
 ---
 title: "Painting"
 excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/6883ea38b086c13b19259d0d_exterior-design-archipro-webflow-template.jpg"
+image: "/assets/img/exterior-design.webp"
 order: 10
 ---
 
@@ -20,4 +20,4 @@ Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttit
 
 Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
 
-![](/assets/img/6883ea38b086c13b19259d0d_exterior-design-archipro-webflow-template.jpg)
+![](/assets/img/exterior-design.webp)
