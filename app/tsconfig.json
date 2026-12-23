@@ -5,7 +5,8 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist",
+    "tools/oxlint/anti-slop"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",
