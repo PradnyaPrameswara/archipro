@@ -65,10 +65,10 @@ const megaMenu: { heading: string; links: { href: string; label: string }[] }[] 
 const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
 ---
 
-<header id="site-header" class="absolute top-0 right-0 left-0 z-50">
-  <div class="mx-auto flex max-w-[1228px] items-center gap-4 px-6 py-4">
+<header id="site-header" class="absolute top-0 right-0 left-0 z-50 border-b border-neutral-300 bg-background">
+  <div class="mx-auto flex max-w-[1276px] items-center gap-4 px-6 py-3">
     {/* Brand */}
-    <a href="/" aria-label="Archipro — home" class="block h-8 w-8 shrink-0 overflow-hidden">
+    <a href="/" aria-label="Archipro — home" class="block shrink-0">
       <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto max-w-none" />
     </a>
 
@@ -98,7 +98,7 @@ const allLinks = [...topLevel, ...megaMenu.flatMap((c) => c.links)];
           </button>
           {/* Mega menu panel — hover/focus-within open, no JS */}
           <div id="pages-menu" class="invisible fixed left-1/2 top-[64px] z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 group-hover/drop:visible group-hover/drop:opacity-100 group-focus-within/drop:visible group-focus-within/drop:opacity-100">
-            <div class="grid w-[860px] max-w-[calc(100vw-2rem)] grid-cols-4 gap-6 rounded-3xl border border-neutral-300 bg-neutral-100 p-8 shadow-[0_24px_64px_#12121214]">
+            <div class="grid w-[860px] max-w-[calc(100vw-2rem)] grid-cols-4 gap-6 border border-neutral-800 bg-neutral-100 p-8 shadow-none">
               {megaMenu.map((col) => (
                 <nav aria-label={col.heading} class="flex flex-col gap-3">
                   <span class="text-sm font-medium text-neutral-500">{col.heading}</span>

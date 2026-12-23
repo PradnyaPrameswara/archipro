@@ -1,0 +1,10 @@
+---
+/** Rule: the hairline that opens a section. GSAP draws it in on scroll. */
+interface Props {
+  class?: string;
+}
+
+const { class: className = "bg-neutral-800" } = Astro.props;
+---
+
+<div aria-hidden="true" data-motion="rule" class:list={["h-px w-full", className]}></div>

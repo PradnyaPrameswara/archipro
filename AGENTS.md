@@ -19,7 +19,10 @@
 6. **Images are WebP**, stored in `app/public/assets` and rendered with
    `src/components/site/Img.astro`. SVG stays SVG. Delete an asset when its
    last reference goes.
-7. All code lives in `app/` (the Astro project).
+7. **Motion**: add a `data-motion` hook (listed in `src/scripts/motion.ts`)
+   instead of a new animation script. Never put one inside a React island, and
+   never hide content in CSS for an animation to reveal.
+8. All code lives in `app/` (the Astro project).
 
 ## Stack
 
@@ -30,8 +33,18 @@
 | Islands | React 19 |
 | Components | shadcn/ui, style `base-nova` (Base UI, no Radix) |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), tokens in `src/styles/global.css` |
+| Motion | GSAP with ScrollTrigger, in `src/scripts/motion.ts` only |
+| Font | Archivo variable (`@fontsource-variable/archivo`, width axis) |
 | Icons | lucide-react; brand icons in `SocialIcon.astro` |
 | Linting | oxlint + vendored `anti-slop` plugin (dmmulroy) |
+
+## Visual identity
+
+A drawing sheet: cool paper background, navy ink, blueprint-blue primary,
+yellow only as a small accent. Corners are square (radius tokens are 1 to 2px).
+Sections open with a hairline (`Rule.astro`) and a left-aligned heading in the
+wide cut of Archivo. Bands run the full width of the page. Change values in
+`global.css`, not in components.
 
 ## Layout of `app/src`
 

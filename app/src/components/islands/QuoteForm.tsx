@@ -58,8 +58,8 @@ export default function QuoteForm() {
     );
   }
 
-  const fieldClass = "h-12 w-full rounded-full border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
-  const selectClass = "h-12 w-full rounded-full border-neutral-300 bg-neutral-100 px-5 text-base";
+  const fieldClass = "h-12 w-full rounded-sm border border-neutral-300 bg-neutral-100 px-5 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none";
+  const selectClass = "data-[size=default]:h-12 w-full rounded-sm border-neutral-300 bg-neutral-100 px-5 text-base";
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-5 sm:grid-cols-2">

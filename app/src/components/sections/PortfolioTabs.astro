@@ -1,6 +1,7 @@
 ---
 /** Three project tabs driven by a small accessible Astro script. */
 import Img from "@/components/site/Img.astro";
+import Rule from "@/components/site/Rule.astro";
 
 const projects = [
   {
@@ -25,7 +26,8 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 
 <section class="px-6 py-24" aria-labelledby="home-v1-portfolio-heading" data-portfolio>
   <div class="mx-auto max-w-[1228px]">
-    <div class="mx-auto mb-12 max-w-[426px] text-center">
+    <Rule class="mb-5 bg-neutral-800" />
+    <div class="mb-12 max-w-[720px]">
       <h2 id="home-v1-portfolio-heading" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Selected works</h2>
       <p class="leading-[1.6] text-neutral-600">{intro}</p>
     </div>
@@ -43,17 +45,17 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
             data-active={index === 0 ? "true" : "false"}
             class="group w-full cursor-pointer border-b border-neutral-300 px-5 py-7 text-left sm:px-7"
           >
-            <span class="block text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-400 group-data-[active=true]:text-neutral-800 sm:text-3xl">{project.title}</span>
+            <span class="block text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-500 group-data-[active=true]:text-neutral-800 sm:text-3xl">{project.title}</span>
             <div class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-data-[active=true]:grid-rows-[1fr]">
               <div class="overflow-hidden">
                 <p class="mt-4 max-w-[420px] text-sm leading-[1.55] text-neutral-600">{intro}</p>
-                <span aria-hidden="true" class="mt-5 flex size-11 items-center justify-center rounded-full bg-brand-secondary-200 text-2xl leading-none text-neutral-800">+</span>
+                <span aria-hidden="true" class="mt-5 flex size-11 items-center justify-center rounded-sm bg-brand-secondary-200 text-2xl leading-none text-neutral-800">+</span>
               </div>
             </div>
           </button>
         ))}
       </div>
-      <div id="home-v1-portfolio-panel" role="tabpanel" aria-labelledby="home-v1-portfolio-tab-0" class="min-w-0 overflow-hidden rounded-3xl bg-neutral-200 lg:order-1" data-portfolio-panel>
+      <div id="home-v1-portfolio-panel" role="tabpanel" aria-labelledby="home-v1-portfolio-tab-0" class="min-w-0 lg:order-1" data-portfolio-panel>
         <div class="relative aspect-[1062/726] w-full">
           {projects.map((project, index) => (
             <Img
@@ -69,7 +71,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
           ))}
         </div>
         <div class="flex items-center justify-between gap-4 pt-4 sm:pt-6">
-          <a href="/portfolio-pages/portfolio" class="inline-flex rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">Browse all portfolio</a>
+          <a href="/portfolio-pages/portfolio" class="inline-flex rounded-sm bg-neutral-800 px-4 py-3 text-sm font-medium whitespace-nowrap text-neutral-100 transition-colors hover:bg-brand-primary sm:px-6">Browse all portfolio</a>
           <div class="flex items-center gap-3">
             {projects.map((project, index) => (
               <Img
@@ -80,7 +82,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
                 loading="lazy"
                 data-portfolio-thumb={index}
                 data-active={index === 0 ? "true" : "false"}
-                class="size-16 shrink-0 rounded-2xl object-cover ring-2 ring-transparent transition-[box-shadow] data-[active=true]:ring-neutral-800 sm:size-[88px]"
+                class="size-12 shrink-0 rounded-2xl object-cover ring-2 ring-transparent transition-[box-shadow] data-[active=true]:ring-neutral-800 sm:size-[88px]"
               />
             ))}
           </div>

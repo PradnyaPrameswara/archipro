@@ -53,10 +53,10 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 <section class:list={["px-6 pb-12", variant === "v1" ? "pt-32 sm:pt-36" : "pt-32 sm:pt-36"]} aria-label="Blog articles">
   <div class="mx-auto max-w-[1228px]">
     {variant === "v1" ? (
-      <div class="mx-auto mb-12 max-w-[560px] text-center">
+      <div class="mb-12 max-w-[720px]">
         <h1 class="mb-4 text-5xl font-medium leading-[1.08] tracking-tightest text-neutral-800 sm:text-6xl">Our blog</h1>
-        <p class="mx-auto mb-7 max-w-[480px] leading-[1.55] text-neutral-600">{intro}</p>
-        <div class="mx-auto max-w-[410px]">
+        <p class="mb-7 max-w-[480px] leading-[1.55] text-neutral-600">{intro}</p>
+        <div class="max-w-[410px]">
           <SubscribeForm client:visible variant="newsletter" />
         </div>
       </div>
@@ -71,9 +71,9 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
         <a href={"/blog-posts/" + orderedPosts[0].id} class="group block min-w-0" aria-label={"Read " + orderedPosts[0].data.title}>
           <div class:list={["relative overflow-hidden rounded-3xl", variant === "v1" ? "aspect-[1.6/1]" : "aspect-[0.95/1]"]}>
             <Img src={heroImage} alt={orderedPosts[0].data.title} width="900" height="650" loading="eager" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
-            <span class="absolute left-5 top-5 rounded-full bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{orderedPosts[0].data.category}</span>
+            <span class="absolute left-5 top-5 rounded-sm bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{orderedPosts[0].data.category}</span>
             {variant === "v2" && (
-              <span class="absolute right-5 top-5 rounded-full bg-neutral-100 px-3 py-2 text-lg text-neutral-800" aria-hidden="true">−</span>
+              <span class="absolute right-5 top-5 rounded-sm bg-neutral-100 px-3 py-2 text-lg text-neutral-800" aria-hidden="true">−</span>
             )}
           </div>
           <h2 class="mt-6 max-w-[680px] text-3xl font-medium leading-[1.15] tracking-tightest text-neutral-800 sm:text-4xl">
@@ -102,7 +102,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
               )}
             </div>
             {variant === "v1" && (
-              <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-lg text-neutral-800" aria-hidden="true">−</span>
+              <span class="flex size-10 shrink-0 items-center justify-center rounded-sm bg-neutral-200 text-lg text-neutral-800" aria-hidden="true">−</span>
             )}
           </a>
         ))}
@@ -118,10 +118,10 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
     <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
       <h2 id="latest-blog-heading" class="text-4xl font-medium leading-[1.15] tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
       <nav aria-label="Article categories" class="flex flex-wrap items-center gap-2">
-        <a href={"/blog-pages/blog-" + (variant === "v1" ? "v1" : "v2")} aria-current="page" class="rounded-full bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
-        <a href="/blog-categories/construction" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
-        <a href="/blog-categories/design" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
-        <a href="/blog-categories/remodeling" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
+        <a href={"/blog-pages/blog-" + (variant === "v1" ? "v1" : "v2")} aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
+        <a href="/blog-categories/construction" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
+        <a href="/blog-categories/design" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
+        <a href="/blog-categories/remodeling" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
       </nav>
     </div>
     <div class:list={["grid gap-8 md:grid-cols-2", variant === "v1" && "lg:grid-cols-3"]}>

@@ -5,6 +5,7 @@ Website for an architecture studio, built with:
 - Astro 7 and TypeScript, with the Astro Node adapter for the form endpoints
 - React 19 islands for forms, tabs, accordion and lightbox
 - Tailwind CSS 4
+- GSAP with ScrollTrigger for motion, in `src/scripts/motion.ts`
 - shadcn/ui components built on Base UI (no Radix)
 
 ## Run and verify
@@ -35,6 +36,11 @@ Photographs live in `public/assets/img` as WebP. Render them with
 `name.webp`, the component adds it to `srcset` for small screens.
 `npm run check:site` fails on missing files, unused files and PNG or JPEG
 photographs. The only PNG is `apple-touch-icon.png`, which iOS requires.
+
+## Motion
+
+Add a `data-motion` attribute to use an existing effect; `src/scripts/motion.ts`
+lists them. Visitors who prefer reduced motion get no GSAP animation.
 
 ## Forms
 

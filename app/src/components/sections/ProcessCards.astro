@@ -1,5 +1,6 @@
 ---
 /** Three side-by-side process cards. */
+import Rule from "@/components/site/Rule.astro";
 import Img from "@/components/site/Img.astro";
 
 const steps = [
@@ -14,8 +15,8 @@ const steps = [
     heading: "2. We start creating",
     copy: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.",
     image: "/assets/img/we-start-creating.webp",
-    background: "bg-brand-secondary-400",
-    text: "text-neutral-800",
+    background: "bg-brand-primary",
+    text: "text-neutral-100",
   },
   {
     heading: "3. Time to build",
@@ -29,6 +30,7 @@ const steps = [
 
 <section class="px-6 py-24" aria-labelledby="home-process-heading">
   <div class="mx-auto max-w-[1228px]">
+    <Rule class="mb-5 bg-neutral-800" />
     <div class="mb-10 grid items-start gap-6 md:grid-cols-[1.2fr_0.8fr]">
       <h2 id="home-process-heading" class="max-w-[570px] text-4xl font-medium leading-[1.08] tracking-tightest text-neutral-800 sm:text-5xl">
         Check how our process is done
@@ -39,7 +41,7 @@ const steps = [
     </div>
     <div class="grid gap-5 md:grid-cols-3">
       {steps.map((step) => (
-        <div class:list={["relative flex min-w-0 flex-col overflow-hidden rounded-3xl pt-7", step.background, step.text]}>
+        <div data-motion="reveal" class:list={["relative flex min-w-0 flex-col overflow-hidden rounded-3xl pt-7", step.background, step.text]}>
           <div class="px-7">
             <h3 class:list={["mb-3 text-2xl font-medium leading-[1.15] tracking-tightest", step.text]}>
               {step.heading}

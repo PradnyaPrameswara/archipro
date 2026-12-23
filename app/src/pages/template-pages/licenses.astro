@@ -5,9 +5,15 @@ import Base from "@/layouts/Base.astro";
 const entries = [
   {
     title: "Typography",
-    body: "The site is set in Inter Tight, an open-source family published under the SIL Open Font License.",
-    href: "https://fonts.google.com/specimen/Inter+Tight",
+    body: "The site is set in Archivo, an open-source family published under the SIL Open Font License.",
+    href: "https://fonts.google.com/specimen/Archivo",
     label: "View the typeface",
+  },
+  {
+    title: "Motion",
+    body: "Scroll and hero motion uses GSAP, free to use under the GSAP Standard License.",
+    href: "https://gsap.com/standard-license",
+    label: "View the GSAP license",
   },
   {
     title: "Interface icons",
@@ -32,7 +38,7 @@ const entries = [
             <h2 class="mb-4 text-3xl font-medium tracking-tightest text-neutral-800">{entry.title}</h2>
             <p class="text-base leading-[1.6] text-neutral-600">{entry.body}</p>
             {entry.href && (
-              <a href={entry.href} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-full bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">{entry.label}</a>
+              <a href={entry.href} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">{entry.label}</a>
             )}
           </article>
         ))}

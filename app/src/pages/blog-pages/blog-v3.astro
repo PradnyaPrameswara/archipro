@@ -29,7 +29,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
 ---
 
 <Base title="Blog V3" description="Articles and news about architecture, design, and remodeling by Archipro.">
-  <section class="relative isolate mx-4 mt-4 min-h-[420px] overflow-hidden rounded-3xl bg-brand-secondary-300 px-6 pt-28 pb-12 sm:mx-6 sm:min-h-[560px]" aria-labelledby="blog-v3-title">
+  <section class="relative isolate min-h-[420px] overflow-hidden bg-brand-secondary-300 px-6 pt-28 pb-12 sm:min-h-[560px]" aria-labelledby="blog-v3-title">
     <Img
       src="/assets/img/our-blog.webp"
       alt="Warm contemporary sitting area"
@@ -40,9 +40,9 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
       class="absolute inset-0 h-full w-full object-cover object-bottom"
     />
     <div class="relative z-10 mx-auto flex max-w-[1228px] justify-start sm:justify-end">
-      <div class="w-full max-w-[500px]">
-        <h1 id="blog-v3-title" class="mb-4 text-5xl font-medium tracking-tightest text-neutral-100 sm:text-6xl">Our blog</h1>
-        <p class="mb-7 max-w-[460px] text-base leading-[1.6] text-neutral-100">
+      <div class="w-full max-w-[520px] bg-background p-6 sm:p-10">
+        <h1 id="blog-v3-title" class="mb-4 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Our blog</h1>
+        <p class="mb-7 max-w-[460px] text-base leading-[1.6] text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
         </p>
         <div class="max-w-[480px]">
@@ -57,10 +57,10 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
       <div class="mb-8 flex flex-wrap items-center justify-between gap-6 border-b border-neutral-300 pb-6">
         <h2 id="blog-v3-latest" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
         <nav aria-label="Article categories" class="flex flex-wrap gap-2">
-          <a href="/blog-pages/blog-v3" aria-current="page" class="rounded-full bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
-          <a href="/blog-categories/construction" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
-          <a href="/blog-categories/design" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
-          <a href="/blog-categories/remodeling" class="rounded-full bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
+          <a href="/blog-pages/blog-v3" aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
+          <a href="/blog-categories/construction" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
+          <a href="/blog-categories/design" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
+          <a href="/blog-categories/remodeling" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
         </nav>
       </div>
       <div class="divide-y divide-neutral-300">
@@ -90,7 +90,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
         ))}
       </div>
       <div class="mt-8 flex justify-end">
-        <a href="/blog-pages/blog-v1" class="inline-flex items-center rounded-full bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 hover:opacity-90">Browse all articles</a>
+        <a href="/blog-pages/blog-v1" class="inline-flex items-center rounded-sm bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 hover:opacity-90">Browse all articles</a>
       </div>
     </div>
   </section>

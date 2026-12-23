@@ -30,17 +30,17 @@ export default function SiteTabs({ items }: { items: TabItem[] }) {
           ))}
         </div>
         <div className="lg:order-2">
-          <TabsList variant="line" className="flex h-auto w-full flex-col items-stretch gap-0 bg-transparent p-0">
+          <TabsList variant="line" className="flex h-auto group-data-horizontal/tabs:h-auto w-full flex-col items-stretch gap-0 bg-transparent p-0">
             {items.map((item) => (
               <TabsTrigger
                 key={item.value}
                 value={item.value}
-                className="group after:hidden w-full justify-start rounded-none border-0 border-b border-neutral-300 bg-transparent p-0 py-6 shadow-none h-auto text-left text-2xl font-medium whitespace-normal tracking-tightest text-neutral-400 data-active:text-neutral-800 sm:text-3xl"
+                className="group after:hidden w-full justify-start rounded-none border-0 border-b border-neutral-300 bg-transparent p-0 py-6 shadow-none h-auto text-left text-2xl font-medium whitespace-normal tracking-tightest text-neutral-500 data-active:text-neutral-800 sm:text-3xl"
               >
                 <span className="block w-full">
                   <span className="flex items-center justify-between gap-4">
                     <span>{item.label}</span>
-                    <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-neutral-100 text-xl leading-none text-neutral-800 group-data-[active]:bg-neutral-800 group-data-[active]:text-neutral-100">
+                    <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-neutral-100 text-xl leading-none text-neutral-800 group-data-[active]:bg-neutral-800 group-data-[active]:text-neutral-100">
                       <span className="group-data-[active]:hidden">+</span>
                       <span className="hidden group-data-[active]:inline">−</span>
                     </span>

@@ -24,7 +24,7 @@ const { href, title, category, date, imageSrc, imageAlt = "", class: className }
   href={href}
   class:list={["group/card block w-full no-underline", className]}
 >
-  <div class="relative mb-6 h-[452px] overflow-hidden rounded-3xl max-lg:h-[320px]">
+  <div data-motion="reveal" class="relative mb-6 h-[452px] overflow-hidden rounded-3xl max-lg:h-[320px]">
     {
       imageSrc ? (
         <Img

@@ -17,7 +17,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
 
 <div class:list={["group/card", className]}>
   <a href={href} class="block no-underline">
-    <div class="mb-5 h-[380px] overflow-hidden rounded-3xl max-lg:h-[300px]">
+    <div data-motion="reveal" class="mb-5 h-[380px] overflow-hidden rounded-3xl max-lg:h-[300px]">
       {
         photoSrc ? (
           <Img
@@ -47,7 +47,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${name} on ${s.label}`}
-                class="flex size-9 items-center justify-center rounded-full border border-neutral-300 text-neutral-800 no-underline transition-colors duration-300 hover:border-brand-primary hover:text-brand-primary"
+                class="flex size-9 items-center justify-center rounded-sm border border-neutral-300 text-neutral-800 no-underline transition-colors duration-300 hover:border-brand-primary hover:text-brand-primary"
               >
                 {isKnown ? (
                   <SocialIcon name={iconName as "facebook" | "instagram" | "linkedin" | "pinterest"} class="size-4" />
