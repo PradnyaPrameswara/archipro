@@ -1,25 +1,26 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { withBase } from "@/lib/url";
 
 const locations = [
   {
     value: "new-york",
     label: "New York, NY",
-    image: "/assets/img/new-york.webp",
+    image: withBase("/assets/img/new-york.webp"),
   },
   {
     value: "amsterdam",
     label: "Amsterdam, NL",
-    image: "/assets/img/amsterdam.webp",
+    image: withBase("/assets/img/amsterdam.webp"),
   },
   {
     value: "london",
     label: "London, UK",
-    image: "/assets/img/london.webp",
+    image: withBase("/assets/img/london.webp"),
   },
   {
     value: "san-francisco",
     label: "San Francisco, CA",
-    image: "/assets/img/ottawa.webp",
+    image: withBase("/assets/img/ottawa.webp"),
   },
 ];
 

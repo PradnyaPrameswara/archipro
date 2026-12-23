@@ -3,6 +3,7 @@
 import Base from "@/layouts/Base.astro";
 import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const projects = [
   {
@@ -53,7 +54,7 @@ const summary = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pret
       </div>
       <div class="divide-y divide-neutral-300">
         {projects.map((project) => (
-          <a href={"/portfolio/" + project.slug} class="group/card grid min-w-0 items-center gap-8 py-9 first:pt-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <a href={withBase("/portfolio/" + project.slug)} class="group/card grid min-w-0 items-center gap-8 py-9 first:pt-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div class="flex h-full min-w-0 flex-col justify-between gap-6 py-2">
               <div>
                 <h2 class="mb-5 max-w-[430px] text-3xl font-medium leading-[1.15] tracking-tightest text-neutral-800 sm:text-4xl">

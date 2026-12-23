@@ -2,6 +2,7 @@
 /** TeamCard: photo with a hover zoom, name, role and social links. */
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 interface Props {
   href: string;
@@ -16,7 +17,7 @@ const { href, name, role, photoSrc, socials = [], class: className } = Astro.pro
 ---
 
 <div class:list={["group/card", className]}>
-  <a href={href} class="block no-underline">
+  <a href={withBase(href)} class="block no-underline">
     <div data-motion="reveal" class="mb-5 h-[380px] overflow-hidden rounded-3xl max-lg:h-[300px]">
       {
         photoSrc ? (

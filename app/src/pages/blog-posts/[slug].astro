@@ -8,6 +8,7 @@ import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
 import Badge from "@/components/site/Badge.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("posts");
@@ -82,7 +83,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
       <div class="flex min-w-0 flex-col justify-between gap-10">
         <div>
           <div class="mb-5 flex flex-wrap items-center gap-3">
-            <a href={"/blog-categories/" + category.toLowerCase()}>
+            <a href={withBase("/blog-categories/" + category.toLowerCase())}>
               <Badge label={category} variant="tertiary" />
             </a>
             <time datetime={date.toISOString()} class="text-sm text-neutral-600">{displayDate(date)}</time>
@@ -94,7 +95,7 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         </div>
         {authorInfo && author && (
           <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-neutral-200 px-6 py-5">
-            <a href={"/team/" + authorInfo.slug} class="flex min-w-0 items-center gap-3">
+            <a href={withBase("/team/" + authorInfo.slug)} class="flex min-w-0 items-center gap-3">
               <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-sm object-cover" loading="lazy" />
               <span>
                 <span class="block text-sm font-medium text-neutral-800">{author.name}</span>
@@ -132,13 +133,13 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         <h2 id="related-articles-heading" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           Related articles
         </h2>
-        <a href="/blog-pages/blog-v1" class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">
+        <a href={withBase("/blog-pages/blog-v1")} class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">
           Browse all articles
         </a>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         {related.map((item) => (
-          <a href={"/blog-posts/" + item.id} class="group block min-w-0">
+          <a href={withBase("/blog-posts/" + item.id)} class="group block min-w-0">
             {item.data.heroImage && (
               <div class="mb-5 aspect-[1.25/1] overflow-hidden rounded-3xl bg-neutral-200">
                 <Img src={item.data.heroImage} alt={item.data.title} width="580" height="452" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />

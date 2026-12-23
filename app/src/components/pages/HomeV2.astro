@@ -11,6 +11,7 @@ import HomeV2Testimonials from "@/components/sections/HomeV2Testimonials.astro";
 import ProcessTabs from "@/components/sections/ProcessTabs.astro";
 import Img from "@/components/site/Img.astro";
 import Rule from "@/components/site/Rule.astro";
+import { withBase } from "@/lib/url";
 
 
 const capsules = [
@@ -101,7 +102,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
     </div>
     <div class="divide-y divide-neutral-300">
       {selectedProjects.map((project, index) => (
-        <a href={"/portfolio/" + project.slug} class:list={[
+        <a href={withBase("/portfolio/" + project.slug)} class:list={[
           "group grid min-w-0 items-center gap-8 py-9 first:pt-0 lg:gap-16",
           index % 2 === 0
             ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
@@ -139,7 +140,7 @@ const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viver
     </div>
     <Slider label="Browse architecture design services">
       {services.map((service) => (
-        <a href="/service-pages/services" class="group block w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-brand-secondary-200 text-neutral-800 no-underline">
+        <a href={withBase("/service-pages/services")} class="group block w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-3xl bg-brand-secondary-200 text-neutral-800 no-underline">
           <Img src={"/assets/img/" + service.image} alt={service.title} width="448" height="624" loading="lazy" class="aspect-[448/624] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
           <div class="p-6">
             <h3 class="mb-3 text-2xl font-medium tracking-tightest">{service.title}</h3>

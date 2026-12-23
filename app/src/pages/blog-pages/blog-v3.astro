@@ -5,6 +5,7 @@ import Base from "@/layouts/Base.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import Badge from "@/components/site/Badge.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 const posts = await getCollection("posts");
 
@@ -57,15 +58,15 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
       <div class="mb-8 flex flex-wrap items-center justify-between gap-6 border-b border-neutral-300 pb-6">
         <h2 id="blog-v3-latest" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
         <nav aria-label="Article categories" class="flex flex-wrap gap-2">
-          <a href="/blog-pages/blog-v3" aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
-          <a href="/blog-categories/construction" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
-          <a href="/blog-categories/design" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
-          <a href="/blog-categories/remodeling" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
+          <a href={withBase("/blog-pages/blog-v3")} aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
+          <a href={withBase("/blog-categories/construction")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
+          <a href={withBase("/blog-categories/design")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
+          <a href={withBase("/blog-categories/remodeling")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
         </nav>
       </div>
       <div class="divide-y divide-neutral-300">
         {articles.map(({ post, image }) => (
-          <a href={"/blog-posts/" + post.id} class="group grid items-center gap-6 py-7 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] sm:gap-12">
+          <a href={withBase("/blog-posts/" + post.id)} class="group grid items-center gap-6 py-7 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] sm:gap-12">
             <div>
               <h3 class="mb-4 max-w-[380px] text-2xl font-medium leading-[1.15] tracking-tightest text-neutral-800 group-hover:text-brand-primary sm:text-3xl">
                 {post.data.title}
@@ -90,7 +91,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
         ))}
       </div>
       <div class="mt-8 flex justify-end">
-        <a href="/blog-pages/blog-v1" class="inline-flex items-center rounded-sm bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 hover:opacity-90">Browse all articles</a>
+        <a href={withBase("/blog-pages/blog-v1")} class="inline-flex items-center rounded-sm bg-brand-primary px-8 py-3 text-base font-medium text-neutral-100 hover:opacity-90">Browse all articles</a>
       </div>
     </div>
   </section>

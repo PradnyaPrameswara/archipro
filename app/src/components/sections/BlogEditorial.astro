@@ -6,6 +6,7 @@ import Badge from "@/components/site/Badge.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 interface Props {
   variant: "v1" | "v2";
@@ -68,7 +69,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 
     <div class:list={["grid items-stretch gap-6", variant === "v1" ? "lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)]" : "lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)]"]}>
       {orderedPosts[0] && (
-        <a href={"/blog-posts/" + orderedPosts[0].id} class="group block min-w-0" aria-label={"Read " + orderedPosts[0].data.title}>
+        <a href={withBase("/blog-posts/" + orderedPosts[0].id)} class="group block min-w-0" aria-label={"Read " + orderedPosts[0].data.title}>
           <div class:list={["relative overflow-hidden rounded-3xl", variant === "v1" ? "aspect-[1.6/1]" : "aspect-[0.95/1]"]}>
             <Img src={heroImage} alt={orderedPosts[0].data.title} width="900" height="650" loading="eager" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
             <span class="absolute left-5 top-5 rounded-sm bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{orderedPosts[0].data.category}</span>
@@ -84,7 +85,7 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
 
       <div class:list={["min-w-0", variant === "v1" ? "flex flex-col divide-y divide-neutral-300" : "grid grid-cols-2 items-start gap-5"]}>
         {orderedPosts.slice(1, variant === "v1" ? 4 : 3).map((post, index) => (
-          <a href={"/blog-posts/" + post.id} class:list={["group block min-w-0", variant === "v1" ? "flex flex-1 items-start justify-between gap-6 py-3 first:pt-0" : ""]}>
+          <a href={withBase("/blog-posts/" + post.id)} class:list={["group block min-w-0", variant === "v1" ? "flex flex-1 items-start justify-between gap-6 py-3 first:pt-0" : ""]}>
             {variant === "v2" && (
               <div class="mb-4 aspect-[0.9/1] overflow-hidden rounded-3xl">
                 <Img src={"/assets/img/" + images[index + 1]} alt={post.data.title} width="560" height="620" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
@@ -118,10 +119,10 @@ const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse al
     <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
       <h2 id="latest-blog-heading" class="text-4xl font-medium leading-[1.15] tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
       <nav aria-label="Article categories" class="flex flex-wrap items-center gap-2">
-        <a href={"/blog-pages/blog-" + (variant === "v1" ? "v1" : "v2")} aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
-        <a href="/blog-categories/construction" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
-        <a href="/blog-categories/design" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
-        <a href="/blog-categories/remodeling" class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
+        <a href={withBase("/blog-pages/blog-" + (variant === "v1" ? "v1" : "v2"))} aria-current="page" class="rounded-sm bg-neutral-800 px-4 py-2 text-sm text-neutral-100">All</a>
+        <a href={withBase("/blog-categories/construction")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Construction</a>
+        <a href={withBase("/blog-categories/design")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Design</a>
+        <a href={withBase("/blog-categories/remodeling")} class="rounded-sm bg-neutral-200 px-4 py-2 text-sm text-neutral-800">Remodeling</a>
       </nav>
     </div>
     <div class:list={["grid gap-8 md:grid-cols-2", variant === "v1" && "lg:grid-cols-3"]}>

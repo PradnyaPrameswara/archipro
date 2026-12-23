@@ -31,6 +31,15 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      # GitHub Pages serves the site under a subpath; catch links that ignore it.
+      - name: Check links under a subpath
+        env:
+          SITE_URL: https://example.test
+          BASE_PATH: /subpath
+        run: |
+          npm run build
+          npm run check:site -- --require-build
+
       - name: Build Astro
         run: npm run build
 

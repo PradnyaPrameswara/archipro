@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { imageMetadata } from "astro/assets/utils";
 import type { HTMLAttributes } from "astro/types";
+import { withBase } from "@/lib/url";
 
 interface Props extends HTMLAttributes<"img"> {
   src: string;
@@ -32,7 +33,7 @@ async function webpAttributes() {
 
   return {
     ...size,
-    srcset: `${small} 960w, ${src} ${width}w`,
+    srcset: `${withBase(small)} 960w, ${withBase(src)} ${width}w`,
     sizes: loading === "lazy" ? "auto, 100vw" : "100vw",
   };
 }
@@ -41,4 +42,4 @@ async function webpAttributes() {
 const attributes = small === src ? rest : { ...rest, ...(await webpAttributes()) };
 ---
 
-<img src={src} alt={alt} loading={loading} decoding="async" {...attributes} />
+<img src={withBase(src)} alt={alt} loading={loading} decoding="async" {...attributes} />

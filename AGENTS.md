@@ -24,7 +24,10 @@
 7. **Motion**: add a `data-motion` hook (listed in `src/scripts/motion.ts`)
    instead of a new animation script. Never put one inside a React island, and
    never hide content in CSS for an animation to reveal.
-8. All code lives in `app/` (the Astro project).
+8. **Links and assets** go through `withBase` (`src/lib/url.ts`) unless a
+   component such as `Link`, `SiteButton` or `Img` already does it. The site is
+   deployed under a subpath on GitHub Pages.
+9. All code lives in `app/` (the Astro project).
 
 ## Stack
 

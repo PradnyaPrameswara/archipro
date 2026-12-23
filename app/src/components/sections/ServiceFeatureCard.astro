@@ -1,5 +1,6 @@
 ---
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 interface Props {
   href: string;
@@ -18,7 +19,7 @@ const { href, title, image, alt, description, tall = false, fit = "cover", class
 
 <a
   data-motion="reveal"
-  href={href}
+  href={withBase(href)}
   class:list={[
     "group flex flex-col overflow-hidden bg-brand-secondary-200",
     tall ? "h-[520px]" : "h-[440px]",

@@ -8,6 +8,7 @@ import OfficeLocations from "@/components/islands/OfficeLocations";
 import FaqAccordion from "@/components/islands/FaqAccordion";
 import Lightbox from "@/components/islands/Lightbox";
 import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
 
 
 const summary =
@@ -66,7 +67,7 @@ const faqs = [
         </h1>
         <div class="flex flex-col items-start gap-6">
           <p class="max-w-[424px] text-lg leading-[1.6] text-neutral-600">{summary}</p>
-          <a href="/portfolio-pages/portfolio" class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">
+          <a href={withBase("/portfolio-pages/portfolio")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">
             Browse portfolio
           </a>
         </div>
@@ -116,7 +117,7 @@ const faqs = [
             </div>
           ))}
         </div>
-        <a href="/company-pages/about#more-about-us" class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">More about us</a>
+        <a href={withBase("/company-pages/about#more-about-us")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">More about us</a>
       </div>
     </div>
   </section>
@@ -181,11 +182,11 @@ const faqs = [
           <h2 id="about-team" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Our creative minds</h2>
           <p class="mt-4 max-w-[322px] text-base leading-[1.6] text-neutral-600">{summary}</p>
         </div>
-        <a href="/company-pages/team" class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">Browse all team members</a>
+        <a href={withBase("/company-pages/team")} class="inline-flex rounded-sm border border-neutral-800 px-6 py-3 text-sm font-medium text-neutral-800 transition-colors hover:bg-neutral-800 hover:text-neutral-100">Browse all team members</a>
       </div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {teamCards.map((member) => (
-          <a href={"/team/" + member.slug} class="group relative aspect-[280/366] overflow-hidden rounded-3xl bg-neutral-200">
+          <a href={withBase("/team/" + member.slug)} class="group relative aspect-[280/366] overflow-hidden rounded-3xl bg-neutral-200">
             <Img src={"/assets/img/" + member.image} alt={member.name} width="280" height="366" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-neutral-800/80 to-transparent p-5 text-neutral-100">
               <div>

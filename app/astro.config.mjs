@@ -1,13 +1,40 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import react from '@astrojs/react';
+import { satteri } from '@astrojs/markdown-satteri';
 import node from '@astrojs/node';
+import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
+
+// The GitHub Pages workflow sets both. Local and Node builds serve from the root.
+const site = process.env.SITE_URL || undefined;
+
+const base = process.env.BASE_PATH || '/';
+
+/** @param {string} url */
+const withBase = (url) => url.startsWith('/') ? base.replace(/\/$/, '') + url : url;
 
 // https://astro.build/config
 export default defineConfig({
+  site,
+  base,
   integrations: [react()],
+  markdown: {
+    processor: satteri({
+      mdastPlugins: [
+        {
+          // Astro leaves root-relative Markdown URLs as written.
+          name: 'markdown-base',
+          image(node, context) {
+            context.setField(node, 'url', withBase(node.url));
+          },
+          link(node, context) {
+            context.setField(node, 'url', withBase(node.url));
+          },
+        },
+      ],
+    }),
+  },
   // Static pages plus on-demand /api/* form endpoints.
   // Pages stay prerendered; only the three endpoints run on the server.
   adapter: node({ mode: 'standalone' }),
