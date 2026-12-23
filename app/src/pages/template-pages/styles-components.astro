@@ -4,48 +4,40 @@ import Base from "@/layouts/Base.astro";
 import PageHero from "@/components/sections/PageHero.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import Link from "@/components/site/Link.astro";
-import Badge from "@/components/site/Badge.astro";
+import { Badge } from "@/components/ui/badge";
 import CircleButton from "@/components/site/CircleButton.astro";
 
-const neutrals = [
-  ["neutral-100", "#ffffff"], ["neutral-200", "#dfe7ee"], ["neutral-300", "#c6d1db"],
-  ["neutral-400", "#a3b3c1"], ["neutral-500", "#5d7083"], ["neutral-600", "#40566b"],
-  ["neutral-700", "#21384f"], ["neutral-800", "#0e1e31"],
-];
-
-const accents = [
-  ["brand-primary", "#2346c7"], ["brand-secondary-100", "#1c3a5e"],
-  ["brand-secondary-200", "#dae5f0"], ["brand-secondary-300", "#a8bdd1"],
-  ["brand-secondary-400", "#f2dc4e"], ["brand-secondary-500", "#b7d0ec"],
+const swatches = [
+  "bg-neutral-100", "bg-neutral-200", "bg-neutral-300", "bg-neutral-400",
+  "bg-neutral-500", "bg-neutral-600", "bg-neutral-700", "bg-neutral-800",
+  "bg-brand-primary", "bg-brand-secondary-100", "bg-brand-secondary-200",
+  "bg-brand-secondary-300", "bg-brand-secondary-400", "bg-brand-secondary-500",
 ];
 ---
 
-<Base title="Styles & components" description="Design tokens and core components of the Archipro template.">
+<Base title="Styles & components" description="Design tokens and core components of the Archipro site.">
   <PageHero title="Styles & components" intro="The design system behind every Archipro page — tokens, typography, and primitives." />
 
   <section class="px-6 pb-16">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Typography</h2>
-      <div class="space-y-4 rounded-3xl border border-neutral-300 p-8">
+      <div class="space-y-4 rounded-lg border border-neutral-300 p-8">
         <p class="text-6xl font-medium tracking-tightest text-neutral-800 max-lg:text-4xl">Display — Archivo 500</p>
         <p class="text-4xl font-medium tracking-tightest text-neutral-800 max-lg:text-3xl">Heading — Archivo 500</p>
-        <p class="text-lg leading-[1.5em] text-neutral-600">Body — Archivo 400, 18px / 1.5em, letter-spacing -0.005em</p>
+        <p class="text-lg leading-normal text-neutral-600">Body — Archivo 400, 18px / 1.5em, letter-spacing -0.005em</p>
       </div>
     </div>
   </section>
 
   <section class="px-6 pb-16">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Colors</h2>
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
         {
-          [...neutrals, ...accents].map(([name, hex]) => (
-            <div class="overflow-hidden rounded-2xl border border-neutral-300">
-              <div class="h-20" style={`background-color: ${hex}`}></div>
-              <div class="p-3">
-                <p class="text-sm font-medium text-neutral-800">{name}</p>
-                <p class="text-xs text-neutral-500">{hex}</p>
-              </div>
+          swatches.map((swatch) => (
+            <div class="overflow-hidden rounded-lg border border-neutral-300">
+              <div class:list={["h-20", swatch]}></div>
+              <p class="p-3 text-sm font-medium text-neutral-800">{swatch.replace("bg-", "")}</p>
             </div>
           ))
         }
@@ -54,15 +46,15 @@ const accents = [
   </section>
 
   <section class="px-6 pb-24">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Components</h2>
-      <div class="flex flex-wrap items-center gap-6 rounded-3xl border border-neutral-300 p-8">
+      <div class="flex flex-wrap items-center gap-6 rounded-lg border border-neutral-300 p-8">
         <SiteButton href="#" label="Primary button" />
         <SiteButton href="#" label="Light button" variant="light" />
         <Link href="#" label="Text link" />
-        <Badge label="Default badge" />
-        <Badge label="Tertiary badge" variant="tertiary" />
-        <Badge label="Secondary badge" variant="secondary" />
+        <Badge>Default badge</Badge>
+        <Badge variant="secondary">Tertiary badge</Badge>
+        <Badge variant="outline">Secondary badge</Badge>
         <CircleButton label="Circle button" />
       </div>
     </div>

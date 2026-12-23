@@ -1,58 +1,33 @@
+/** Office tabs: a list of cities beside a photograph of each office. */
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { withBase } from "@/lib/url";
+import type { ResponsiveImage } from "@/lib/image";
 
-const locations = [
-  {
-    value: "new-york",
-    label: "New York, NY",
-    image: withBase("/assets/img/new-york.webp"),
-  },
-  {
-    value: "amsterdam",
-    label: "Amsterdam, NL",
-    image: withBase("/assets/img/amsterdam.webp"),
-  },
-  {
-    value: "london",
-    label: "London, UK",
-    image: withBase("/assets/img/london.webp"),
-  },
-  {
-    value: "san-francisco",
-    label: "San Francisco, CA",
-    image: withBase("/assets/img/ottawa.webp"),
-  },
-];
+interface Office {
+  value: string;
+  label: string;
+  photo: ResponsiveImage;
+}
 
-export default function OfficeLocations() {
+export default function OfficeLocations({ offices }: { offices: Office[] }) {
   return (
-    <Tabs defaultValue={locations[0].value} className="w-full">
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_minmax(240px,0.65fr)] lg:gap-12">
-        <TabsList className="flex h-auto group-data-horizontal/tabs:h-auto w-full flex-col items-stretch gap-5 bg-transparent p-0 lg:order-2">
-          {locations.map((location) => (
-            <TabsTrigger
-              key={location.value}
-              value={location.value}
-              className="w-full justify-start border-0 bg-transparent p-0 text-left text-xl font-medium text-neutral-500 data-[selected]:text-neutral-800 sm:text-2xl"
-            >
-              {location.label}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        <div className="min-w-0 lg:order-1">
-          {locations.map((location) => (
-            <TabsContent key={location.value} value={location.value} className="mt-0">
-              <img
-                src={location.image}
-                alt={"Archipro office in " + location.label}
-                width={1000}
-                height={750}
-                loading="lazy"
-                className="aspect-[4/3] w-full rounded-3xl object-cover"
-              />
-            </TabsContent>
-          ))}
-        </div>
+    <Tabs
+      defaultValue={offices[0]?.value}
+      orientation="vertical"
+      className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(240px,0.65fr)] lg:gap-12"
+    >
+      <TabsList variant="stack" aria-label="Office locations" className="lg:order-2">
+        {offices.map((office) => (
+          <TabsTrigger key={office.value} value={office.value} variant="stack" className="py-3 text-xl text-neutral-500 data-[selected]:text-neutral-800 sm:text-2xl">
+            {office.label}
+          </TabsTrigger>
+        ))}
+      </TabsList>
+      <div className="min-w-0 lg:order-1">
+        {offices.map((office) => (
+          <TabsContent key={office.value} value={office.value}>
+            <img {...office.photo} alt={"Archipro office in " + office.label} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-lg object-cover" />
+          </TabsContent>
+        ))}
       </div>
     </Tabs>
   );

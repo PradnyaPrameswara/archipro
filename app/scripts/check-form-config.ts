@@ -9,9 +9,9 @@ const urlValue = process.env.FORM_WEBHOOK_URL;
 
 const token = process.env.FORM_WEBHOOK_TOKEN;
 
-const problems = [];
+const problems: string[] = [];
 
-let url;
+let url: URL | undefined;
 
 try {
   url = new URL(urlValue ?? "");

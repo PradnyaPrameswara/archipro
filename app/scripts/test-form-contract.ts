@@ -4,8 +4,9 @@
  * webhook simulator. No real accounts, outbound email, or live backend needed.
  */
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 import { dirname, resolve } from "node:path";
@@ -13,12 +14,25 @@ import { fileURLToPath } from "node:url";
 
 const appRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+interface Delivery {
+  method: string | undefined;
+  token: string | undefined;
+  body: { type: string };
+}
+
+interface AstroProcess {
+  child: ChildProcess;
+  logs: () => string;
+}
+
+type Fields = Record<string, string>;
+
 let failNext = false;
 
-const deliveries = [];
+const deliveries: Delivery[] = [];
 
 const receiver = createServer(async (request, response) => {
-  const parts = [];
+  const parts: Buffer[] = [];
 
   for await (const part of request) parts.push(part);
 
@@ -44,11 +58,12 @@ receiver.listen(0, "127.0.0.1");
 
 await once(receiver, "listening");
 
-const { port: receiverPort } = receiver.address();
+// SAFETY: a server listening on a TCP port reports an AddressInfo, not a pipe name.
+const { port: receiverPort } = receiver.address() as AddressInfo;
 
 const endpoint = "http://127.0.0.1:" + receiverPort;
 
-function startAstro(port, webhook) {
+function startAstro(port: number, webhook: string): AstroProcess {
   const env = {
     ...process.env,
     FORM_WEBHOOK_URL: webhook,
@@ -85,7 +100,7 @@ function startAstro(port, webhook) {
   return { child, logs: () => output.slice(-1000) };
 }
 
-function stopAstro({ child }) {
+function stopAstro({ child }: AstroProcess) {
   if (!child.pid) return;
 
   try {
@@ -100,7 +115,7 @@ function stopAstro({ child }) {
   }
 }
 
-async function ready(base, logs) {
+async function ready(base: string, logs: () => string) {
   for (let attempt = 0; attempt < 360; attempt += 1) {
     try {
       const response = await fetch(base + "/api/contact", { method: "GET" });
@@ -116,14 +131,16 @@ async function ready(base, logs) {
   throw new Error("Astro did not become ready: " + logs());
 }
 
-async function send(base, route, fields) {
+async function send(base: string, route: string, fields: Fields) {
   const response = await fetch(base + route, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(fields),
   });
 
-  return { status: response.status, body: await response.json() };
+  const body: { ok: boolean; accepted?: boolean } = await response.json();
+
+  return { status: response.status, body };
 }
 
 const contact = {
@@ -137,9 +154,15 @@ const quote = {
   Location: "", Service: "Architectural design",
 };
 
-let configured;
+const submissions: { route: string; fields: Fields; kind: string }[] = [
+  { route: "/api/contact", fields: contact, kind: "contact" },
+  { route: "/api/quote", fields: quote, kind: "quote" },
+  { route: "/api/subscribe", fields: { email: "person@example.test" }, kind: "subscribe" },
+];
 
-let unconfigured;
+let configured: AstroProcess | undefined;
+
+let unconfigured: AstroProcess | undefined;
 
 try {
   configured = startAstro(4537, endpoint);
@@ -153,25 +176,17 @@ try {
     assert.equal((await send(base, route, {})).status, 400);
   }
 
-  for (const [route, fields, kind] of [
-    ["/api/contact", contact, "contact"],
-    ["/api/quote", quote, "quote"],
-    ["/api/subscribe", { email: "person@example.test" }, "subscribe"],
-  ]) {
+  for (const { route, fields, kind } of submissions) {
     const result = await send(base, route, fields);
 
     assert.equal(result.status, 200, route + ": expected a successful receiver acknowledgement");
     assert.equal(result.body.accepted, true);
-    assert.equal(deliveries.at(-1).body.type, kind);
-    assert.equal(deliveries.at(-1).token, "Bearer test-token");
+    assert.equal(deliveries.at(-1)?.body.type, kind);
+    assert.equal(deliveries.at(-1)?.token, "Bearer test-token");
   }
 
   // Spam traps report a generic success without forwarding any personal data.
-  for (const [route, fields] of [
-    ["/api/contact", contact],
-    ["/api/quote", quote],
-    ["/api/subscribe", { email: "person@example.test" }],
-  ]) {
+  for (const { route, fields } of submissions) {
     const before = deliveries.length;
     const result = await send(base, route, { ...fields, website: "spam.example" });
 

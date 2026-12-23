@@ -12,7 +12,7 @@ import PostsGrid from "@/components/sections/PostsGrid.astro";
 import HomeV1Testimonials from "@/components/sections/HomeV1Testimonials.astro";
 import ProcessCards from "@/components/sections/ProcessCards.astro";
 import Img from "@/components/site/Img.astro";
-import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 
 const heroImage = "/assets/img/designing-places.webp";
@@ -35,7 +35,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 {/* Hero: the house cut-out standing on a blueprint-blue field. */}
 <section class="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-brand-primary pt-32 lg:pt-36" aria-labelledby="home-v1-title">
-  <div class="mx-auto grid w-full max-w-[1276px] items-end gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_auto]">
+  <div class="mx-auto grid w-full max-w-page items-end gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_auto]">
     <h1 id="home-v1-title" class="max-w-[14ch] text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.98] font-medium tracking-tightest text-neutral-100">
       Designing places that feel as good as they look
     </h1>
@@ -56,8 +56,8 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 {/* Partner logos */}
 <section class="overflow-hidden px-4 py-12 sm:px-6" aria-label="Our partners">
-  <div class="mx-auto max-w-[1228px]">
-    <Marquee duration={35} pauseOnHover copies={4}>
+  <div class="mx-auto max-w-site">
+    <Marquee copies={4}>
       {partners.map((partner) => (
         <Img
           src={"/assets/brand/partners/" + partner.file}
@@ -74,7 +74,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 {/* Service cards: title first on mobile, first image left on desktop. */}
 <section class="px-6 py-20 lg:py-24">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] lg:gap-14">
       <ServiceFeatureCard
         href="/service-pages/services"
@@ -85,15 +85,13 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         class="order-2 lg:order-1"
       />
       <div class="order-1 flex flex-col justify-center lg:order-2">
-        <h2 class="mb-4 text-2xl leading-[1.08] font-medium tracking-tightest text-neutral-800 sm:text-4xl lg:text-5xl">
+        <h2 class="mb-4 text-2xl leading-heading font-medium tracking-tightest text-neutral-800 sm:text-4xl lg:text-5xl">
           From concept to completion
         </h2>
-        <p class="mb-6 max-w-[420px] leading-[1.6] text-neutral-600">
+        <p class="mb-6 max-w-copy leading-copy text-neutral-600">
           {serviceDescription}
         </p>
-        <a href={withBase("/service-pages/services")} class="inline-flex w-fit rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100 transition-colors hover:bg-brand-primary">
-          Browse all services
-        </a>
+        <ButtonLink href="/service-pages/services">Browse all services</ButtonLink>
       </div>
     </div>
     <div class="mt-6 grid items-start gap-6 sm:grid-cols-2">
@@ -122,10 +120,10 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 <section class="relative isolate overflow-hidden bg-neutral-800">
   <Img src={studioImage} alt="" width="2800" height="1308" loading="lazy" data-motion="drift" class="absolute inset-0 h-full w-full object-cover" />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/90 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto max-w-[1276px] px-6 py-24 sm:py-36 lg:py-48">
+  <div class="relative z-10 mx-auto max-w-page px-6 py-24 sm:py-36 lg:py-48">
     <div class="max-w-[350px]">
-      <h2 class="mb-5 text-4xl leading-[1.08] font-medium tracking-tightest text-neutral-100 sm:text-5xl">Inside the firm</h2>
-      <p class="mb-8 text-lg leading-[1.55] text-neutral-200">
+      <h2 class="mb-5 text-4xl leading-heading font-medium tracking-tightest text-neutral-100 sm:text-5xl">Inside the firm</h2>
+      <p class="mb-8 text-lg leading-copy text-neutral-200">
         Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
       </p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
@@ -137,10 +135,10 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 {/* Home V1's photo-backed CTA, not the generic solid-color reusable band. */}
 <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 pt-24 pb-0" aria-labelledby="home-v1-quote-title">
-  <div class="relative z-10 mx-auto max-w-[1228px]">
+  <div class="relative z-10 mx-auto max-w-site">
     <div class="max-w-[580px] text-left">
-      <h2 id="home-v1-quote-title" class="mb-5 text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
-      <p class="mb-7 max-w-[426px] leading-[1.6] text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+      <h2 id="home-v1-quote-title" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
+      <p class="mb-7 max-w-copy leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
       <div>
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
       </div>
@@ -161,7 +159,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 {/* Latest articles */}
 <section class="px-6 py-24">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <SectionHeader
       eyebrow="Blog"
       title="Read our latest articles"

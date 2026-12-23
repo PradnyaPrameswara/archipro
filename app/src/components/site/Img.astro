@@ -1,14 +1,8 @@
 ---
-/**
- * Img: a plain `<img>` that adds `srcset` when a 960px WebP variant
- * (`name-960.webp`) sits next to the original in public/. The height comes
- * from the file: with `sizes="auto"` browsers lay the image out from the
- * declared ratio, so a wrong one shifts the page.
- */
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { imageMetadata } from "astro/assets/utils";
+/** Img: a plain `<img>` with a responsive `srcset` for WebP photographs. */
 import type { HTMLAttributes } from "astro/types";
+
+import { responsiveImage } from "@/lib/image";
 import { withBase } from "@/lib/url";
 
 interface Props extends HTMLAttributes<"img"> {
@@ -18,28 +12,16 @@ interface Props extends HTMLAttributes<"img"> {
 
 const { src, alt, loading = "lazy", ...rest } = Astro.props;
 
-const publicDirectory = join(process.cwd(), "public");
+async function photograph() {
+  const { srcSet, ...image } = await responsiveImage(src, rest.width ? Number(rest.width) : undefined, loading === "lazy");
 
-const small = src.replace(/\.webp$/, "-960.webp");
-
-async function webpAttributes() {
-  const { width, height } = await imageMetadata(readFileSync(join(publicDirectory, src)), src);
-
-  const displayWidth = Number(rest.width ?? width);
-
-  const size = { width: displayWidth, height: Math.round((displayWidth * height) / width) };
-
-  if (!existsSync(join(publicDirectory, small))) return size;
-
-  return {
-    ...size,
-    srcset: `${withBase(small)} 960w, ${withBase(src)} ${width}w`,
-    sizes: loading === "lazy" ? "auto, 100vw" : "100vw",
-  };
+  return { ...image, srcset: srcSet };
 }
 
+const source = src.endsWith(".webp") ? await photograph() : { src: withBase(src) };
+
 // One object: Astro writes duplicate attributes when two spreads overlap.
-const attributes = small === src ? rest : { ...rest, ...(await webpAttributes()) };
+const attributes = { ...rest, ...source };
 ---
 
-<img src={withBase(src)} alt={alt} loading={loading} decoding="async" {...attributes} />
+<img alt={alt} loading={loading} decoding="async" {...attributes} />

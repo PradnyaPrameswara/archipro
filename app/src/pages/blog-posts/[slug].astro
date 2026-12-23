@@ -5,10 +5,11 @@ import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
 import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
-import Badge from "@/components/site/Badge.astro";
+import { Badge } from "@/components/ui/badge";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection("posts");
@@ -79,24 +80,24 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
 
 <Base title={title} description={excerpt} ogImage={heroImage || undefined}>
   <section class="px-6 pt-32 pb-20 md:pt-36" aria-label="Article introduction">
-    <div class="mx-auto grid max-w-[1228px] items-stretch gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-12">
+    <div class="mx-auto grid max-w-site items-stretch gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-12">
       <div class="flex min-w-0 flex-col justify-between gap-10">
         <div>
           <div class="mb-5 flex flex-wrap items-center gap-3">
             <a href={withBase("/blog-categories/" + category.toLowerCase())}>
-              <Badge label={category} variant="tertiary" />
+              <Badge variant="secondary">{category}</Badge>
             </a>
             <time datetime={date.toISOString()} class="text-sm text-neutral-600">{displayDate(date)}</time>
           </div>
-          <h1 class="mb-6 max-w-[700px] text-[clamp(2.2rem,4.2vw,5rem)] font-medium leading-[1.08] tracking-tightest text-neutral-800">
+          <h1 class="mb-6 max-w-[700px] text-[clamp(2.2rem,4.2vw,5rem)] font-medium leading-heading tracking-tightest text-neutral-800">
             {title}
           </h1>
-          <p class="max-w-[540px] text-base leading-[1.6] text-neutral-600">{excerpt}</p>
+          <p class="max-w-[540px] text-base leading-copy text-neutral-600">{excerpt}</p>
         </div>
         {authorInfo && author && (
-          <div class="flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-neutral-200 px-6 py-5">
+          <div class="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-neutral-200 px-6 py-5">
             <a href={withBase("/team/" + authorInfo.slug)} class="flex min-w-0 items-center gap-3">
-              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-sm object-cover" loading="lazy" />
+              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-lg object-cover" loading="lazy" />
               <span>
                 <span class="block text-sm font-medium text-neutral-800">{author.name}</span>
                 <span class="block text-xs text-neutral-600">{author.role}</span>
@@ -112,13 +113,13 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
         )}
       </div>
       {heroImage && (
-        <Img src={heroImage} alt={title} width="580" height="558" loading="eager" class="aspect-[580/558] w-full rounded-3xl object-cover" />
+        <Img src={heroImage} alt={title} width="580" height="558" loading="eager" class="aspect-[580/558] w-full rounded-lg object-cover" />
       )}
     </div>
   </section>
 
   <section class="px-6 py-12" aria-label="Article body">
-    <div class="mx-auto max-w-[720px]">
+    <div class="mx-auto max-w-intro">
       <RichText>
         <Content />
       </RichText>
@@ -128,29 +129,27 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
   <BlogNewsletter />
 
   <section class="px-6 py-20" aria-labelledby="related-articles-heading">
-    <div class="mx-auto max-w-[1228px]">
+    <div class="mx-auto max-w-site">
       <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
         <h2 id="related-articles-heading" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
           Related articles
         </h2>
-        <a href={withBase("/blog-pages/blog-v1")} class="rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">
-          Browse all articles
-        </a>
+        <ButtonLink href="/blog-pages/blog-v1">Browse all articles</ButtonLink>
       </div>
       <div class="grid gap-6 md:grid-cols-3">
         {related.map((item) => (
           <a href={withBase("/blog-posts/" + item.id)} class="group block min-w-0">
             {item.data.heroImage && (
-              <div class="mb-5 aspect-[1.25/1] overflow-hidden rounded-3xl bg-neutral-200">
+              <div class="mb-5 aspect-[1.25/1] overflow-hidden rounded-lg bg-neutral-200">
                 <Img src={item.data.heroImage} alt={item.data.title} width="580" height="452" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               </div>
             )}
             <div class="mb-3 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
-              <Badge label={item.data.category} variant="tertiary" />
+              <Badge variant="secondary">{item.data.category}</Badge>
               <time datetime={item.data.date.toISOString()}>{displayDate(item.data.date)}</time>
             </div>
-            <h3 class="mb-2 text-xl font-medium leading-[1.2] tracking-tightest text-neutral-800">{item.data.title}</h3>
-            <p class="line-clamp-2 text-base leading-[1.5] text-neutral-600">{item.data.excerpt}</p>
+            <h3 class="mb-2 text-xl font-medium leading-tight tracking-tightest text-neutral-800">{item.data.title}</h3>
+            <p class="line-clamp-2 text-base leading-normal text-neutral-600">{item.data.excerpt}</p>
           </a>
         ))}
       </div>

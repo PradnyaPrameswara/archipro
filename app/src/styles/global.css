@@ -52,9 +52,6 @@
   --border: var(--neutral-300);
   --input: var(--neutral-300);
   --ring: var(--brand-primary);
-
-  /* Layout scale */
-  --container-site: 1228px;
 }
 
 @theme inline {
@@ -101,15 +98,25 @@
   --font-sans: "Archivo Variable", "Archivo", sans-serif;
   --tracking-tightest: -0.015em;
 
-  --radius-sm: 1px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
+  /* Corners are square: one radius for every size shadcn asks for */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
 
-  --breakpoint-container: 1228px;
+  /* Widths: page adds the 24px gutters to site */
+  --container-site: 76.75rem;
+  --container-page: 79.75rem;
+  --container-intro: 45rem;
+  --container-article: 39.125rem;
+  --container-copy: 26.625rem;
+
+  --leading-copy: 1.6;
+  --leading-heading: 1.1;
 
   /* Animations */
-  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee: marquee 35s linear infinite;
+  --animate-column: column 42s linear infinite;
 
   @keyframes marquee {
     to {
@@ -117,25 +124,13 @@
     }
   }
 
-  --font-heading: var(--font-sans);
-
-  --radius-2xl: 2px;
-
-  --radius-3xl: 2px;
-
-  --radius-4xl: 2px;
-}
-
-@utility marquee-track {
-  display: flex;
-  width: max-content;
-  animation: var(--animate-marquee);
-}
-
-@utility marquee-track-paused-on-hover {
-  &:hover * {
-    animation-play-state: paused;
+  @keyframes column {
+    to {
+      transform: translateY(-50%);
+    }
   }
+
+  --font-heading: var(--font-sans);
 }
 
 /* Respect reduced motion for every CSS animation */
@@ -151,19 +146,12 @@
 
 @layer base {
   * {
-    border-color: var(--color-border);
     @apply border-border outline-ring/50;
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: var(--font-sans);
     letter-spacing: -0.005em;
-    @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
+    @apply bg-background font-sans text-foreground;
   }
 
   /* Headings use the wide cut of Archivo; phones keep the normal width. */

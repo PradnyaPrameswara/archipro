@@ -59,18 +59,18 @@ const right = [
 ---
 
 <section class="overflow-hidden bg-brand-secondary-200 px-6 py-20 lg:py-28" aria-labelledby="home-v1-client-reviews">
-  <div class="mx-auto grid max-w-[1228px] items-center gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16">
+  <div class="mx-auto grid max-w-site items-center gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16">
     <div class="relative order-2 h-[450px] overflow-hidden lg:order-1 lg:h-[640px]" aria-label="Reviews from architecture clients">
       <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-brand-secondary-200 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-brand-secondary-200 to-transparent"></div>
       <div class="grid grid-cols-2 gap-4">
         {[left, right].map((column, columnIndex) => (
-          <div class:list={["testimonial-track space-y-4", columnIndex === 1 && "testimonial-track-reverse"]}>
+          <div class:list={["animate-column space-y-4", columnIndex === 1 && "[animation-direction:reverse]"]}>
             {[...column, ...column].map((item, index) => (
-              <figure class="m-0 rounded-2xl bg-neutral-100 p-4 shadow-sm sm:p-6" aria-hidden={index >= column.length ? "true" : undefined}>
-                <blockquote class="mb-5 text-sm leading-[1.55] text-neutral-800 sm:text-base">{item.quote}</blockquote>
+              <figure class="m-0 rounded-lg bg-neutral-100 p-4 shadow-sm sm:p-6" aria-hidden={index >= column.length ? "true" : undefined}>
+                <blockquote class="mb-5 text-sm leading-copy text-neutral-800 sm:text-base">{item.quote}</blockquote>
                 <figcaption class="flex items-center gap-3">
-                  <Img src={"/assets/img/" + item.photo} alt="" width="24" height="24" loading="lazy" class="size-7 shrink-0 rounded-sm object-cover" />
+                  <Img src={"/assets/img/" + item.photo} alt="" width="24" height="24" loading="lazy" class="size-7 shrink-0 rounded-lg object-cover" />
                   <span class="min-w-0">
                     <span class="block text-sm font-medium text-neutral-800">{item.author}</span>
                     <span class="block text-xs text-neutral-600">{item.location}</span>
@@ -83,28 +83,13 @@ const right = [
       </div>
     </div>
     <div class="order-1 lg:order-2">
-      <h2 id="home-v1-client-reviews" class="mb-6 max-w-[470px] text-4xl font-medium leading-[1.1] tracking-tightest text-neutral-800 sm:text-5xl">
+      <h2 id="home-v1-client-reviews" class="mb-6 max-w-[470px] text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">
         A global reputation for client satisfaction
       </h2>
-      <p class="mb-8 max-w-[426px] leading-[1.6] text-neutral-600">
+      <p class="mb-8 max-w-copy leading-copy text-neutral-600">
         Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
       </p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
   </div>
 </section>
-
-<style>
-  .testimonial-track {
-    animation: testimonial-scroll 42s linear infinite;
-  }
-  .testimonial-track-reverse {
-    animation-direction: reverse;
-  }
-  @keyframes testimonial-scroll {
-    to { transform: translateY(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .testimonial-track { animation: none; }
-  }
-</style>

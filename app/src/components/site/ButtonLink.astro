@@ -1,0 +1,21 @@
+---
+/** ButtonLink: a link that looks like the shadcn Button. */
+import type { VariantProps } from "class-variance-authority";
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "cn";
+
+import { buttonVariants } from "@/components/ui/button";
+import { withBase } from "@/lib/url";
+
+interface Props extends Omit<HTMLAttributes<"a">, "class">, VariantProps<typeof buttonVariants> {
+  href: string;
+  class?: string;
+}
+
+const { href, variant = "ink", size = "action", class: className, ...rest } = Astro.props;
+
+// Links to other sites open in a new tab.
+const external = href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : undefined;
+---
+
+<a href={withBase(href)} class={cn(buttonVariants({ variant, size }), "w-fit", className)} {...external} {...rest}><slot /></a>

@@ -122,64 +122,42 @@ try {
     return button?.getAttribute("aria-expanded") === "true";
   });
 
-  await page.goto("http://127.0.0.1:4321/home-pages/home-v1", { waitUntil: "networkidle" });
+  for (const { path, list, clicked, key, next } of [
+    { path: "home-v1", list: "Selected architecture projects", clicked: 1, key: "ArrowDown", next: 2 },
+    { path: "home-v2", list: "Client testimonials", clicked: 1, key: "ArrowRight", next: 2 },
+    { path: "home-v2", list: "Project stages", clicked: 1, key: "ArrowDown", next: 2 },
+    { path: "home-v3", list: "Architecture service categories", clicked: 2, key: "ArrowDown", next: 3 },
+  ]) {
+    await page.goto("http://127.0.0.1:4321/home-pages/" + path, { waitUntil: "networkidle" });
 
-  const portfolioTab = page.locator('[data-portfolio-tab="1"]');
+    const tablist = page.getByRole("tablist", { name: list });
 
-  await portfolioTab.click();
+    await tablist.scrollIntoViewIfNeeded();
+    await page.waitForFunction((name) => {
+      const island = document.querySelector('[role="tablist"][aria-label="' + name + '"]')?.closest("astro-island");
 
-  if ((await portfolioTab.getAttribute("aria-selected")) !== "true" ||
-      !(await page.locator('[data-portfolio-image="1"]').isVisible()) ||
-      await page.locator("[data-portfolio-image]:visible").count() !== 1) {
-    throw new Error("Home V1 portfolio tab did not activate exactly one source image");
+      return island && !island.hasAttribute("ssr");
+    }, list, { timeout: 15000 });
+
+    for (const { index, act } of [
+      { index: clicked, act: () => tablist.getByRole("tab").nth(clicked).click() },
+      { index: next, act: () => page.keyboard.press(key) },
+    ]) {
+      await act();
+
+      const tab = tablist.getByRole("tab").nth(index);
+
+      await page.waitForFunction((element) => element?.getAttribute("aria-selected") === "true", await tab.elementHandle(), { timeout: 3000 });
+
+      const panel = page.locator('[id="' + (await tab.getAttribute("aria-controls")) + '"]');
+
+      if (await tablist.locator('[aria-selected="true"]').count() !== 1 || !(await panel.getByRole("img").first().isVisible())) {
+        throw new Error(path + ": \"" + list + "\" did not show exactly the chosen tab's photograph");
+      }
+    }
   }
 
-  await portfolioTab.focus();
-  await page.keyboard.press("ArrowDown");
-
-  if ((await page.locator('[data-portfolio-tab="2"]').getAttribute("aria-selected")) !== "true") {
-    throw new Error("Home V1 project keyboard navigation failed");
-  }
-
-  await page.goto("http://127.0.0.1:4321/home-pages/home-v3", { waitUntil: "networkidle" });
-
-  const serviceTab = page.locator('[data-service-tab="2"]');
-
-  await serviceTab.click();
-
-  if ((await serviceTab.getAttribute("aria-selected")) !== "true" ||
-      !(await page.locator('[data-service-image="2"]').isVisible()) ||
-      await page.locator("[data-service-image]:visible").count() !== 1) {
-    throw new Error("Home V3 service tab did not activate exactly one source image");
-  }
-
-  await serviceTab.focus();
-  await page.keyboard.press("ArrowDown");
-
-  if ((await page.locator('[data-service-tab="3"]').getAttribute("aria-selected")) !== "true") {
-    throw new Error("Home V3 service keyboard navigation failed");
-  }
-
-  await page.goto("http://127.0.0.1:4321/home-pages/home-v2", { waitUntil: "networkidle" });
-
-  const reviewTab = page.locator('[data-review-tab="1"]');
-
-  await reviewTab.click();
-
-  if ((await reviewTab.getAttribute("aria-selected")) !== "true" ||
-      !(await page.locator('[data-review-panel="1"]').isVisible()) ||
-      await page.locator("[data-review-panel]:visible").count() !== 1) {
-    throw new Error("Home V2 testimonial tab did not activate exactly one source photo");
-  }
-
-  await reviewTab.focus();
-  await page.keyboard.press("ArrowRight");
-
-  if ((await page.locator('[data-review-tab="2"]').getAttribute("aria-selected")) !== "true") {
-    throw new Error("Home V2 testimonial keyboard navigation failed");
-  }
-
-  console.log("PASS navigation, office/FAQ interactions, Home V1/V3 photo tabs and Home V2 reviews");
+  console.log("PASS navigation, office/FAQ interactions, home page tabs by pointer and keyboard");
 } finally {
   await browser.close();
 }

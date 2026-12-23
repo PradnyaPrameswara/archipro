@@ -21,16 +21,16 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         <AccordionItem
           key={item.question}
           value={`faq-${i}`}
-          className="rounded-2xl border-0 bg-neutral-100 px-5 py-4 sm:px-6 sm:py-5"
+          className="rounded-lg border-0 bg-neutral-100 px-5 py-4 sm:px-6 sm:py-5"
         >
           <AccordionTrigger className="w-full justify-between gap-4 py-0 text-left text-base leading-[1.35] font-medium text-neutral-800 hover:no-underline [&_[data-slot=accordion-trigger-icon]]:hidden sm:text-lg">
             <span>{item.question}</span>
-            <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-white text-lg leading-none text-neutral-800 group-aria-expanded/accordion-trigger:bg-neutral-800 group-aria-expanded/accordion-trigger:text-white">
+            <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-lg leading-none text-neutral-800 group-aria-expanded/accordion-trigger:bg-neutral-800 group-aria-expanded/accordion-trigger:text-white">
               <span className="group-aria-expanded/accordion-trigger:hidden">+</span>
               <span className="hidden group-aria-expanded/accordion-trigger:inline">−</span>
             </span>
           </AccordionTrigger>
-          <AccordionContent className="pt-3 pb-0 text-sm leading-[1.55] text-neutral-600">
+          <AccordionContent className="pt-3 pb-0 text-sm leading-copy text-neutral-600">
             {item.answer}
           </AccordionContent>
         </AccordionItem>

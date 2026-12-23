@@ -45,10 +45,10 @@ const summary = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pret
 
 <Base title="Portfolio" description="Selected architecture and interior design works by Archipro.">
   <section class="px-6 pt-32 pb-24 sm:pt-40" aria-labelledby="portfolio-heading">
-    <div class="mx-auto max-w-[1228px]">
-      <div class="mb-14 max-w-[720px]">
-        <h1 id="portfolio-heading" class="mb-5 text-5xl font-medium leading-[1.08] tracking-tightest text-neutral-800 sm:text-6xl">Selected works</h1>
-        <p class="max-w-[426px] text-base leading-[1.55] text-neutral-600">
+    <div class="mx-auto max-w-site">
+      <div class="mb-14 max-w-intro">
+        <h1 id="portfolio-heading" class="mb-5 text-5xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-6xl">Selected works</h1>
+        <p class="max-w-copy text-base leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
         </p>
       </div>
@@ -57,7 +57,7 @@ const summary = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pret
           <a href={withBase("/portfolio/" + project.slug)} class="group/card grid min-w-0 items-center gap-8 py-9 first:pt-0 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div class="flex h-full min-w-0 flex-col justify-between gap-6 py-2">
               <div>
-                <h2 class="mb-5 max-w-[430px] text-3xl font-medium leading-[1.15] tracking-tightest text-neutral-800 sm:text-4xl">
+                <h2 class="mb-5 max-w-copy text-3xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-4xl">
                   {project.title}
                 </h2>
                 <div class="space-y-1 text-sm leading-[1.45] text-neutral-600">
@@ -66,9 +66,9 @@ const summary = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pret
                   <p>{project.date}</p>
                 </div>
               </div>
-              <p class="max-w-[420px] text-base leading-[1.55] text-neutral-600">{summary}</p>
+              <p class="max-w-copy text-base leading-copy text-neutral-600">{summary}</p>
             </div>
-            <div class="relative aspect-[702/364] min-w-0 overflow-hidden rounded-3xl bg-neutral-200">
+            <div class="relative aspect-[702/364] min-w-0 overflow-hidden rounded-lg bg-neutral-200">
               <Img
                 src={"/assets/img/" + project.image}
                 alt={project.title}

@@ -4,40 +4,34 @@
  * slides in from the left and the text shifts right (CSS only).
  */
 import { ArrowUpRight } from "lucide-react";
+import { cn } from "cn";
+
+import { buttonVariants } from "@/components/ui/button";
 import { withBase } from "@/lib/url";
 
 interface Props {
   href: string;
   label: string;
-  /** light = dark sections (white bg, dark text); small = compact size */
-  variant?: "default" | "light" | "small";
+  /** light = for dark sections */
+  variant?: "brand" | "light";
   class?: string;
 }
 
-const { href, label, variant = "default", class: className } = Astro.props;
+const { href, label, variant = "brand", class: className } = Astro.props;
 
 const isLight = variant === "light";
-
-const isSmall = variant === "small";
 ---
 
 <a
   href={withBase(href)}
-  class:list={[
-    "group/btn inline-flex items-center justify-center gap-1.5 rounded-sm border text-center font-medium leading-[1.25em] no-underline transition-transform duration-300 hover:scale-[0.98]",
-    isSmall ? "px-4 py-2 text-sm" : "px-8 py-3 text-base",
-    isLight
-      ? "border-neutral-100 bg-neutral-100 text-neutral-800"
-      : "border-brand-primary bg-brand-primary text-neutral-100",
-    className,
-  ]}
+  class={cn(buttonVariants({ variant, size: "cta" }), "group/btn", className)}
 >
   <span class="flex items-center gap-1.5 overflow-hidden">
     {/* Dot: visible by default, shrinks away on hover */}
     <span
       aria-hidden="true"
       class:list={[
-        "size-3 min-h-3 min-w-3 rounded-sm transition-all duration-300 group-hover/btn:w-0 group-hover/btn:min-w-0 group-hover/btn:scale-0 group-hover/btn:opacity-0",
+        "size-3 min-h-3 min-w-3 rounded-lg transition-all duration-300 group-hover/btn:w-0 group-hover/btn:min-w-0 group-hover/btn:scale-0 group-hover/btn:opacity-0",
         isLight ? "bg-neutral-800" : "bg-neutral-100",
       ]}
     ></span>

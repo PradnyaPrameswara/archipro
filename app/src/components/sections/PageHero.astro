@@ -14,15 +14,15 @@ const { title, intro, size = "large" } = Astro.props;
 ---
 
 <section class="px-6 pt-40 pb-16 max-lg:pt-32">
-  <div class="mx-auto max-w-[1228px]">
+  <div class="mx-auto max-w-site">
     <h1
       class:list={[
         "max-w-[16ch] font-medium tracking-tightest text-neutral-800",
-        size === "large" ? "text-6xl leading-[1.1em] max-lg:text-5xl" : "text-5xl leading-[1.15em] max-lg:text-4xl",
+        size === "large" ? "text-6xl leading-heading max-lg:text-5xl" : "text-5xl leading-heading max-lg:text-4xl",
       ]}
     >
       {title}
     </h1>
-    {intro && <p class="mt-6 max-w-[560px] text-lg leading-[1.5em] text-neutral-600">{intro}</p>}
+    {intro && <p class="mt-6 max-w-[560px] text-lg leading-normal text-neutral-600">{intro}</p>}
   </div>
 </section>

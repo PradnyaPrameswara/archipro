@@ -18,7 +18,7 @@ const clientDirectory = join(appRoot, "dist", "client");
 
 const requireBuild = process.argv.includes("--require-build");
 
-const sourceTypes = new Set([".astro", ".ts", ".tsx", ".js", ".jsx", ".css", ".md"]);
+const sourceTypes = new Set([".astro", ".ts", ".tsx", ".css", ".md"]);
 
 const emittedTypes = new Set([".html", ".js", ".css", ".svg"]);
 
@@ -27,9 +27,11 @@ const legacyRasterTypes = new Set([".png", ".jpg", ".jpeg", ".gif"]);
 // iOS only accepts a PNG for the home screen icon.
 const rasterExceptions = new Set(["apple-touch-icon.png"]);
 
-const violations = [];
+type Pattern = [label: string, pattern: RegExp];
 
-function* walk(directory) {
+const violations: string[] = [];
+
+function* walk(directory: string): Generator<string> {
   if (!existsSync(directory)) return;
 
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -55,20 +57,22 @@ for (const group of ["dependencies", "devDependencies", "peerDependencies", "opt
   }
 }
 
-const vendorPatterns = [
+const vendorPatterns: Pattern[] = [
   ["Webflow or template vendor reference", /webflow|website-files|brix ?templates|d3e54v103j8qbb/i],
   ["Webflow markup", /\bdata-wf-[a-z-]+=|\bdata-w-id=|\bclass="[^"]*\bw-(?:nav|dropdown|slider|tab|form|richtext|lightbox|dyn|layout|embed)\b/i],
   ["jQuery bundle", /jquery(?:-[\d.]+)?(?:\.min)?\.js|["'/]jquery["'/]/i],
 ];
 
-const sourcePatterns = [
+const sourcePatterns: Pattern[] = [
   ...vendorPatterns,
   ["React effect hook", /\buse(?:Layout|Insertion)?Effect\b/],
   ["legacy import", /(?:\bfrom\s*|\bimport\s*|\brequire\s*\()\s*["'](?:@radix-ui\/|@base-ui\/|jquery(?:\/|["']))/i],
   ["CommonJS", /\brequire\s*\(|\bmodule\.exports\b/],
+  ["style block; use Tailwind utilities or global.css", /<style\b/],
+  ["hand-built tabs; use components/ui/tabs", /role="tab(?:list|panel)?"/],
 ];
 
-function checkFile(file, content, patterns) {
+function checkFile(file: string, content: string, patterns: Pattern[]) {
   for (const [label, pattern] of patterns) {
     const hit = pattern.exec(content);
 
@@ -96,6 +100,13 @@ for (const file of walk(join(appRoot, "src"))) {
     if (!existsSync(join(publicDirectory, reference))) {
       violations.push(relative(appRoot, file) + ": missing asset " + reference);
     }
+  }
+}
+
+// Everything here is TypeScript; oxlint's vendored plugin is the only bundle.
+for (const directory of ["src", "scripts"]) {
+  for (const file of walk(join(appRoot, directory))) {
+    if (/\.(?:[cm]?js|jsx)$/.test(file)) violations.push(relative(appRoot, file) + ": convert this module to TypeScript");
   }
 }
 
@@ -135,7 +146,7 @@ let outputCount = 0;
 // Built with BASE_PATH set, every local URL must carry that prefix.
 const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
 
-function checkLocalUrl(url) {
+function checkLocalUrl(url: string) {
   const path = decodeURI(url.replace(/[?#].*$/, ""));
 
   if (path !== base && !path.startsWith(base + "/")) return "URL outside the base path";
@@ -144,7 +155,12 @@ function checkLocalUrl(url) {
 
   const candidates = [target, target + ".html", join(target, "index.html")];
 
-  return candidates.some((candidate) => existsSync(candidate) && statSync(candidate).isFile()) ? "" : "broken local URL";
+  const found = candidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile());
+
+  if (!found) return "broken local URL";
+  const anchor = url.split("#")[1];
+
+  return anchor && !readFileSync(found, "utf8").includes('id="' + anchor + '"') ? "missing anchor" : "";
 }
 
 for (const file of walk(clientDirectory)) {
@@ -155,8 +171,8 @@ for (const file of walk(clientDirectory)) {
 
   if (extname(file) !== ".html") continue;
 
-  for (const [, attribute, value] of content.matchAll(/\s(href|src|srcset|poster|component-url|renderer-url)="([^"]*)"/g)) {
-    const urls = attribute === "srcset" ? value.split(",").map((part) => part.trim().split(" ")[0]) : [value];
+  for (const [, attribute, value = ""] of content.matchAll(/\s(href|src|srcset|poster|component-url|renderer-url)="([^"]*)"/g)) {
+    const urls = attribute === "srcset" ? value.split(",").map((part) => part.trim().split(" ")[0] ?? "") : [value];
 
     for (const url of urls) {
       if (!url.startsWith("/") || url.startsWith("//")) continue;

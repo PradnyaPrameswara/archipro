@@ -33,16 +33,16 @@ const display = (date: string) => new Date(date).toLocaleDateString("en-US", { d
   <section class="px-6 pb-24 pt-32 sm:pt-40">
     <div class="mx-auto max-w-[860px]">
       <h1 class="mb-5 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Changelog</h1>
-      <p class="mb-10 max-w-[550px] text-base leading-[1.6] text-neutral-600">What changed on this site, newest first.</p>
+      <p class="mb-10 max-w-[550px] text-base leading-copy text-neutral-600">What changed on this site, newest first.</p>
       <div class="space-y-5">
         {releases.map((release) => (
-          <article class="rounded-3xl bg-brand-secondary-200 px-7 py-9 sm:px-10">
+          <article class="rounded-lg bg-brand-secondary-200 px-7 py-9 sm:px-10">
             <div class="mb-5 flex flex-wrap items-center gap-5">
               <time datetime={release.date} class="text-sm text-neutral-600">{display(release.date)}</time>
-              <span class="rounded-sm bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{release.version}</span>
+              <span class="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-medium text-neutral-800">{release.version}</span>
             </div>
             <h2 class="mb-3 text-3xl font-medium tracking-tightest text-neutral-800">{release.title}</h2>
-            <ul class="list-disc space-y-1 pl-5 text-base leading-[1.6] text-neutral-600">
+            <ul class="list-disc space-y-1 pl-5 text-base leading-copy text-neutral-600">
               {release.changes.map((change) => <li>{change}</li>)}
             </ul>
           </article>

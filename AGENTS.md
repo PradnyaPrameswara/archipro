@@ -27,7 +27,11 @@
 8. **Links and assets** go through `withBase` (`src/lib/url.ts`) unless a
    component such as `Link`, `SiteButton` or `Img` already does it. The site is
    deployed under a subpath on GitHub Pages.
-9. All code lives in `app/` (the Astro project).
+9. **Styling** is Tailwind utilities and the tokens in `global.css`. No `<style>`
+   blocks. Button-like links use `ButtonLink` or `SiteButton`; tabs use
+   `components/ui/tabs`.
+10. All code lives in `app/` (the Astro project) and is TypeScript, scripts and
+    config included. Node runs the scripts directly.
 
 ## Stack
 
@@ -58,7 +62,7 @@ wide cut of Archivo. Bands run the full width of the page. Change values in
 - `components/pages/`: home page compositions. `components/sections/`: page sections.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
 - `components/site/`: header, footer, buttons, links, image wrapper.
-- `hooks/use-form-submission.ts`: submission state for every form. `lib/tabs.ts`: tab lists that ship no React.
+- `hooks/use-form-submission.ts`: submission state for every form. `lib/image.ts`: responsive image attributes for `Img` and islands.
 - `layouts/Base.astro`: head, SEO metadata, header and footer.
 
 ## Installed agent tooling (verified working)
@@ -100,6 +104,7 @@ npm run typecheck           # astro check (strict TypeScript for .astro/.ts/.tsx
 npm run lint                # bundles the vendored anti-slop plugin, then runs oxlint
 npm run check:site          # legacy code, vendor leftovers, broken or unused assets
 npm run test:forms          # form endpoint contract
+npm run test:browser        # navigation, tabs and accordion against a server on :4321
 npm run build:lint-plugin   # re-bundle anti-slop plugin after editing vendored rules
 ```
 

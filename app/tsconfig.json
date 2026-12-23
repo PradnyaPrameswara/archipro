@@ -9,6 +9,10 @@
     "tools/oxlint/anti-slop"
   ],
   "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noUncheckedIndexedAccess": true,
+    "erasableSyntaxOnly": true,
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "types": ["node"],

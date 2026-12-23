@@ -1,6 +1,7 @@
 ---
 /** Licensing notes for the fonts, icons and imagery the site ships. */
 import Base from "@/layouts/Base.astro";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 
 const entries = [
   {
@@ -34,11 +35,11 @@ const entries = [
       <h1 class="mb-10 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Licenses</h1>
       <div class="space-y-5">
         {entries.map((entry) => (
-          <article class="rounded-3xl bg-brand-secondary-200 p-8 sm:p-10">
+          <article class="rounded-lg bg-brand-secondary-200 p-8 sm:p-10">
             <h2 class="mb-4 text-3xl font-medium tracking-tightest text-neutral-800">{entry.title}</h2>
-            <p class="text-base leading-[1.6] text-neutral-600">{entry.body}</p>
+            <p class="text-base leading-copy text-neutral-600">{entry.body}</p>
             {entry.href && (
-              <a href={entry.href} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex rounded-sm bg-neutral-800 px-6 py-3 text-sm font-medium text-neutral-100">{entry.label}</a>
+              <ButtonLink href={entry.href} class="mt-6">{entry.label}</ButtonLink>
             )}
           </article>
         ))}
