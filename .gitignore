@@ -1,22 +1,27 @@
 # Dependencies
 node_modules/
 
-# Build output
-app/dist/
-app/.astro/
+# Build output and generated types
+dist/
+.astro/
 
-# Tooling state
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+
+# Local agent tooling (configured per machine, not in this repository)
+.agents/
+.claude/
+.mcp.json
 .lexa/
 .codedb/
 codedb.snapshot
-*.log
 
-# OS / editor
+# OS and editor
 .DS_Store
 Thumbs.db
+.idea/
 .vscode/
-!.vscode/extensions.json
-
-# Env / secrets
-.env
-.env.*

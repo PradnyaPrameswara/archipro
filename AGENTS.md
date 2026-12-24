@@ -1,8 +1,7 @@
 # AGENTS.md: Archipro website
 
 > Read this file before any task. It is the single source of truth for the
-> stack, the toolchain and the quality gates. `app/AGENTS.md` adds
-> Astro-specific dev-server notes.
+> stack, the toolchain and the quality gates.
 
 ## Ground rules
 
@@ -14,11 +13,11 @@
    callbacks, and `key`-based remounts.
 4. **UI SDK only.** shadcn/ui components use the `ui-sdk-nova` style on
    `@ui-sdk/react`. Never add `@radix-ui/*` or `@base-ui/*`. Before using UI
-   SDK, read `app/node_modules/@ui-sdk/react/docs/llms.txt`. Both `@ui-sdk`
+   SDK, read `node_modules/@ui-sdk/react/docs/llms.txt`. Both `@ui-sdk`
    packages are betas: keep them pinned to the same exact version.
 5. **No legacy code**: no Webflow runtime, markup or hotlinks, no jQuery, no
    class-based React, no CommonJS, no `var`.
-6. **Images are WebP**, stored in `app/public/assets` and rendered with
+6. **Images are WebP**, stored in `public/assets` and rendered with
    `src/components/site/Img.astro`. SVG stays SVG. Delete an asset when its
    last reference goes.
 7. **Motion**: add a `data-motion` hook (listed in `src/scripts/motion.ts`)
@@ -30,8 +29,8 @@
 9. **Styling** is Tailwind utilities and the tokens in `global.css`. No `<style>`
    blocks. Button-like links use `ButtonLink` or `SiteButton`; tabs use
    `components/ui/tabs`.
-10. All code lives in `app/` (the Astro project) and is TypeScript, scripts and
-    config included. Node runs the scripts directly.
+10. Everything is TypeScript, scripts, tests and config included. Node runs the
+    scripts directly.
 
 ## Stack
 
@@ -59,51 +58,23 @@ drawing sheet and keep the site apart from the ProForma site
 headlines. Bands run the full width of the page. Change values in `global.css`,
 not in components.
 
-## Layout of `app/src`
+## Layout of `src`
 
 - `pages/`: routes. `pages/api/` holds the three server-rendered form endpoints.
 - `content/`: Markdown collections (services, portfolio, posts, categories, team), schemas in `content.config.ts`.
-- `components/pages/`: home page compositions. `components/sections/`: page sections.
+- `components/home/`: home page compositions. `components/sections/`: sections shared by several pages.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
 - `lib/navigation.ts`: menu links. `islands/DesktopNav` (Navigation Menu) and `islands/MobileNav` (Sheet) render them, and each hydrates only at its own widths.
 - `components/site/`: header, footer, buttons, links, image wrapper.
+- `server/`: request parsing and delivery for the form endpoints.
 - `hooks/use-form-submission.ts`: submission state for every form. `lib/image.ts`: responsive image attributes for `Img` and islands.
 - `layouts/Base.astro`: head, SEO metadata, header and footer.
-
-## Installed agent tooling (verified working)
-
-### Agent skills — `.agents/skills/` (project-level, 51 skills)
-
-| Source repo | Skills installed |
-| --- | --- |
-| `miqdadbadjuber/anti-slop` | `antislop`, `antislop-ui`, `antislop-code`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile` — core rules in `.agents/rules/antislop.md` (R-01…R-38). Apply `antislop-ui` for every UI task. |
-| `addyosmani/agent-skills` | 25 lifecycle skills: `idea-refine`, `spec-driven-development`, `planning-and-task-breakdown`, `test-driven-development`, `code-review-and-quality`, `security-and-hardening`, `performance-optimization`, `shipping-and-launch`, etc. |
-| `JuliusBrussee/caveman` | `caveman`, `caveman-compress`, `caveman-explore`, `caveman-review`, `cavecrew`, `investigate-first`, `lean-build`, `migration`, `safe-refactor`, `surgical-patch`, `verify-and-stop`, … (token-efficient workflows) |
-| `dmmulroy/anti-slop` | vendored as an **Oxlint plugin** at `app/tools/oxlint/anti-slop/` (see `UPSTREAM.md` there for provenance) |
-
-### MCP servers — `.mcp.json` (project root)
-
-| Server | Command | Verified |
-| --- | --- | --- |
-| `playwright` (microsoft/playwright-mcp) | `npx -y @playwright/mcp@0.0.82` | ✅ `--help` OK |
-| `lexa` (anvia-hq/lexa) | `lexa mcp .` (binary at `%LOCALAPPDATA%\Lexa\bin\lexa.exe`) | ✅ indexed `app/src` (154 symbols) |
-| `codedb` (justrach/codedb) | `codedb mcp` (binary at `%LOCALAPPDATA%\Programs\codedb\codedb.exe`) | ✅ CLI OK |
-
-### Local CLIs
-
-- `lexa 0.10.1` — local code-graph intelligence (`lexa index .`, `lexa brief "<task>"`).
-- `codedb 0.2.5856` — code intelligence + MCP toolset.
-- `lsp-ai 0.7.1` — LSP server for editor AI features, at
-  `%LOCALAPPDATA%\Programs\lsp-ai\lsp-ai.exe` (added to user PATH). It is an
-  **editor-side** tool: point your editor's LSP client at `lsp-ai` and
-  configure a model backend per the project wiki; it is not an MCP server.
 
 ## Commands
 
 ```powershell
-cd app
-npm run dev                 # Astro dev server (use `astro dev --background` for agents)
-npm run build               # production build → app/dist/{client,server}
+npm run dev                 # Astro dev server (agents: `npx astro dev --background`, then `astro dev stop`)
+npm run build               # production build → dist/{client,server}
 node dist/server/entry.mjs  # serve the production build (pages + /api/*)
 npm run typecheck           # astro check (strict TypeScript for .astro/.ts/.tsx)
 npm run lint                # bundles the vendored anti-slop plugin, then runs oxlint
@@ -112,6 +83,9 @@ npm run test:forms          # form endpoint contract
 npm run test:browser        # navigation, tabs and accordion against a server on :4321
 npm run build:lint-plugin   # re-bundle anti-slop plugin after editing vendored rules
 ```
+
+Agent skills and MCP servers are configured per machine, never in this
+repository. Astro guides: https://docs.astro.build
 
 ## Quality gates: run before calling any task done
 

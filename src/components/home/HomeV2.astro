@@ -1,0 +1,186 @@
+---
+/**
+ * HomeV2: split hero, studio teaser, selected works, services slider, quote
+ * call to action, process tabs, testimonials, latest articles.
+ */
+import SiteButton from "@/components/site/SiteButton.astro";
+import Slider from "@/components/site/Slider.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
+import PostsGrid from "@/components/sections/PostsGrid.astro";
+import HomeV2Testimonials from "@/components/home/HomeV2Testimonials.astro";
+import ProcessTabs from "@/components/sections/ProcessTabs.astro";
+import Img from "@/components/site/Img.astro";
+import Rule from "@/components/site/Rule.astro";
+import { withBase } from "@/lib/url";
+
+
+const capsules = [
+  { src: "/assets/img/minimalist-bedroom-hero.webp", alt: "Minimalist bedroom", offset: "mt-[68px]" },
+  { src: "/assets/img/modern-living-room-hero.webp", alt: "Modern living room", offset: "mt-0" },
+  { src: "/assets/img/wooden-dining-table-hero.webp", alt: "Wooden dining table", offset: "mt-[125px]" },
+  { src: "/assets/img/minimalist-bathroom-hero.webp", alt: "Minimalist bathroom", offset: "mt-[66px]" },
+];
+
+const studioImage = "/assets/img/cozy-seating-area.webp";
+
+const selectedProjects = [
+  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
+  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v2-featured-image.webp" },
+];
+
+const services = [
+  { title: "Exterior design", image: "exterior-design-default.webp" },
+  { title: "Decoration", image: "decoration-default.webp" },
+  { title: "Construction", image: "construction-default.webp" },
+  { title: "Interior design", image: "interior-design-default.webp" },
+];
+
+const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+
+const portfolioIntro = "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum.";
+---
+
+{/* Hero: four staggered images beside the introduction. */}
+<section class="px-6 pt-28 pb-20 sm:pt-40 lg:pb-28">
+  <div class="mx-auto grid max-w-site items-center gap-10 lg:grid-cols-[1.7fr_1fr] lg:gap-16">
+    <div class="order-2 grid grid-cols-4 items-start gap-2 overflow-hidden sm:gap-4 lg:order-1" aria-label="Four featured interior spaces">
+      {capsules.map((capsule) => (
+        <div class:list={["min-w-0 overflow-hidden rounded-lg bg-neutral-200", capsule.offset]}>
+          <Img
+            src={capsule.src}
+            alt={capsule.alt}
+            width="360"
+            height="900"
+            loading="eager"
+            class="aspect-[2/5] w-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+    <div class="order-1 lg:order-2">
+      <h1 class="text-[clamp(2rem,4vw,4.6rem)] leading-heading font-medium tracking-tightest text-neutral-800">
+        Crafting spaces with purpose and personality
+      </h1>
+      <p class="mt-3 max-w-[392px] text-lg leading-copy text-neutral-600">
+        Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse adipiscing cras nec.
+      </p>
+      <div class="mt-5">
+        <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="overflow-hidden rounded-lg bg-brand-secondary-200 pt-16">
+  <div class="mx-auto grid max-w-page items-start gap-8 px-6 pb-12 lg:grid-cols-[1fr_1fr_auto]">
+    <h2 class="text-4xl leading-heading font-medium tracking-tightest text-neutral-800 sm:text-5xl">Inside the firm</h2>
+    <p class="max-w-copy text-lg leading-copy text-neutral-600">
+      The way we live, work, and connect keeps changing—and so should the spaces around us.
+      At Archipro, we design adaptable, thoughtful environments that grow with you.
+      Easy to shape, a pleasure to be in, and made to bring out the best in people.
+      Because great spaces don’t just look good—they make life better.
+    </p>
+    <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
+  </div>
+  <Img
+    src={studioImage}
+    alt="Warmly furnished studio seating area"
+    width="1680"
+    height="485"
+    loading="lazy"
+    class="mx-auto w-full max-w-[1680px] object-cover"
+  />
+</section>
+
+{/* Two full-width featured projects */}
+<section class="px-6 py-24">
+  <div class="mx-auto max-w-site">
+    <Rule class="mb-5 bg-neutral-800" />
+    <div class="mb-12 max-w-intro">
+      <h2 class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Selected works</h2>
+      <p class="leading-copy text-neutral-600">{serviceIntro}</p>
+    </div>
+    <div class="divide-y divide-neutral-300">
+      {selectedProjects.map((project, index) => (
+        <a href={withBase("/portfolio/" + project.slug)} class:list={[
+          "group grid min-w-0 items-center gap-8 py-9 first:pt-0 lg:gap-16",
+          index % 2 === 0
+            ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]"
+            : "lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]",
+        ]}>
+          <div class:list={["flex h-full flex-col justify-between gap-6", index % 2 === 1 && "lg:order-2"]}>
+            <div>
+              <h3 class="mb-4 text-3xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-4xl">{project.title}</h3>
+              <p class="text-sm leading-normal text-neutral-500">Architecture</p>
+              <p class="text-sm leading-normal text-neutral-500">Los Angeles, CA</p>
+              <p class="text-sm leading-normal text-neutral-500">Oct 2026</p>
+            </div>
+            <p class="max-w-copy leading-copy text-neutral-600">{portfolioIntro}</p>
+          </div>
+          <div class:list={["relative aspect-[702/364] min-w-0 overflow-hidden rounded-lg bg-neutral-200", index % 2 === 1 && "lg:order-1"]}>
+            <Img src={"/assets/img/" + project.image} alt={project.title} width="702" height="364" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <span aria-hidden="true" class="absolute right-6 bottom-6 flex size-12 items-center justify-center rounded-lg bg-neutral-100 text-xl leading-none text-neutral-800">−</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <div class="mt-12 flex justify-center">
+      <SiteButton href="/portfolio-pages/portfolio" label="Browse all portfolio" />
+    </div>
+  </div>
+</section>
+
+{/* Services: four photographed slider cards */}
+<section class="overflow-hidden px-6 py-24">
+  <div class="mx-auto grid max-w-site grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1fr)] lg:gap-14">
+    <div>
+      <h2 class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">From concept to completion</h2>
+      <p class="mb-7 max-w-copy leading-copy text-neutral-600">{serviceIntro}</p>
+      <SiteButton href="/service-pages/services" label="Browse all services" />
+    </div>
+    <Slider label="Browse architecture design services">
+      {services.map((service) => (
+        <a href={withBase("/service-pages/services")} class="group block w-[min(82vw,320px)] shrink-0 snap-start overflow-hidden rounded-lg bg-brand-secondary-200 text-neutral-800 no-underline">
+          <Img src={"/assets/img/" + service.image} alt={service.title} width="448" height="624" loading="lazy" class="aspect-[448/624] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+          <div class="p-6">
+            <h3 class="mb-3 text-2xl font-medium tracking-tightest">{service.title}</h3>
+            <p class="leading-copy text-neutral-600">{serviceIntro}</p>
+          </div>
+        </a>
+      ))}
+    </Slider>
+  </div>
+</section>
+
+{/* Photo-backed quote call to action */}
+<section class="relative isolate overflow-hidden bg-neutral-800 px-6 py-28 sm:py-52" aria-labelledby="home-v2-quote">
+  <Img
+    src="/assets/img/modern-living-room-with-neutral-furniture.webp"
+    alt=""
+    width="2800"
+    height="1340"
+    loading="lazy"
+    data-motion="drift"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div aria-hidden="true" class="absolute inset-0 bg-neutral-800/55"></div>
+  <div class="relative z-10 mx-auto max-w-site text-center">
+    <div class="mx-auto max-w-copy">
+      <h2 id="home-v2-quote" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-100 sm:text-5xl">Let’s work together. Get a quote today.</h2>
+      <p class="mb-7 leading-copy text-neutral-200">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+      <div class="flex justify-center">
+        <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<ProcessTabs />
+<HomeV2Testimonials />
+
+<section class="px-6 py-24">
+  <div class="mx-auto max-w-site">
+    <SectionHeader eyebrow="Blog" title="Read our latest articles" linkHref="/blog-pages/blog-v2" linkLabel="All articles" />
+    <PostsGrid limit={3} />
+  </div>
+</section>
