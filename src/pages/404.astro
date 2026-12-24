@@ -29,20 +29,20 @@ const floating = [
 ---
 
 <Base title="Page not found" description="The page you are looking for doesn’t exist or has been moved.">
-  <section class="relative isolate overflow-hidden px-6 pt-48 pb-40 max-lg:pt-40">
+  <section class="relative isolate overflow-hidden px-gutter pt-[calc(6rem+32vw)] pb-section">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 max-sm:hidden">
       {floating.map((image) => (
         <Img src={image.src} alt="" loading="lazy" class:list={["absolute rounded-lg object-cover", image.class]} />
       ))}
     </div>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-20 flex items-center justify-center overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-24 -z-20 flex justify-center overflow-hidden">
       <span class="not-found-number text-[37vw] leading-[0.74] font-medium tracking-[-18px] text-brand-secondary-200">404</span>
     </div>
     <div class="mx-auto max-w-site text-center">
-      <h1 class="mx-auto max-w-[16ch] text-5xl leading-heading font-medium tracking-tightest text-neutral-800 max-lg:text-4xl">
+      <h1 class="mx-auto max-w-[16ch] text-title font-medium tracking-tightest text-neutral-800">
         Oops! Page not found
       </h1>
-      <p class="mx-auto mt-5 max-w-copy text-base leading-copy text-neutral-600">
+      <p class="mx-auto mt-5 max-w-sm lg:max-w-copy text-base leading-copy text-neutral-600">
         Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
       </p>
       <div class="mt-8 flex justify-center">

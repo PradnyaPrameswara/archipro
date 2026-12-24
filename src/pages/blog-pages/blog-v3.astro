@@ -1,37 +1,18 @@
 ---
 /** Blog V3: photographic hero and editorial article list. */
-import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import { Badge } from "@/components/ui/badge";
 import Img from "@/components/site/Img.astro";
+import CategoryNav from "@/components/sections/CategoryNav.astro";
+import { featuredPosts, formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
-const posts = await getCollection("posts");
-
-const sources = [
-  { id: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "12-tricks-perfect-color-palette-3-2.webp" },
-  { id: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "top-25-color-trends-2026-3-2.webp" },
-  { id: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "easy-diy-home-improvements-3-2.webp" },
-  { id: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "15-stunning-floor-designs-3-2.webp" },
-  { id: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "wood-furniture-care-guide-3-2.webp" },
-  { id: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6-front-door-design-ideas-3-2.webp" },
-];
-
-const postById = new Map(posts.map((post) => [post.id, post]));
-
-const articles = sources.flatMap(({ id, image }) => {
-  const post = postById.get(id);
-
-  return post ? [{ post, image }] : [];
-});
-
-const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 ---
 
 <Base title="Blog V3" description="Articles and news about architecture, design, and remodeling by Archipro.">
-  <section class="relative isolate min-h-[420px] overflow-hidden bg-brand-secondary-300 px-6 pt-28 pb-12 sm:min-h-[560px]" aria-labelledby="blog-v3-title">
+  <section class="relative isolate overflow-hidden bg-brand-secondary-300 px-gutter pt-26 pb-10 md:pt-32 lg:min-h-[660px]" aria-labelledby="blog-v3-title">
     <Img
       src="/assets/img/our-blog.webp"
       alt="Warm contemporary sitting area"
@@ -43,8 +24,8 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
     />
     <div class="relative z-10 mx-auto flex max-w-site justify-start sm:justify-end">
       <div class="w-full max-w-[520px] bg-background p-6 sm:p-10">
-        <h1 id="blog-v3-title" class="mb-4 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Our blog</h1>
-        <p class="mb-7 max-w-[460px] text-base leading-copy text-neutral-600">
+        <h1 id="blog-v3-title" class="mb-3 text-display font-medium tracking-tightest text-neutral-800">Our blog</h1>
+        <p class="mb-5 max-w-[460px] leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
         </p>
         <div class="max-w-[480px]">
@@ -54,36 +35,30 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
     </div>
   </section>
 
-  <section class="px-6 py-24" aria-labelledby="blog-v3-latest">
+  <section class="px-gutter py-section" aria-labelledby="blog-v3-latest">
     <div class="mx-auto max-w-site">
       <div class="mb-8 flex flex-wrap items-center justify-between gap-6 border-b border-neutral-300 pb-6">
-        <h2 id="blog-v3-latest" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Latest articles</h2>
-        <nav aria-label="Article categories" class="flex flex-wrap gap-2">
-          <ButtonLink href="/blog-pages/blog-v3" size="chip" aria-current="page">All</ButtonLink>
-          <ButtonLink href="/blog-categories/construction" variant="secondary" size="chip">Construction</ButtonLink>
-          <ButtonLink href="/blog-categories/design" variant="secondary" size="chip">Design</ButtonLink>
-          <ButtonLink href="/blog-categories/remodeling" variant="secondary" size="chip">Remodeling</ButtonLink>
-        </nav>
+        <h2 id="blog-v3-latest" class="text-title font-medium tracking-tightest text-neutral-800">Latest articles</h2>
+        <CategoryNav all="/blog-pages/blog-v3" />
       </div>
       <div class="divide-y divide-neutral-300">
-        {articles.map(({ post, image }) => (
-          <a href={withBase("/blog-posts/" + post.id)} class="group grid items-center gap-6 py-7 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] sm:gap-12">
+        {featuredPosts.map((post) => (
+          <a href={withBase("/blog-posts/" + post.id)} class="group grid items-center gap-5 py-6 sm:grid-cols-[minmax(0,420px)_minmax(0,496px)] sm:justify-between">
             <div>
-              <h3 class="mb-4 max-w-[380px] text-2xl font-medium leading-heading tracking-tightest text-neutral-800 group-hover:text-brand-primary sm:text-3xl">
+              <h3 class="mb-2 text-heading font-medium tracking-tightest text-neutral-800 group-hover:text-brand-primary">
                 {post.data.title}
               </h3>
-              <p class="mb-5 max-w-copy text-base leading-copy text-neutral-600">{post.data.excerpt}</p>
+              <p class="mb-4 line-clamp-2 leading-copy text-neutral-600">{post.data.excerpt}</p>
               <div class="flex flex-wrap items-center gap-3">
                 <Badge variant="secondary">{post.data.category}</Badge>
-                <time datetime={post.data.date.toISOString()} class="text-sm text-neutral-600">{display(post.data.date)}</time>
+                <time datetime={post.data.date.toISOString()} class="font-medium text-neutral-800">{formatDate(post.data.date)}</time>
               </div>
             </div>
-            <div class="aspect-[1.55/1] overflow-hidden rounded-lg bg-neutral-200">
+            <div class="aspect-[496/314] overflow-hidden rounded-lg bg-neutral-200">
               <Img
-                src={"/assets/img/" + image}
+                src={post.data.wideImage}
                 alt={post.data.title}
-                width="580"
-                height="452"
+                width="496"
                 loading="lazy"
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               />
@@ -91,7 +66,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
           </a>
         ))}
       </div>
-      <div class="mt-8 flex justify-end">
+      <div class="mt-8 flex">
         <ButtonLink href="/blog-pages/blog-v1" variant="brand" size="cta">Browse all articles</ButtonLink>
       </div>
     </div>

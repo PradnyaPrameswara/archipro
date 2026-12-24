@@ -1,76 +1,27 @@
 ---
-/** Coming soon: standalone page without the shared header and footer. */
-import "@/styles/global.css";
+/** Coming soon landing page. */
+import Base from "@/layouts/Base.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
-import Credit from "@/components/site/Credit.astro";
-import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
-import { withBase } from "@/lib/url";
-
-const socials = [
-  { label: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
-  { label: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
-  { label: "LinkedIn", href: "https://www.linkedin.com", icon: "linkedin" },
-  { label: "Pinterest", href: "https://www.pinterest.com", icon: "pinterest" },
-] as const;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Coming soon - Archipro</title>
-    <meta name="description" content="Something new is coming from the Archipro architecture studio." />
-    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
-  </head>
-  <body class="min-h-screen bg-background font-sans tracking-tightest text-neutral-800">
-    <header class="flex justify-center px-6 py-6">
-      <a href={withBase("/")} aria-label="Archipro home">
-        <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto" />
-      </a>
-    </header>
-
-    <main class="pb-16">
-      <section class="relative isolate overflow-hidden" aria-labelledby="coming-soon-title">
-        <Img
-          src="/assets/img/modern-wooden-house-with-pool.webp"
-          alt="Modern wooden house with a pool"
-          width="2800"
-          height="1568"
-          loading="eager"
-          class="absolute inset-0 -z-10 h-full w-full object-cover"
-        />
-        <div class="flex min-h-[520px] flex-col justify-between gap-10 p-8 sm:p-12 lg:min-h-[640px] lg:flex-row lg:items-start lg:justify-between">
-          <h1 id="coming-soon-title" class="max-w-[620px] text-4xl leading-heading font-medium tracking-tightest text-neutral-800 sm:text-5xl">
-            Something great is taking shape
-          </h1>
-          <div class="w-full max-w-[402px]">
-            <SubscribeForm client:interaction />
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="mx-auto flex max-w-page flex-col gap-10 px-6 pb-16 sm:flex-row sm:items-start sm:justify-between">
-      <div>
-        <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="192" height="42" class="h-10 w-auto" />
-        <p class="mt-4 text-sm leading-copy text-neutral-600">
-          Copyright © Archipro, Architecture Studio
-        </p>
+<Base minimal title="Coming soon" description="Something new is coming from the Archipro architecture studio.">
+  <section class="relative isolate flex min-h-[520px] overflow-hidden px-gutter pt-10 pb-10 lg:min-h-[780px] lg:pt-18" aria-labelledby="coming-soon-title">
+    <Img
+      src="/assets/img/modern-wooden-house-with-pool.webp"
+      alt="Modern wooden house with a pool"
+      width="2800"
+      loading="eager"
+      fetchpriority="high"
+      class="absolute inset-0 -z-10 h-full w-full object-cover object-bottom"
+    />
+    <div class="mx-auto flex w-full max-w-site flex-col gap-6 md:flex-row md:items-center md:justify-between md:self-start">
+      <h1 id="coming-soon-title" class="max-w-[440px] text-display font-medium tracking-tightest text-neutral-800">
+        Something great is taking shape
+      </h1>
+      <div class="w-full max-w-[402px]">
+        <SubscribeForm client:interaction />
       </div>
-      <div class="flex flex-col items-start gap-6 sm:items-end">
-        <div class="w-full max-w-[402px]">
-          <SubscribeForm client:interaction />
-        </div>
-        <div class="flex items-center gap-1 text-neutral-800">
-          {socials.map(({ label, href, icon }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} class="flex size-10 items-center justify-center">
-              <SocialIcon name={icon} />
-            </a>
-          ))}
-        </div>
-      </div>
-    </footer>
-    <Credit class="mx-auto max-w-page border-t border-neutral-300 px-6 py-6 text-neutral-600" />
-  </body>
-</html>
+    </div>
+  </section>
+</Base>

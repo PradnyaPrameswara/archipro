@@ -9,6 +9,7 @@ gallery:
   - "/assets/img/cozy-modern-living-room.webp"
   - "/assets/img/house-architecture-design-v2-featured-image.webp"
   - "/assets/img/house-architecture-design-v3-featured-image.webp"
+order: 1
 category: "Architecture"
 location: "Los Angeles, CA"
 completed: "Oct 2026"

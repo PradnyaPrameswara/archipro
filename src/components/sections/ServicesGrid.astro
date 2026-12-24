@@ -29,20 +29,20 @@ const fallbackDescription = "Lorem ipsum dolor sit amet consectetur faucibus nun
 
 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
   {cards.map((card) => (
-    <a href={withBase("/services/" + card.slug)} class="group flex min-w-0 flex-col items-start gap-5 rounded-lg border border-neutral-300 bg-neutral-100 px-7 py-9 no-underline transition-colors hover:border-brand-primary hover:bg-brand-secondary-200 sm:min-h-[270px]">
-      <span class="relative flex size-[68px] shrink-0 items-center justify-center">
+    <a href={withBase("/services/" + card.slug)} class="group flex min-w-0 flex-col items-start gap-5 rounded-lg border border-neutral-300 bg-neutral-100 p-6 lg:p-10 no-underline transition-colors hover:border-brand-primary hover:bg-brand-secondary-200 lg:min-h-[290px]">
+      <span class="relative flex size-12 shrink-0 items-center justify-center">
         <span class="absolute inset-0 bg-brand-primary" aria-hidden="true"></span>
         <Img
           src={"/assets/img/" + card.icon}
           alt=""
-          width="48"
-          height="48"
+          width="36"
+          height="36"
           loading="lazy"
-          class="relative z-10 size-12 object-contain"
+          class="relative z-10 size-9 object-contain"
         />
       </span>
-      <div class="flex flex-1 flex-col gap-3">
-        <h2 class="text-2xl font-medium leading-tight tracking-tightest text-neutral-800">{card.title}</h2>
+      <div class="flex flex-1 flex-col gap-2">
+        <h2 class="text-label font-medium tracking-tightest text-neutral-800">{card.title}</h2>
         <p class="text-base leading-copy text-neutral-600">{services.get(card.slug)?.excerpt || fallbackDescription}</p>
       </div>
     </a>

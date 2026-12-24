@@ -1,0 +1,11 @@
+---
+/** Logo-only header for landing pages. */
+import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
+---
+
+<header class="flex justify-center px-gutter py-6">
+  <a href={withBase("/")} aria-label="Archipro — home">
+    <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" loading="eager" class="h-8 w-auto" />
+  </a>
+</header>

@@ -1,46 +1,38 @@
 ---
 /**
- * PostCard: image with a hover zoom and overlaid CircleButton, then title,
- * category badge and date.
+ * PostCard: photograph, title, category and date. `compact` is the square
+ * three-column card, with the category above the title and an excerpt.
  */
+import type { CollectionEntry } from "astro:content";
 import { Badge } from "@/components/ui/badge";
 import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
+import { formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 
 interface Props {
-  href: string;
-  title: string;
-  category: string;
-  date: string;
-  imageSrc: string;
-  imageAlt?: string;
-  class?: string;
+  post: CollectionEntry<"posts">;
+  compact?: boolean;
 }
 
-const { href, title, category, date, imageSrc, imageAlt = "", class: className } = Astro.props;
+const { post, compact = false } = Astro.props;
+
+const { title, excerpt, category, date, heroImage, landscapeImage } = post.data;
 ---
 
-<a
-  href={withBase(href)}
-  class:list={["group/card block w-full no-underline", className]}
->
-  <div data-motion="reveal" class="relative mb-6 h-[452px] overflow-hidden rounded-lg max-lg:h-[320px]">
+<a href={withBase("/blog-posts/" + post.id)} class="group/card flex w-full flex-col no-underline">
+  <div data-motion="reveal" class:list={["relative mb-6 overflow-hidden rounded-lg", compact ? "-order-2 aspect-square" : "aspect-[580/452]"]}>
     <Img
-      src={imageSrc}
-      alt={imageAlt}
-      loading="lazy"
+      src={compact ? heroImage : landscapeImage}
+      alt={title}
       class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
     />
-    <span class="absolute right-5 bottom-5">
-      <CircleButton label={`Read: ${title}`} />
-    </span>
+    {!compact && <span class="absolute right-5 bottom-5"><CircleButton label={"Read: " + title} /></span>}
   </div>
-  <div class="max-w-[456px] max-lg:max-w-full">
-    <h3 class="mb-3 text-[30px] leading-tight font-medium tracking-tightest text-neutral-800">{title}</h3>
-    <div class="flex items-center justify-start gap-3">
-      <Badge variant="secondary">{category}</Badge>
-      <span class="text-base font-medium text-neutral-800">{date}</span>
-    </div>
+  <h3 class:list={["max-w-[456px] font-medium tracking-tightest text-neutral-800", compact ? "text-label" : "text-heading"]}>{title}</h3>
+  {compact && <p class="mt-2 line-clamp-2 leading-copy text-neutral-600">{excerpt}</p>}
+  <div class:list={["flex items-center gap-3", compact ? "-order-1 mb-3" : "mt-3"]}>
+    <Badge variant="secondary">{category}</Badge>
+    <time datetime={date.toISOString()} class="font-medium text-neutral-800">{formatDate(date)}</time>
   </div>
 </a>

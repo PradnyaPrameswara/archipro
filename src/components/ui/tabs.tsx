@@ -28,7 +28,6 @@ const tabsListVariants = cva(
         default:
           "inline-flex w-fit items-center justify-center rounded-lg bg-muted p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col",
         stack: "flex w-full flex-col items-stretch",
-        tiles: "grid gap-2",
         overlay:
           "flex w-fit flex-wrap gap-1 rounded-lg bg-neutral-800/60 p-1.5 backdrop-blur-sm",
       },
@@ -62,8 +61,6 @@ const tabsTriggerVariants = cva(
         default:
           "inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md px-1.5 py-0.5 text-sm whitespace-nowrap text-foreground/60 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground data-[selected]:bg-background data-[selected]:text-foreground data-[selected]:shadow-sm",
         stack: "flex w-full border-b border-neutral-300 text-left",
-        tiles:
-          "rounded-lg border border-neutral-300 px-3 py-4 text-center text-sm text-neutral-800 hover:border-neutral-800 data-[selected]:border-neutral-800 data-[selected]:bg-neutral-800 data-[selected]:text-neutral-100 sm:text-base",
         overlay:
           "rounded-lg px-3 py-2 text-xs text-neutral-100 data-[selected]:bg-neutral-100 data-[selected]:text-neutral-800 sm:px-5 sm:text-sm",
       },

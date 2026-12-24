@@ -1,18 +1,24 @@
 ---
-/** Base layout: document head, SEO metadata, header and footer. */
+/**
+ * Base layout: document head, SEO metadata, header and footer. `minimal` swaps
+ * them for the logo and a one-row footer on landing pages.
+ */
 import "@/styles/global.css";
 import { Font } from "astro:assets";
 import Header from "@/components/site/Header.astro";
 import Footer from "@/components/site/Footer.astro";
+import MinimalHeader from "@/components/site/MinimalHeader.astro";
+import MinimalFooter from "@/components/site/MinimalFooter.astro";
 import { withBase } from "@/lib/url";
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  minimal?: boolean;
 }
 
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, minimal = false } = Astro.props;
 
 const pageTitle = `${title} - Archipro`;
 
@@ -42,11 +48,11 @@ const socialImage = ogImage && (Astro.site ? new URL(withBase(ogImage), Astro.si
   </head>
   <body class="min-h-screen bg-background font-sans tracking-tightest text-foreground antialiased">
     <div class="page-wrapper">
-      <Header />
+      {minimal ? <MinimalHeader /> : <Header />}
       <main>
         <slot />
       </main>
-      <Footer />
+      {minimal ? <MinimalFooter /> : <Footer />}
     </div>
     <script>
       import "@/scripts/load-motion";

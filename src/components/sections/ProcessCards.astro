@@ -1,6 +1,6 @@
 ---
 /** Three side-by-side process cards. */
-import Rule from "@/components/site/Rule.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import Img from "@/components/site/Img.astro";
 
 const steps = [
@@ -28,22 +28,19 @@ const steps = [
 ];
 ---
 
-<section class="px-6 py-24" aria-labelledby="home-process-heading">
+<section class="px-gutter py-section" aria-labelledby="home-process-heading">
   <div class="mx-auto max-w-site">
-    <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-10 grid items-start gap-6 md:grid-cols-[1.2fr_0.8fr]">
-      <h2 id="home-process-heading" class="max-w-[570px] text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">
-        Check how our process is done
-      </h2>
-      <p class="max-w-[322px] text-base leading-copy text-neutral-600">
-        Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
-      </p>
-    </div>
+    <SectionHeader
+      id="home-process-heading"
+      title="Check how our process is done"
+      intro="Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+      split
+    />
     <div class="grid gap-5 md:grid-cols-3">
       {steps.map((step) => (
-        <div data-motion="reveal" class:list={["relative flex min-w-0 flex-col overflow-hidden rounded-lg pt-7", step.background, step.text]}>
-          <div class="px-7">
-            <h3 class:list={["mb-3 text-2xl font-medium leading-heading tracking-tightest", step.text]}>
+        <div data-motion="reveal" class:list={["relative flex min-w-0 flex-col overflow-hidden rounded-lg pt-7 lg:pt-10", step.background, step.text]}>
+          <div class="mb-6 px-7 lg:px-10">
+            <h3 class:list={["mb-2 text-heading font-medium tracking-tightest", step.text]}>
               {step.heading}
             </h3>
             <p class:list={["text-base leading-copy", step.text]}>{step.copy}</p>

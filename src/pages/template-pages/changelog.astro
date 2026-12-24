@@ -4,6 +4,17 @@ import Base from "@/layouts/Base.astro";
 
 const releases = [
   {
+    version: "3.2",
+    date: "2026-12-24",
+    title: "Reference layout and a lighter first load",
+    changes: [
+      "Content width, type scale, section spacing and photo crops follow the original design on phone, tablet and desktop.",
+      "Rebuilt sections: service cards, article leads, testimonials, project stages, sliders and team cards.",
+      "Landing pages use a short header and footer.",
+      "Menus and forms load their JavaScript at the first input.",
+    ],
+  },
+  {
     version: "3.1",
     date: "2026-12-24",
     title: "New typeface and navigation",
@@ -40,7 +51,7 @@ const display = (date: string) => new Date(date).toLocaleDateString("en-US", { d
 ---
 
 <Base title="Changelog" description="Version history of the Archipro site.">
-  <section class="px-6 pb-24 pt-32 sm:pt-40">
+  <section class="px-gutter pb-24 pt-32 sm:pt-40">
     <div class="mx-auto max-w-[860px]">
       <h1 class="mb-5 text-5xl font-medium tracking-tightest text-neutral-800 sm:text-6xl">Changelog</h1>
       <p class="mb-10 max-w-[550px] text-base leading-copy text-neutral-600">What changed on this site, newest first.</p>

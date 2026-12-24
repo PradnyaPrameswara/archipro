@@ -4,9 +4,11 @@ import { getCollection, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
 import Img from "@/components/site/Img.astro";
 import ButtonLink from "@/components/site/ButtonLink.astro";
+import { posts } from "@/lib/content";
 
 export const getStaticPaths = (async () => {
   const members = await getCollection("team");
@@ -23,30 +25,11 @@ const { name, bio, photo } = member.data;
 
 const { Content } = await render(member);
 
-const articlesByMember: Map<string, { slug: string; image: string }[]> = new Map(Object.entries({
-  "andy-smith": [{ slug: "clever-diy-home-improvements-you-can-easily-do-anytime", image: "easy-diy-home-improvements-2-1.webp" }],
-  "john-carter": [{ slug: "12-design-tricks-for-picking-the-perfect-home-color-palette", image: "12-tricks-perfect-color-palette-2-1.webp" }, { slug: "25-color-trends-designers-cant-wait-to-see-in-2026", image: "top-25-color-trends-2026-2-1.webp" }],
-  "lilly-woods": [{ slug: "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", image: "wood-furniture-care-guide-2-1.webp" }],
-  "matt-cannon": [],
-  "maya-collins": [{ slug: "15-mind-blowing-floor-designs-to-make-your-home-look-great", image: "15-stunning-floor-designs-2-1.webp" }],
-  "patrick-meyer": [],
-  "sandy-houston": [],
-  "sophie-moore": [{ slug: "front-door-design-ideas-6-great-concepts-for-your-home", image: "6-front-door-design-ideas-2-1.webp" }, { slug: "front-door-design-ideas-6-great-concepts-for-your-home-copy", image: "6-front-door-design-ideas-2-1.webp" }],
-}));
-
-const allPosts = await getCollection("posts");
-
-const authoredPosts = (articlesByMember.get(member.id) ?? []).flatMap(({ slug, image }) => {
-  const post = allPosts.find((entry) => entry.id === slug);
-
-  return post ? [{ post, image }] : [];
-});
-
-const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const authoredPosts = posts.filter((post) => post.data.author.id === member.id);
 ---
 
 <Base title={name} description={bio} ogImage={photo}>
-  <section class="px-6 pt-36 pb-24 max-md:pt-28">
+  <section class="px-gutter pt-26 pb-section-half md:pt-32">
     <div class="mx-auto grid max-w-site items-start justify-between gap-10 lg:grid-cols-[minmax(0,490px)_minmax(0,564px)] lg:gap-16">
       <Img
         src={photo}
@@ -57,7 +40,7 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
         class="aspect-[490/512] w-full rounded-lg object-cover"
       />
       <div>
-        <h1 class="mb-6 text-5xl font-medium leading-heading tracking-tightest text-neutral-800 max-lg:text-4xl">About me</h1>
+        <h1 class="mb-3 text-display font-medium tracking-tightest text-neutral-800">About me</h1>
         <RichText class="max-w-[564px]">
           <Content />
         </RichText>
@@ -65,27 +48,14 @@ const display = (date: Date) => date.toLocaleDateString("en-US", { month: "short
     </div>
   </section>
 
-  <section class="px-6 pb-24" aria-labelledby="team-articles-heading">
+  <section class="px-gutter pt-section-half pb-section" aria-labelledby="team-articles-heading">
     <div class="mx-auto max-w-site">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
-        <div>
-          <h2 id="team-articles-heading" class="mb-3 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">Articles by</h2>
-          <p class="font-heading text-4xl font-semibold tracking-tightest text-neutral-800 sm:text-5xl">{name}</p>
-        </div>
-        <ButtonLink href="/blog-pages/blog-v1">Browse all articles</ButtonLink>
-      </div>
+      <SectionHeader id="team-articles-heading" title={"Articles by " + name}>
+        <ButtonLink slot="aside" href="/blog-pages/blog-v1" variant="ink-outline">Browse all articles</ButtonLink>
+      </SectionHeader>
       {authoredPosts.length > 0 ? (
-        <div class="grid gap-6 md:grid-cols-2">
-          {authoredPosts.map(({ post, image }) => (
-            <PostCard
-              href={"/blog-posts/" + post.id}
-              title={post.data.title}
-              category={post.data.category}
-              date={display(post.data.date)}
-              imageSrc={"/assets/img/" + image}
-              imageAlt={post.data.title}
-            />
-          ))}
+        <div class="grid gap-x-5 gap-y-10 md:grid-cols-2">
+          {authoredPosts.map((post) => <PostCard post={post} />)}
         </div>
       ) : (
         <p class="rounded-lg bg-neutral-200 px-6 py-7 text-neutral-600">No items found.</p>

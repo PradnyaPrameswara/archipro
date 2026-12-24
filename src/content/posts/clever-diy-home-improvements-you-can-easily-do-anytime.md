@@ -4,6 +4,10 @@ excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nul
 date: "Dec 3, 2025"
 category: "Construction"
 heroImage: "/assets/img/easy-diy-home-improvements-1-1.webp"
+wideImage: "/assets/img/easy-diy-home-improvements-3-2.webp"
+landscapeImage: "/assets/img/easy-diy-home-improvements-2-1.webp"
+author: andy-smith
+order: 3
 ---
 
 ## Why regular wood maintenance matters

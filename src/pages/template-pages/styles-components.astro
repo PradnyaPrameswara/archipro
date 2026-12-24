@@ -1,7 +1,7 @@
 ---
 /** Living style guide: tokens and primitives. */
 import Base from "@/layouts/Base.astro";
-import PageHero from "@/components/sections/PageHero.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import Link from "@/components/site/Link.astro";
 import { Badge } from "@/components/ui/badge";
@@ -16,20 +16,27 @@ const swatches = [
 ---
 
 <Base title="Styles & components" description="Design tokens and core components of the Archipro site.">
-  <PageHero title="Styles & components" intro="The design system behind every Archipro page — tokens, typography, and primitives." />
+  <section class="px-gutter pt-26 md:pt-32">
+    <div class="mx-auto max-w-site">
+      <SectionHeader page title="Styles & components" intro="The design system behind every Archipro page — tokens, typography, and primitives." />
+    </div>
+  </section>
 
-  <section class="px-6 pb-16">
+  <section class="px-gutter pb-16">
     <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Typography</h2>
       <div class="space-y-4 rounded-lg border border-neutral-300 p-8">
-        <p class="font-heading text-6xl font-semibold tracking-tightest text-neutral-800 max-lg:text-4xl">Display — Sofia Sans Condensed 600</p>
-        <p class="font-heading text-4xl font-semibold tracking-tightest text-neutral-800 max-lg:text-3xl">Heading — Sofia Sans Condensed 600</p>
-        <p class="text-lg leading-normal text-neutral-600">Body — Sofia Sans 400, 18px / 1.5em, letter-spacing -0.005em</p>
+        <p class="font-heading text-display font-semibold tracking-tightest text-neutral-800">Display: 60 / 48 / 32px</p>
+        <p class="font-heading text-title font-semibold tracking-tightest text-neutral-800">Title: 48 / 36 / 30px</p>
+        <p class="font-heading text-subtitle font-semibold tracking-tightest text-neutral-800">Subtitle: 36 / 30 / 26px</p>
+        <p class="font-heading text-heading font-semibold tracking-tightest text-neutral-800">Heading: 30 / 28 / 24px</p>
+        <p class="font-heading text-label font-semibold tracking-tightest text-neutral-800">Label: 24 / 24 / 22px</p>
+        <p class="leading-copy text-neutral-600">Body: Sofia Sans, 16px with a line height of 1.5. Headings are Sofia Sans Condensed 600; sizes are for desktop, tablet and phone.</p>
       </div>
     </div>
   </section>
 
-  <section class="px-6 pb-16">
+  <section class="px-gutter pb-16">
     <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Colors</h2>
       <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -45,7 +52,7 @@ const swatches = [
     </div>
   </section>
 
-  <section class="px-6 pb-24">
+  <section class="px-gutter pb-24">
     <div class="mx-auto max-w-site">
       <h2 class="mb-8 text-3xl font-medium tracking-tightest text-neutral-800">Components</h2>
       <div class="flex flex-wrap items-center gap-6 rounded-lg border border-neutral-300 p-8">

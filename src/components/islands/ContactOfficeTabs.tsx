@@ -18,7 +18,7 @@ export default function ContactOfficeTabs({ offices }: { offices: Office[] }) {
         <TabsContent
           key={office.id}
           value={office.id}
-          className="relative min-h-80 overflow-hidden rounded-lg bg-neutral-700 sm:min-h-120"
+          className="relative min-h-85 overflow-hidden rounded-lg bg-neutral-700 md:min-h-[484px]"
         >
           <img
             {...office.photo}
@@ -29,11 +29,11 @@ export default function ContactOfficeTabs({ offices }: { offices: Office[] }) {
           />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-neutral-800/70 to-transparent" />
           <div className="relative z-10 max-w-[330px] p-6 text-neutral-100 sm:p-10">
-            <p className="mb-5 font-heading text-2xl font-semibold">{office.name}</p>
-            <p className="text-sm text-neutral-200">Email address</p>
-            <a href={"mailto:" + office.email} className="mb-4 block text-sm font-medium underline-offset-2 hover:underline">{office.email}</a>
-            <p className="text-sm text-neutral-200">Phone number</p>
-            <a href="tel:+1456789123" className="text-sm font-medium underline-offset-2 hover:underline">{office.phone}</a>
+            <p className="mb-4 font-heading text-heading font-semibold">{office.name}</p>
+            <p className="text-base text-neutral-200">Email address</p>
+            <a href={"mailto:" + office.email} className="mb-4 block text-base font-medium underline-offset-2 hover:underline">{office.email}</a>
+            <p className="text-base text-neutral-200">Phone number</p>
+            <a href="tel:+1456789123" className="text-base font-medium underline-offset-2 hover:underline">{office.phone}</a>
           </div>
         </TabsContent>
       ))}

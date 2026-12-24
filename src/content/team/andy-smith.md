@@ -2,10 +2,11 @@
 name: "Andy Smith"
 role: "Project Architect"
 bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+avatar: "/assets/img/andy-smith-avatar.webp"
+order: 5
 photo: "/assets/img/andy-smith-portrait-page.webp"
+cardPhoto: "/assets/img/andy-smith-portrait-card.webp"
 ---
-
-# About me
 
 Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
 

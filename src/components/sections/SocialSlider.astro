@@ -1,5 +1,6 @@
 ---
-/** Three social cards, used on Contact V2 and Home V3. */
+/** "Follow our work" band with three social cards, on Contact V2 and Home V3. */
+import SiteButton from "@/components/site/SiteButton.astro";
 import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
 
@@ -16,29 +17,38 @@ const logo = assets + "circle-logo.svg";
 const verified = assets + "account-verified.svg";
 ---
 
-<Slider label="Archipro Instagram projects">
-  {posts.map((image, index) => (
-    <a
-      href="https://www.instagram.com/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`View Archipro project ${index + 1} on Instagram`}
-      class="group relative block h-[470px] w-[min(82vw,354px)] shrink-0 snap-start overflow-hidden rounded-lg bg-neutral-800 text-neutral-100 no-underline"
-    >
-      <Img
-        src={assets + image}
-        alt={`Archipro design project ${index + 1}`}
-        width="708"
-        height="940"
-        loading="lazy"
-        class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-800/65 via-transparent to-neutral-800/20"></span>
-      <span class="absolute left-5 top-5 flex items-center gap-2">
-        <Img src={logo} alt="" width="32" height="32" loading="lazy" class="size-8 shrink-0 rounded-lg" />
-        <span class="text-sm font-semibold text-neutral-100">Archipro</span>
-        <Img src={verified} alt="" width="16" height="16" loading="lazy" class="size-4 shrink-0" />
-      </span>
-    </a>
-  ))}
-</Slider>
+<section class="overflow-hidden bg-brand-secondary-200 px-gutter py-section-half lg:py-35" aria-labelledby="follow-our-work">
+  <Slider label="Archipro Instagram projects" class="mx-auto max-w-site">
+    <Fragment slot="intro">
+      <h2 id="follow-our-work" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Follow our work</h2>
+      <p class="mb-5 max-w-80 leading-copy text-neutral-600">
+        Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
+      </p>
+      <SiteButton href="https://www.instagram.com/archipro" label="@archipro" />
+    </Fragment>
+    {posts.map((image, index) => (
+      <a
+        href="https://www.instagram.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View Archipro project ${index + 1} on Instagram`}
+        class="group relative block h-[470px] w-[min(82vw,354px)] shrink-0 snap-start overflow-hidden rounded-lg bg-neutral-800 text-neutral-100 no-underline"
+      >
+        <Img
+          src={assets + image}
+          alt={`Archipro design project ${index + 1}`}
+          width="708"
+          height="940"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-neutral-800/80"></span>
+        <span class="absolute bottom-7 left-7 flex items-center gap-2">
+          <Img src={logo} alt="" width="32" height="32" loading="lazy" class="size-8 shrink-0 rounded-lg" />
+          <span class="text-sm font-semibold text-neutral-100">Archipro</span>
+          <Img src={verified} alt="" width="16" height="16" loading="lazy" class="size-4 shrink-0" />
+        </span>
+      </a>
+    ))}
+  </Slider>
+</section>

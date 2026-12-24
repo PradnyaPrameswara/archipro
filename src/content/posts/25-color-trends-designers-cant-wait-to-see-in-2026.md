@@ -4,6 +4,10 @@ excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nul
 date: "Dec 3, 2025"
 category: "Design"
 heroImage: "/assets/img/top-25-color-trends-2026-1-1.webp"
+wideImage: "/assets/img/top-25-color-trends-2026-3-2.webp"
+landscapeImage: "/assets/img/top-25-color-trends-2026-2-1.webp"
+author: john-carter
+order: 2
 ---
 
 ## Why regular wood maintenance matters

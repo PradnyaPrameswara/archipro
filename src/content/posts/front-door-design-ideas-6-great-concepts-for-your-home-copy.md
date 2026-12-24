@@ -4,6 +4,10 @@ excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nul
 date: "Dec 3, 2025"
 category: "Construction"
 heroImage: "/assets/img/6-front-door-design-ideas-1-1.webp"
+wideImage: "/assets/img/6-front-door-design-ideas-3-2.webp"
+landscapeImage: "/assets/img/6-front-door-design-ideas-2-1.webp"
+author: sophie-moore
+order: 7
 ---
 
 ## Why regular wood maintenance matters

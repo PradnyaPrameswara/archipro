@@ -1,0 +1,88 @@
+---
+/**
+ * LeadPosts: one large story beside smaller ones. "list" sets three stories as
+ * a text list; "photos" puts the title on the photograph beside two cards.
+ */
+import { Badge } from "@/components/ui/badge";
+import CircleButton from "@/components/site/CircleButton.astro";
+import Img from "@/components/site/Img.astro";
+import { featuredPosts, formatDate } from "@/lib/content";
+import { withBase } from "@/lib/url";
+
+interface Props {
+  variant: "list" | "photos";
+  /** Heading level of the story titles */
+  level?: "h2" | "h3";
+  /** Load the lead photograph at once when it is at the top of the page */
+  eager?: boolean;
+}
+
+const { variant, level: Title = "h3", eager = false } = Astro.props;
+
+const [lead, ...others] = featuredPosts;
+
+const list = variant === "list";
+
+const loading = eager ? "eager" : "lazy";
+---
+
+{lead && (
+  <div class:list={["grid gap-8 lg:gap-5", list ? "lg:grid-cols-[minmax(0,747fr)_minmax(0,401fr)] lg:gap-8" : "lg:grid-cols-[minmax(0,547fr)_minmax(0,612fr)]"]}>
+    <a href={withBase("/blog-posts/" + lead.id)} class="group/card block min-w-0 no-underline">
+      <div class:list={["relative overflow-hidden rounded-lg", list ? "aspect-[747/473]" : "aspect-square md:aspect-[9/5] lg:aspect-[547/562]"]}>
+        <Img
+          src={list ? lead.data.wideImage : lead.data.heroImage}
+          alt={list ? lead.data.title : ""}
+          loading={loading}
+          class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+        />
+        {!list && <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-neutral-800/75 via-neutral-800/20 to-transparent"></div>}
+        <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-5 lg:p-7">
+          <div>
+            <Badge className="bg-neutral-100 text-neutral-800">{lead.data.category}</Badge>
+            {!list && <Title class="mt-3 max-w-80 text-label font-medium tracking-tightest text-neutral-100">{lead.data.title}</Title>}
+          </div>
+          {!list && <CircleButton label={"Read: " + lead.data.title} />}
+        </div>
+      </div>
+      {list && (
+        <div class="mt-5 flex items-start justify-between gap-6 lg:mt-6">
+          <Title class="max-w-[480px] text-subtitle font-medium tracking-tightest text-neutral-800">{lead.data.title}</Title>
+          <CircleButton variant="light" label={"Read: " + lead.data.title} />
+        </div>
+      )}
+    </a>
+
+    {list ? (
+      <div class="min-w-0 divide-y divide-neutral-300">
+        {others.slice(0, 3).map((post) => (
+          <a href={withBase("/blog-posts/" + post.id)} class="group/card flex items-start justify-between gap-6 py-6 no-underline first:pt-0 last:pb-0">
+            <div class="min-w-0">
+              <Title class="text-label font-medium tracking-tightest text-neutral-800">{post.data.title}</Title>
+              <p class="mt-2 mb-3 line-clamp-2 max-w-80 leading-copy text-neutral-600">{post.data.excerpt}</p>
+              <Badge variant="secondary">{post.data.category}</Badge>
+            </div>
+            <CircleButton variant="light" label={"Read: " + post.data.title} />
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="flex min-w-0 flex-col gap-8">
+        <div class="grid gap-8 sm:grid-cols-2 sm:gap-5">
+          {others.slice(0, 2).map((post) => (
+            <a href={withBase("/blog-posts/" + post.id)} class="group/card block min-w-0 no-underline">
+              <div class="relative mb-5 aspect-square overflow-hidden rounded-lg">
+                <Img src={post.data.heroImage} alt="" loading={loading} class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105" />
+                <Badge className="absolute top-5 left-5 bg-neutral-100 text-neutral-800">{post.data.category}</Badge>
+              </div>
+              <Title class="text-xl leading-heading font-medium tracking-tightest text-neutral-800">{post.data.title}</Title>
+              <p class="mt-2 line-clamp-2 leading-copy text-neutral-600">{post.data.excerpt}</p>
+              <time datetime={post.data.date.toISOString()} class="mt-2 block text-sm font-medium text-neutral-800">{formatDate(post.data.date)}</time>
+            </a>
+          ))}
+        </div>
+        {Astro.slots.has("default") && <div class="mt-auto flex sm:justify-end"><slot /></div>}
+      </div>
+    )}
+  </div>
+)}
