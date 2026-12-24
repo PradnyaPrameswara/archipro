@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Static checks for the site: no legacy runtime or vendor leftovers in the
- * source, public files or build output, no React effect hooks, and an asset
+ * Static checks for the site: no legacy runtime, vendor leftovers or filler copy
+ * in the source, public files or build output, no React effect hooks, and an asset
  * folder where every reference resolves, nothing is unused and photographs
  * are WebP. In the build output every local link and asset must exist and sit
  * under BASE_PATH when that is set.
@@ -63,8 +63,13 @@ const vendorPatterns: Pattern[] = [
   ["jQuery bundle", /jquery(?:-[\d.]+)?(?:\.min)?\.js|["'/]jquery["'/]/i],
 ];
 
+const fillerPatterns: Pattern[] = [
+  ["filler copy", /\b(?:lorem|ipsum|consectetur|dolor sit amet)\b/i],
+];
+
 const sourcePatterns: Pattern[] = [
   ...vendorPatterns,
+  ...fillerPatterns,
   ["React effect hook", /\buse(?:Layout|Insertion)?Effect\b/],
   ["legacy import", /(?:\bfrom\s*|\bimport\s*|\brequire\s*\()\s*["'](?:@radix-ui\/|@base-ui\/|jquery(?:\/|["']))/i],
   ["CommonJS", /\brequire\s*\(|\bmodule\.exports\b/],
@@ -194,5 +199,5 @@ if (violations.length > 0) {
   for (const message of violations) console.error("FAIL " + message);
   process.exitCode = 1;
 } else {
-  console.log("PASS no legacy runtime or vendor references, no effect hooks, all local URLs resolve.");
+  console.log("PASS no legacy runtime or vendor references, no filler copy, no effect hooks, all local URLs resolve.");
 }
