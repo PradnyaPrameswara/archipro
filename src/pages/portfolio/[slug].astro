@@ -46,7 +46,7 @@ const related = projectOrder.flatMap((slug) => {
 const contentGallery = gallery.slice(1, 4);
 ---
 
-<Base title={title} description={description} ogImage={heroImage || undefined}>
+<Base title={title} description={description} ogImage={heroImage}>
   <section class="px-6 pb-12 pt-24 sm:pt-24" aria-labelledby="portfolio-detail-title">
     <div class="mx-auto max-w-[934px]">
       <div class="mb-10 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,180px)]">
@@ -64,17 +64,15 @@ const contentGallery = gallery.slice(1, 4);
           <p>{completed}</p>
         </div>
       </div>
-      {heroImage && (
-        <Img
-          src={heroImage}
-          alt={title}
-          width="886"
-          height="460"
-          fetchpriority="high"
-          loading="eager"
-          class="aspect-[886/460] w-full rounded-lg object-cover"
-        />
-      )}
+      <Img
+        src={heroImage}
+        alt={title}
+        width="886"
+        height="460"
+        fetchpriority="high"
+        loading="eager"
+        class="aspect-[886/460] w-full rounded-lg object-cover"
+      />
     </div>
   </section>
 
@@ -134,16 +132,14 @@ const contentGallery = gallery.slice(1, 4);
         {related.map((entry) => (
           <a href={withBase("/portfolio/" + entry.id)} class="group/card block min-w-0">
             <div class="relative mb-5 aspect-[702/364] overflow-hidden rounded-lg bg-neutral-200">
-              {entry.data.heroImage && (
-                <Img
-                  src={entry.data.heroImage}
-                  alt={entry.data.title}
-                  width="702"
-                  height="364"
-                  loading="lazy"
-                  class="h-full w-full object-cover transition-transform duration-300 group-hover/card:scale-105"
-                />
-              )}
+              <Img
+                src={entry.data.heroImage}
+                alt={entry.data.title}
+                width="702"
+                height="364"
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover/card:scale-105"
+              />
               <span class="absolute bottom-5 right-5">
                 <CircleButton label={"View project: " + entry.data.title} />
               </span>

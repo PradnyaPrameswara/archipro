@@ -13,7 +13,7 @@ interface Props {
   title: string;
   category: string;
   date: string;
-  imageSrc?: string;
+  imageSrc: string;
   imageAlt?: string;
   class?: string;
 }
@@ -26,18 +26,12 @@ const { href, title, category, date, imageSrc, imageAlt = "", class: className }
   class:list={["group/card block w-full no-underline", className]}
 >
   <div data-motion="reveal" class="relative mb-6 h-[452px] overflow-hidden rounded-lg max-lg:h-[320px]">
-    {
-      imageSrc ? (
-        <Img
-          src={imageSrc}
-          alt={imageAlt}
-          loading="lazy"
-          class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
-        />
-      ) : (
-        <div class="h-full w-full bg-neutral-300 transition-transform duration-500 group-hover/card:scale-105" role="img" aria-label={imageAlt || title} />
-      )
-    }
+    <Img
+      src={imageSrc}
+      alt={imageAlt}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
+    />
     <span class="absolute right-5 bottom-5">
       <CircleButton label={`Read: ${title}`} />
     </span>

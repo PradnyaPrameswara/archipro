@@ -1,7 +1,7 @@
 ---
 /**
  * Header: brand and call to action are static. The menus are UI SDK islands,
- * and each one loads only at the widths that show it.
+ * and each one loads at the first input, only at the widths that show it.
  */
 import DesktopNav from "@/components/islands/DesktopNav";
 import MobileNav from "@/components/islands/MobileNav";
@@ -19,8 +19,8 @@ const current = Astro.url.pathname.slice(withBase("/").length - 1).replace(/(?<=
     <a href={withBase("/")} aria-label="Archipro — home" class="block shrink-0">
       <Img src="/assets/brand/logo-light.svg" alt="Archipro" width="144" height="32" class="h-8 w-auto max-w-none" />
     </a>
-    <DesktopNav client:media="(width >= 64rem)" current={current} />
+    <DesktopNav client:interaction="(width >= 64rem)" current={current} />
     <SiteButton href={contactLink.href} label={contactLink.label} class="ml-auto hidden lg:inline-flex" />
-    <MobileNav client:media="(width < 64rem)" current={current} />
+    <MobileNav client:interaction="(width < 64rem)" current={current} />
   </div>
 </header>

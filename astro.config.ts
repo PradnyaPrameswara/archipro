@@ -5,18 +5,17 @@ import node from '@astrojs/node';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
-// The GitHub Pages workflow sets both. Local and Node builds serve from the root.
-const site = process.env.SITE_URL || undefined;
+import { clientDirectives } from './src/directives/index.ts';
 
+// The GitHub Pages workflow sets both. Local and Node builds serve from the root.
 const base = process.env.BASE_PATH || '/';
 
 const withBase = (url: string) => url.startsWith('/') ? base.replace(/\/$/, '') + url : url;
 
 // https://astro.build/config
-export default defineConfig({
-  site,
+const config = defineConfig({
   base,
-  integrations: [react()],
+  integrations: [react(), clientDirectives()],
   // Copied from the installed packages, with fallback metrics derived at build time.
   fonts: [
     {
@@ -61,3 +60,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   }
 });
+
+if (process.env.SITE_URL) config.site = process.env.SITE_URL;
+
+export default config;

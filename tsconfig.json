@@ -1,5 +1,5 @@
 {
-  "extends": "astro/tsconfigs/strict",
+  "extends": "astro/tsconfigs/strictest",
   "include": [
     ".astro/types.d.ts",
     "**/*"
@@ -9,9 +9,6 @@
     "tools/oxlint/anti-slop"
   ],
   "compilerOptions": {
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noUncheckedIndexedAccess": true,
     "erasableSyntaxOnly": true,
     "jsx": "react-jsx",
     "jsxImportSource": "react",

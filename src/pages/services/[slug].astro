@@ -22,19 +22,17 @@ const { title, excerpt, image } = service.data;
 const { Content } = await render(service);
 ---
 
-<Base title={title} description={excerpt} ogImage={image || undefined}>
+<Base title={title} description={excerpt} ogImage={image}>
   <section class="relative isolate min-h-[430px] overflow-hidden bg-neutral-700 px-6 pb-16 pt-36 sm:min-h-[600px] sm:pt-44 lg:min-h-[715px]" aria-labelledby="service-detail-title">
-    {image && (
-      <Img
-        src={image}
-        alt=""
-        width="1392"
-        height="723"
-        fetchpriority="high"
-        loading="eager"
-        class="absolute inset-0 h-full w-full object-cover object-center"
-      />
-    )}
+    <Img
+      src={image}
+      alt=""
+      width="1392"
+      height="723"
+      fetchpriority="high"
+      loading="eager"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/85 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-site">
       <div class="max-w-[680px]">

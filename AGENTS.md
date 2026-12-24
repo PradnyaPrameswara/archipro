@@ -21,7 +21,8 @@
    `src/components/site/Img.astro`. SVG stays SVG. Delete an asset when its
    last reference goes.
 7. **Motion**: add a `data-motion` hook (listed in `src/scripts/motion.ts`)
-   instead of a new animation script. Never put one inside a React island, and
+   instead of a new animation script. GSAP loads when the page is idle, so motion
+   visible at first paint is a CSS animation token such as `animate-rise`. Never put one inside a React island, and
    never hide content in CSS for an animation to reveal.
 8. **Links and assets** go through `withBase` (`src/lib/url.ts`) unless a
    component such as `Link`, `SiteButton` or `Img` already does it. The site is
@@ -37,7 +38,7 @@
 | Layer | Choice |
 | --- | --- |
 | Framework | Astro 7: prerendered pages, `@astrojs/node` standalone adapter for `/api/*` |
-| Language | TypeScript (`astro/tsconfigs/strict`) |
+| Language | TypeScript (`astro/tsconfigs/strictest`) |
 | Islands | React 19 |
 | Components | shadcn/ui, style `ui-sdk-nova` (`@ui-sdk/react`) |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), tokens in `src/styles/global.css` |
@@ -45,6 +46,15 @@
 | Fonts | Sofia Sans for text, Sofia Sans Condensed for headings (`fonts` in `astro.config.ts`) |
 | Icons | lucide-react; brand icons in `SocialIcon.astro` |
 | Linting | oxlint + vendored `anti-slop` plugin (dmmulroy) |
+
+## Island hydration
+
+- `client:interaction` (`src/directives/interaction.ts`) for anything visible at
+  first paint: header menus, hero forms, tabs near the top. It hydrates at the
+  first input on the page, takes an optional media query, and repeats a button
+  press that came too early.
+- `client:visible` for islands further down.
+- Never `client:load` or `client:idle`: the first load must stay free of React.
 
 ## Visual identity
 
@@ -94,3 +104,9 @@ repository. Astro guides: https://docs.astro.build
 3. `npm run check:site -- --require-build` passes.
 4. `npm run test:forms` passes when an endpoint or form changes.
 5. Look at changed pages at 390px and 1440px, with reduced motion on and off.
+
+## Dependency overrides
+
+`package.json` overrides `css-select`, `css-what` and `domutils` because svgo 4.1
+(an Astro dependency) still asks for versions with known advisories. Remove the
+overrides once svgo moves past them.

@@ -57,6 +57,7 @@ src/
     site/            header, footer, links, images, buttons
     ui/              shadcn/ui primitives
   content/           Markdown: services, portfolio, posts, categories, team
+  directives/        client:interaction, the custom hydration directive
   hooks/             React hooks
   layouts/           document head, header and footer
   lib/               helpers and shared data
