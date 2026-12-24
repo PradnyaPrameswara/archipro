@@ -6,18 +6,18 @@ import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
 import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
 import { Badge } from "@/components/ui/badge";
-import SocialIcon from "@/components/site/SocialIcon.astro";
+import SocialLinks from "@/components/site/SocialLinks.astro";
 import Img from "@/components/site/Img.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
-import { featuredPosts, formatDate } from "@/lib/content";
+import { posts, formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection("posts");
+  const entries = await getCollection("posts");
 
-  return posts.map((post) => ({
+  return entries.map((post) => ({
     params: { slug: post.id },
     props: { post },
   }));
@@ -31,7 +31,7 @@ const { Content } = await render(post);
 
 const author = await getEntry(post.data.author);
 
-const related = featuredPosts.filter((item) => item.id !== post.id).slice(0, 3);
+const related = posts.filter((item) => item.id !== post.id).slice(0, 3);
 ---
 
 <Base title={title} description={excerpt} ogImage={heroImage}>
@@ -59,12 +59,7 @@ const related = featuredPosts.filter((item) => item.id !== post.id).slice(0, 3);
                 <span class="block text-neutral-600">{author.data.role}</span>
               </span>
             </a>
-            <nav aria-label="Author social profiles" class="flex gap-3">
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-neutral-800"><SocialIcon name="facebook" /></a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-neutral-800"><SocialIcon name="instagram" /></a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-neutral-800"><SocialIcon name="linkedin" /></a>
-              <a href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" class="text-neutral-800"><SocialIcon name="pinterest" /></a>
-            </nav>
+            <SocialLinks class="-mr-2.5" linkClass="text-neutral-800 hover:text-brand-primary" />
           </div>
         )}
       </div>

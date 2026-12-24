@@ -1,13 +1,7 @@
 ---
-/** "Follow our work": the Instagram link between four tilted photographs. */
+/** "A closer look": the portfolio link between four tilted photographs. */
 import Img from "@/components/site/Img.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
-
-interface Props {
-  intro: string;
-}
-
-const { intro } = Astro.props;
 
 const photos = [
   { src: "/assets/img/our-work-gallery-v2.webp", width: 296, place: "max-xl:col-start-1 rotate-6 xl:top-12 xl:left-9 xl:w-[296px]" },
@@ -17,16 +11,16 @@ const photos = [
 ];
 ---
 
-<section class="overflow-hidden px-gutter py-section" aria-labelledby="follow-our-work">
+<section class="overflow-hidden px-gutter py-section" aria-labelledby="work-gallery">
   <div class="relative mx-auto grid max-w-site grid-cols-2 items-center gap-x-10 gap-y-8 xl:block xl:min-h-[562px]">
     {photos.map(({ src, width, place }, index) => (
       <Img src={src} alt="" width={width} class:list={["w-4/5 rounded-lg md:max-xl:w-3/5 object-cover xl:absolute", place, index > 1 && "max-xl:order-2"]} />
     ))}
     <div class="col-span-2 mx-auto max-w-copy text-center max-xl:order-1 xl:pt-[170px]">
-      <h2 id="follow-our-work" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Follow our work</h2>
-      <p class="mb-5 leading-copy text-neutral-600">{intro}</p>
+      <h2 id="work-gallery" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">A closer look</h2>
+      <p class="mb-5 leading-copy text-neutral-600">Honest materials, soft light and corners you want to sit in. These are the details we care about in every room.</p>
       <div class="flex justify-center">
-        <SiteButton href="https://www.instagram.com/archipro" label="@archipro" />
+        <SiteButton href="/portfolio-pages/portfolio" label="Browse portfolio" />
       </div>
     </div>
   </div>

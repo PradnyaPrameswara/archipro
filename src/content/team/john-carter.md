@@ -1,20 +1,20 @@
 ---
 name: "John Carter"
 role: "CEO & Founder"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "John founded Archipro to design buildings that feel calm, useful and well made, and still opens most projects himself."
 avatar: "/assets/img/john-carter-avatar.webp"
 order: 1
 photo: "/assets/img/john-carter-portrait-page.webp"
 cardPhoto: "/assets/img/john-carter-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I started Archipro with a simple idea: a good building should make ordinary days better. I still join the first meeting of most projects, because the best decisions come from listening before drawing.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I trained as an architect and learned a great deal from the carpenters I worked with on my first houses. They taught me to draw only what can be built well. Today I guide the studio, review every concept and stay close to our clients.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Leading the design direction across the studio
+- Shaping briefs with homeowners and businesses
+- Private houses on sloping or difficult sites
+- Mentoring younger architects in the team

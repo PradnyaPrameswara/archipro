@@ -1,20 +1,20 @@
 ---
 name: "Sophie Moore"
 role: "Principal Architect"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Sophie leads our residential projects and turns long wish lists into clear plans that suit the site and the budget."
 avatar: "/assets/img/sophie-moore-avatar.webp"
 order: 2
 photo: "/assets/img/sophie-moore-portrait-page.webp"
 cardPhoto: "/assets/img/sophie-moore-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I lead the residential team and I am usually the first person you will talk to about a new home. I enjoy the moment when a complicated wish list turns into one simple plan.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+My work covers new houses, extensions and careful renovations. I like projects where the old and the new have to get along, because they force you to decide what really matters. I follow each design from the first sketch to the final visit.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Residential design from concept to permit
+- Extensions and changes to older houses
+- Daylight planning and window placement
+- Coordination with structural engineers

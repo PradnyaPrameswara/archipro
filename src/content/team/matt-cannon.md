@@ -1,19 +1,19 @@
 ---
 name: "Matt Cannon"
 role: "Design Director"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Matt sets the material and visual direction of our projects, from the first palette to the last detail on site."
 order: 3
 photo: "/assets/img/matt-cannon-portrait-page.webp"
 cardPhoto: "/assets/img/matt-cannon-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I look after the way our projects look and feel. That includes materials, light and proportions, and also the small things you touch every day, such as handles, edges and switches.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I came to architecture through furniture making, so I still think with my hands. I build samples and models early, and I like to see materials outdoors before we choose them. A short list of finishes, used well, beats a long one.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Material palettes and finish schedules
+- Joinery and built-in furniture design
+- Models, samples and full-size mock-ups
+- Design reviews across all project teams

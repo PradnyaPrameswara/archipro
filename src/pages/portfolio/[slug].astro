@@ -32,7 +32,7 @@ const proseClass = "[&_p]:mb-5 [&_p]:text-base [&_p]:leading-copy [&_p]:text-neu
 
 const related = projects.filter((item) => item.id !== project.id).slice(0, 2);
 
-const contentGallery = gallery.slice(1, 4);
+const [wide, ...pair] = gallery;
 ---
 
 <Base title={title} description={description} ogImage={heroImage}>
@@ -44,7 +44,7 @@ const contentGallery = gallery.slice(1, 4);
             {title}
           </h1>
           <p class="max-w-copy text-base leading-copy text-neutral-600">
-            Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
+            {description}
           </p>
         </div>
         <div class="leading-7 text-neutral-600 md:text-right">
@@ -73,10 +73,10 @@ const contentGallery = gallery.slice(1, 4);
         </h2>
         <div class={proseClass} set:html={aboutHtml} />
       </div>
-      {contentGallery[0] && (
+      {wide && (
         <Img
-          src={contentGallery[0]}
-          alt={title + " — bedroom interior"}
+          src={wide.src}
+          alt={wide.alt}
           width="886"
           height="460"
           loading="lazy"
@@ -95,11 +95,11 @@ const contentGallery = gallery.slice(1, 4);
         <div class={proseClass} set:html={executionHtml} />
       </div>
       <div class="mt-12 grid gap-5 sm:grid-cols-2">
-        {contentGallery.slice(1, 3).map((image, index) => (
-          <a href={withBase(image)} target="_blank" rel="noopener noreferrer" aria-label={"View " + title + " gallery image " + (index + 1)} class="group block min-w-0 overflow-hidden rounded-lg">
+        {pair.map((image) => (
+          <a href={withBase(image.src)} target="_blank" rel="noopener noreferrer" aria-label={"Open photo: " + image.alt} class="group block min-w-0 overflow-hidden rounded-lg">
             <Img
-              src={image}
-              alt={title + " — detail image " + (index + 1)}
+              src={image.src}
+              alt={image.alt}
               width="434"
               height="460"
               loading="lazy"
@@ -113,7 +113,7 @@ const contentGallery = gallery.slice(1, 4);
 
   <section class="px-gutter pb-section" aria-labelledby="related-works-title">
     <div class="mx-auto max-w-site">
-      <SectionHeader id="related-works-title" title="Related articles">
+      <SectionHeader id="related-works-title" title="Related projects">
         <ButtonLink slot="aside" href="/portfolio-pages/portfolio" variant="ink-outline">Browse all projects</ButtonLink>
       </SectionHeader>
       {related.map((entry) => <ProjectRow project={entry} />)}

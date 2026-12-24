@@ -1,6 +1,6 @@
 ---
 /**
- * HomeV1: hero, partner marquee, services, studio teaser, selected
+ * HomeV1: hero, specialties marquee, services, studio teaser, selected
  * works, quote call to action, process cards, testimonials, latest articles.
  */
 import SiteButton from "@/components/site/SiteButton.astro";
@@ -18,18 +18,7 @@ const heroImage = "/assets/img/designing-places.webp";
 
 const studioImage = "/assets/img/inside-firm.webp";
 
-const partners = [
-  { name: "Vireon", file: "vireon-logo-company.svg", width: 124 },
-  { name: "Linkora", file: "linkora-logo-company.svg", width: 145 },
-  { name: "Converra", file: "converra-logo-company.svg", width: 156 },
-  { name: "Nexora", file: "nexora-logo-company.svg", width: 130 },
-  { name: "Syncell", file: "syncell-logo-company.svg", width: 139 },
-  { name: "Socium", file: "socium-logo-company.svg", width: 148 },
-  { name: "Bridgr", file: "bridgr-logo-company.svg", width: 148 },
-  { name: "Netspire", file: "netspire-logo-company.svg", width: 148 },
-];
-
-const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+const specialties = ["Private homes", "Renovations", "Interiors", "Workplaces", "Shops and cafes", "Terraces and gardens"];
 ---
 
 {/* Hero: the house cut-out standing on a blueprint-blue field. */}
@@ -52,17 +41,11 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
   />
 </section>
 
-{/* Partner logos */}
-<section class="overflow-hidden py-10 md:py-15 lg:py-16" aria-label="Our partners">
+{/* What the studio designs */}
+<section class="overflow-hidden py-10 md:py-15 lg:py-16" aria-label="What we design">
   <Marquee copies={4}>
-    {partners.map((partner) => (
-      <Img
-        src={"/assets/brand/partners/" + partner.file}
-        alt={partner.name}
-        width={partner.width}
-        height="40"
-        class="h-10 w-auto max-w-none object-contain"
-      />
+    {specialties.map((specialty) => (
+      <p class="flex h-10 items-center gap-9 font-heading text-label font-semibold whitespace-nowrap text-neutral-700 before:size-2.5 before:bg-brand-primary">{specialty}</p>
     ))}
   </Marquee>
 </section>
@@ -75,14 +58,14 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
         <h2 id="home-v1-services-title" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
           From concept to completion
         </h2>
-        <p class="mb-5 max-w-copy leading-copy text-neutral-600">{serviceDescription}</p>
+        <p class="mb-5 max-w-copy leading-copy text-neutral-600">One team takes care of design, drawings and building work, so ideas stay intact from the first sketch to the day you move in.</p>
         <ButtonLink href="/service-pages/services" variant="ink-outline">Browse all services</ButtonLink>
       </div>
       <ServiceFeatureCard
         title="Exterior design"
         image="/assets/img/exterior-design-2.webp"
-        alt="Outdoor seating and natural wood exterior design"
-        description={serviceDescription}
+        alt="Outdoor dining table in solid timber on a terrace"
+        description="Terraces, facades and gardens that extend your living space and hold up in every season."
         class="h-93"
         markClass="top-5 right-5 max-md:hidden lg:top-10 lg:right-10"
       />
@@ -90,8 +73,8 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
     <ServiceFeatureCard
       title="Decoration"
       image="/assets/img/construction.webp"
-      alt="Decorative ceramic vases and candles"
-      description={serviceDescription}
+      alt="Ceramic vases and candles on a timber board"
+      description="Textiles, lamps and ceramics that bring a room together."
       class="h-110 md:h-95 lg:h-93"
       textClass="ml-auto max-w-[78%] md:max-w-85 lg:max-w-64 xl:max-w-85"
       markClass="top-5 left-5 lg:top-10 lg:left-10"
@@ -99,8 +82,8 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
     <ServiceFeatureCard
       title="Construction"
       image="/assets/img/decoration.webp"
-      alt="Contemporary residential architecture"
-      description={serviceDescription}
+      alt="House with timber cladding and a covered terrace"
+      description="Clear drawings, a realistic schedule and regular site visits until the last detail is finished."
       class="h-112 md:h-150 lg:h-116"
       markClass="bottom-5 left-5 lg:bottom-10 lg:left-10"
     />
@@ -115,7 +98,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
     <div class="max-w-[350px]">
       <h2 class="mb-3 text-title font-medium tracking-tightest text-neutral-100">Inside the firm</h2>
       <p class="mb-5 leading-copy text-neutral-100">
-        Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
+        Our architects, interior designers and site managers share one table. You meet the people who draw your project and the ones who get it built.
       </p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
     </div>
@@ -128,12 +111,12 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 <section class="relative isolate overflow-hidden bg-brand-secondary-200 lg:min-h-[659px]" aria-labelledby="home-v1-quote-title">
   <div class="mx-auto max-w-page px-gutter pt-10 lg:pt-20">
     <h2 id="home-v1-quote-title" class="mb-3 max-w-[408px] text-title font-medium tracking-tightest text-neutral-800">Let’s work together. Get a quote today.</h2>
-    <p class="mb-5 max-w-copy leading-copy text-neutral-700 lg:max-w-80 xl:max-w-[380px]">{serviceDescription}</p>
+    <p class="mb-5 max-w-copy leading-copy text-neutral-700 lg:max-w-80 xl:max-w-[380px]">Tell us about your site, your plans and your budget. We will come back with first thoughts and a clear next step.</p>
     <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
   </div>
   <Img
     src="/assets/img/modern-lounge-setup.webp"
-    alt="Architectural lounge with contemporary furniture"
+    alt="Lounge corner with a rounded armchair and a timber side table"
     width="2160"
     class="-z-10 w-full max-lg:-mt-6 lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
   />
@@ -144,7 +127,7 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 <section class="px-gutter py-section" aria-labelledby="home-v1-articles">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v1-articles" title="Read our latest articles" intro={serviceDescription} />
+    <SectionHeader id="home-v1-articles" title="Read our latest articles" intro="Practical advice on color, floors, furniture and building work from the people in our studio." />
     <LeadPosts variant="list" />
   </div>
 </section>

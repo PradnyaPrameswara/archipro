@@ -1,23 +1,24 @@
 ---
 title: "Retail space design"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 12
+excerpt: "Shops, cafes and showrooms that guide customers naturally, support staff and stay easy to update."
+image: "/assets/img/amsterdam-nl-thumbnail.webp"
+icon: "/assets/img/home-design-icon.svg"
+order: 11
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+A good shop makes sense within a few seconds. We plan the route from the entrance to the counter, give the products space and light, and make sure your team can work without crossing paths.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We study how people move through the space today and what you would like to change. The design then connects the storefront, the displays and the back of house in one system.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Layouts for customer flow and accessibility
+- Display furniture that can be rearranged
+- Lighting for products, people and signs
+- Work planned around your opening hours
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Ranges and seasons change, so we design fittings that change with them. Standard parts and simple fixings let your own team refresh the space without calling a builder.
 
-![](/assets/img/exterior-design.webp)
+![Showroom lounge with a rounded timber opening and a long desk](/assets/img/amsterdam.webp)

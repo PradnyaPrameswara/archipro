@@ -26,13 +26,11 @@ const capsules = [
 const studioImage = "/assets/img/cozy-seating-area.webp";
 
 const services = [
-  { title: "Exterior design", image: "exterior-design-default.webp" },
-  { title: "Decoration", image: "decoration-default.webp" },
-  { title: "Construction", image: "construction-default.webp" },
-  { title: "Interior design", image: "interior-design-default.webp" },
+  { title: "Exterior design", image: "exterior-design-default.webp", copy: "Terraces, facades and gardens that extend your living space and hold up in every season." },
+  { title: "Decoration", image: "decoration-default.webp", copy: "Textiles, lamps and ceramics chosen to bring a room together." },
+  { title: "Construction", image: "construction-default.webp", copy: "Clear drawings, a realistic schedule and regular site visits until the work is done." },
+  { title: "Interior design", image: "interior-design-default.webp", copy: "Layout, light, storage and materials planned together from the start." },
 ];
-
-const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
 {/* Hero: four staggered images beside the introduction. */}
@@ -57,7 +55,7 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
         Crafting spaces with purpose and personality
       </h1>
       <p class="mt-3 max-w-[392px] leading-copy text-neutral-600">
-        Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse adipiscing cras nec.
+        Archipro designs homes, interiors and workplaces that are easy to live in and built to last.
       </p>
       <div class="mt-5">
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
@@ -73,10 +71,10 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
     <p class="leading-copy text-neutral-700">
-      The way we live, work, and connect keeps changing—and so should the spaces around us.
+      The way we live, work, and connect keeps changing, and so should the spaces around us.
       At Archipro, we design adaptable, thoughtful environments that grow with you.
       Easy to shape, a pleasure to be in, and made to bring out the best in people.
-      Because great spaces don’t just look good—they make life better.
+      Because great spaces do more than look good: they make life better.
     </p>
   </div>
   <Img
@@ -90,7 +88,7 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
 {/* Two full-width featured projects */}
 <section class="px-gutter py-section" aria-labelledby="home-v2-works">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v2-works" title="Selected works" intro={serviceIntro} />
+    <SectionHeader id="home-v2-works" title="Selected works" intro="Houses, studios and apartments designed around the people who use them every day." />
     {projects.slice(0, 2).map((project, index) => <ProjectRow project={project} flip={index % 2 === 1} />)}
     <div class="mt-8 flex">
       <ButtonLink href="/portfolio-pages/portfolio" variant="ink-outline">Browse all portfolio</ButtonLink>
@@ -103,14 +101,14 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
   <Slider label="Browse architecture design services" class="mx-auto max-w-site">
     <Fragment slot="intro">
       <h2 id="home-v2-services" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">From concept to completion</h2>
-      <p class="mb-5 max-w-copy leading-copy text-neutral-600">{serviceIntro}</p>
+      <p class="mb-5 max-w-copy leading-copy text-neutral-600">One team takes care of design, drawings and building work, from the first sketch to the day you move in.</p>
       <ButtonLink href="/service-pages/services" variant="ink-outline">Browse all services</ButtonLink>
     </Fragment>
     {services.map((service) => (
       <a href={withBase("/service-pages/services")} class="group/card relative block h-115 w-[min(84vw,448px)] shrink-0 snap-start overflow-hidden rounded-lg bg-brand-secondary-200 no-underline md:h-150">
         <div class="p-6 lg:p-10">
           <h3 class="mb-2 text-heading font-medium tracking-tightest text-neutral-800">{service.title}</h3>
-          <p class="max-w-80 leading-copy text-neutral-700">{serviceIntro}</p>
+          <p class="max-w-80 leading-copy text-neutral-700">{service.copy}</p>
         </div>
         <Img src={"/assets/img/" + service.image} alt="" width="448" class="absolute inset-x-0 bottom-0 w-full origin-bottom transition-transform duration-500 group-hover/card:scale-[1.02]" />
         <span class="absolute right-5 bottom-5 lg:right-10 lg:bottom-10"><CircleButton label={"Browse services: " + service.title} /></span>
@@ -134,7 +132,7 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
   <div class="relative z-10 mx-auto flex min-h-band max-w-site items-center py-10 text-center">
     <div class="mx-auto max-w-copy">
       <h2 id="home-v2-quote" class="mb-3 text-title font-medium tracking-tightest text-neutral-100">Let’s work together. Get a quote today.</h2>
-      <p class="mb-5 leading-copy text-neutral-100">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
+      <p class="mb-5 leading-copy text-neutral-100">Tell us about your site, your plans and your budget. We will come back with first thoughts and a clear next step.</p>
       <div class="flex justify-center">
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
       </div>
@@ -147,7 +145,7 @@ const serviceIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habit
 
 <section class="px-gutter py-section" aria-labelledby="home-v2-articles">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v2-articles" title="Read our latest articles" intro={serviceIntro} split />
+    <SectionHeader id="home-v2-articles" title="Read our latest articles" intro="Practical advice on color, floors and furniture from the people in our studio." split />
     <LeadPosts variant="photos">
       <ButtonLink href="/blog-pages/blog-v2" variant="ink-outline">Browse all articles</ButtonLink>
     </LeadPosts>

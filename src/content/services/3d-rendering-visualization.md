@@ -1,23 +1,24 @@
 ---
 title: "3D rendering & visualization"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 0
+excerpt: "See your project before it is built, with accurate views of rooms, materials and daylight that make decisions easier."
+image: "/assets/img/modern-wooden-house-with-pool.webp"
+icon: "/assets/img/screen-icon.svg"
+order: 4
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Plans and sections are precise, but they can be hard to picture. We turn them into views at eye level, so you can judge a room the way you will use it. Because the images come from the same model as the drawings, what you see is what gets built.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We agree on the viewpoints first, usually the places where you will spend the most time. Early images are plain and quick to change. Materials, furniture and light come in once the layout is settled.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Eye-level views of the main rooms and the exterior
+- Material and color options shown side by side
+- Daylight studies for different seasons and times of day
+- High-resolution files for approvals, neighbors or marketing
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Changes are part of the process. Each round answers a specific question, such as where the window should end or which timber suits the floor, so the images move the project forward.
 
-![](/assets/img/exterior-design.webp)
+![Rendered view of a timber house with a terrace and pool](/assets/img/designing-places.webp)

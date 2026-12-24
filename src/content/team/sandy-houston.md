@@ -1,19 +1,19 @@
 ---
 name: "Sandy Houston"
 role: "Junior Architect"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Sandy develops layouts, models and drawings, and keeps a close eye on how each room will be used."
 order: 6
 photo: "/assets/img/sandy-houston-portrait-page.webp"
 cardPhoto: "/assets/img/sandy-houston-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I help turn early ideas into drawings that everyone can understand. I spend a lot of time in the model, walking through rooms and asking whether the door opens the right way.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I joined the studio after my architecture studies and work with the residential and interior teams. I like small spaces, because every centimeter needs a reason. I also prepare many of the views that we show to clients.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Floor plans and layout studies
+- 3D models and rendered views
+- Drawings for permit applications
+- Research into products and materials

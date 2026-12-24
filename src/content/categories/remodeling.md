@@ -1,6 +1,4 @@
 ---
 title: "Remodeling"
-description: "Lorem ipsum dolor sit amet consectetur viverra bibendum eu nisl nunc eget augue proin a convallis consectetur."
+description: "Advice for updating the home you already have: finishes, floors, layouts and where to start."
 ---
-
-

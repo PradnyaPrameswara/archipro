@@ -6,7 +6,7 @@
 import { Badge } from "@/components/ui/badge";
 import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
-import { featuredPosts, formatDate } from "@/lib/content";
+import { posts, formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 
 interface Props {
@@ -19,7 +19,7 @@ interface Props {
 
 const { variant, level: Title = "h3", eager = false } = Astro.props;
 
-const [lead, ...others] = featuredPosts;
+const [lead, ...others] = posts;
 
 const list = variant === "list";
 

@@ -4,36 +4,16 @@ import { getCollection } from "astro:content";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
 
-const cards = [
-  { slug: "architectural-design", title: "Architectural design", icon: "building-icon.svg" },
-  { slug: "interior-design", title: "Interior design", icon: "couch-icon-2.svg" },
-  { slug: "urban-planning", title: "Urban planning", icon: "urban-planning-icon.svg" },
-  { slug: "3d-rendering-visualization", title: "3D rendering & visualization", icon: "screen-icon.svg" },
-  { slug: "construction-documentation", title: "Construction documentation", icon: "file-icon.svg" },
-  { slug: "feasibility-studies", title: "Feasibility studies", icon: "chart-icon.svg" },
-  { slug: "project-management", title: "Project Management", icon: "project-icon.svg" },
-  { slug: "sustainable-design", title: "Sustainable Design", icon: "leaf-icon.svg" },
-  { slug: "building-renovation", title: "Building Renovation", icon: "update-icon.svg" },
-  { slug: "custom-home-design", title: "Custom home design", icon: "home-icon.svg" },
-  { slug: "retail-space-design", title: "Retail space design", icon: "home-design-icon.svg" },
-  { slug: "furniture-fixture-selection", title: "Furniture & fixture selection", icon: "chair-icon.svg" },
-  { slug: "exterior-design", title: "Exterior design", icon: "tree-icon.svg" },
-  { slug: "decoring", title: "Decoring", icon: "design-icon.svg" },
-  { slug: "painting", title: "Painting", icon: "roller-paint-brush-icon.svg" },
-];
-
-const services = new Map((await getCollection("services")).map((service) => [service.id, service.data]));
-
-const fallbackDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-  {cards.map((card) => (
-    <a href={withBase("/services/" + card.slug)} class="group flex min-w-0 flex-col items-start gap-5 rounded-lg border border-neutral-300 bg-neutral-100 p-6 lg:p-10 no-underline transition-colors hover:border-brand-primary hover:bg-brand-secondary-200 lg:min-h-[290px]">
+  {services.map(({ id, data }) => (
+    <a href={withBase("/services/" + id)} class="group flex min-w-0 flex-col items-start gap-5 rounded-lg border border-neutral-300 bg-neutral-100 p-6 lg:p-10 no-underline transition-colors hover:border-brand-primary hover:bg-brand-secondary-200 lg:min-h-[290px]">
       <span class="relative flex size-12 shrink-0 items-center justify-center">
         <span class="absolute inset-0 bg-brand-primary" aria-hidden="true"></span>
         <Img
-          src={"/assets/img/" + card.icon}
+          src={data.icon}
           alt=""
           width="36"
           height="36"
@@ -42,8 +22,8 @@ const fallbackDescription = "Lorem ipsum dolor sit amet consectetur faucibus nun
         />
       </span>
       <div class="flex flex-1 flex-col gap-2">
-        <h2 class="text-label font-medium tracking-tightest text-neutral-800">{card.title}</h2>
-        <p class="text-base leading-copy text-neutral-600">{services.get(card.slug)?.excerpt || fallbackDescription}</p>
+        <h2 class="text-label font-medium tracking-tightest text-neutral-800">{data.title}</h2>
+        <p class="text-base leading-copy text-neutral-600">{data.excerpt}</p>
       </div>
     </a>
   ))}

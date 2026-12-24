@@ -1,23 +1,24 @@
 ---
-title: "Sustainable Design"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 13
+title: "Sustainable design"
+excerpt: "Comfortable buildings that need less energy, use fewer new materials and stay healthy for longer."
+image: "/assets/img/inside-firm.webp"
+icon: "/assets/img/leaf-icon.svg"
+order: 8
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+The most effective measures are usually the quiet ones: orientation, insulation, shade and fresh air. We start there, then add technology where it earns its place. Comfort comes first, because comfortable buildings are looked after.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We compare options by their energy use, lifespan and cost, and show you the difference in simple terms. You decide how far to go, with a clear view of what each step brings.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Orientation, shading and natural ventilation
+- Insulation and airtightness details
+- Reused, local and low-impact materials
+- Advice on heat pumps, solar panels and rainwater
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Keeping an existing structure is often the biggest saving of all. Before we propose anything new, we look at what can stay, what can be repaired and what can be used again elsewhere.
 
-![](/assets/img/exterior-design.webp)
+![Round timber dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)

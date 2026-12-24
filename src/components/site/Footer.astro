@@ -17,18 +17,18 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
       { href: "/", label: "Home" },
       { href: "/company-pages/about", label: "About" },
       { href: "/service-pages/services", label: "Services" },
-      { href: "/services/exterior-design", label: "Service single" },
+      { href: "/services/exterior-design", label: "Exterior design" },
       { href: "/portfolio-pages/portfolio", label: "Portfolio" },
     ],
   },
   {
     heading: "More",
     links: [
-      { href: "/portfolio/house-architecture-design-in-los-angeles-ca", label: "Portfolio single" },
+      { href: "/portfolio/house-architecture-design-in-los-angeles-ca", label: "Canyon house" },
       { href: "/blog-pages/blog-v1", label: "Blog" },
-      { href: "/blog-posts/how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", label: "Blog post" },
+      { href: "/blog-posts/how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", label: "Wood care guide" },
       { href: "/company-pages/team", label: "Team" },
-      { href: "/team/john-carter", label: "Team member" },
+      { href: "/team/john-carter", label: "Meet the founder" },
     ],
   },
   {
@@ -42,13 +42,13 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     ],
   },
   {
-    heading: "Template",
+    heading: "About this site",
     links: [
       { href: "/template-pages/start-here", label: "Start here" },
       { href: "/template-pages/styles-components", label: "Style guide" },
       { href: "/template-pages/licenses", label: "Licenses" },
       { href: "/template-pages/changelog", label: "Changelog" },
-      { href: "/404", label: "404 not found" },
+      { href: "/404", label: "Page not found" },
     ],
   },
 ];
@@ -64,7 +64,7 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
           Bringing your vision to life
         </h2>
         <p class="text-base leading-normal text-neutral-400">
-          Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
+          Tell us about the place you have in mind, or subscribe for occasional project stories and practical design advice.
         </p>
       </div>
       <div class="w-full max-w-[402px]">
@@ -89,10 +89,10 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
     {/* Bottom bar */}
     <div class="flex flex-col items-start justify-between gap-6 pt-8 md:flex-row md:items-end">
       <div>
-        <a href={withBase("/")} aria-label="Archipro — home">
+        <a href={withBase("/")} aria-label="Archipro home">
           <Img src="/assets/brand/logo-dark.svg" alt="Archipro" width="192" height="44" class="h-11 w-auto" />
         </a>
-        <p class="mt-2 text-sm text-neutral-400">Copyright © Archipro — Architecture Studio</p>
+        <p class="mt-2 text-sm text-neutral-400">Copyright © Archipro, Architecture Studio</p>
       </div>
       <SocialLinks class="gap-3" linkClass="text-neutral-100 hover:text-brand-secondary-400" />
     </div>

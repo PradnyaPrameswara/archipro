@@ -1,26 +1,26 @@
 ---
-title: "Interior design in San Francisco, California"
-description: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum."
+title: "Clay-toned apartment in San Francisco, CA"
+description: "A compact apartment brought together with one warm palette. Clay-colored walls, rounded furniture and layered lamps replace a set of disconnected rooms, and built-in storage hides the everyday clutter of city living."
 heroImage: "/assets/img/interior-design-in-san-francisco-featured-image.webp"
 gallery:
-  - "/assets/img/interior-design-in-san-francisco-featured-image.webp"
-  - "/assets/img/modern-bedroom-with-large-window.webp"
-  - "/assets/img/modern-bathroom-with-freestanding-tub.webp"
-  - "/assets/img/cozy-modern-living-room.webp"
-  - "/assets/img/house-architecture-design-v1-featured-image.webp"
-  - "/assets/img/house-architecture-design-v2-featured-image.webp"
+  - src: "/assets/img/cozy-beige-living-room.webp"
+    alt: "Living room with a linen sofa, a paper lamp and an oak armchair"
+  - src: "/assets/img/cozy-modern-bedroom.webp"
+    alt: "Bedroom with layered linen and a warm bedside lamp"
+  - src: "/assets/img/minimalist-home-office.webp"
+    alt: "Home office with a long timber desk and plants"
 order: 4
 category: "Interior design"
 location: "San Francisco, CA"
-completed: "Jul 2026"
+completed: "Jan 2026"
 ---
 
 ## About the project
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+The apartment had good proportions and too many finishes. Each room had its own floor, wall color and lighting, which made a small home feel smaller. We chose a single family of clay, sand and oak tones and carried it from the front door to the bedroom.
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Rounded furniture keeps the narrow rooms easy to move through. Lamps at three heights replace the ceiling spotlights, so the same room can suit work, dinner or a film.
 
 ## Project execution
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+The owners stayed in the apartment during the work, so we finished one room before opening the next. We kept and refinished the original floorboards, and built the storage from a single oak veneer so the grain lines up. Existing pieces were reupholstered where the frames were sound.

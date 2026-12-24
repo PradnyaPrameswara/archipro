@@ -1,6 +1,7 @@
 ---
 /** The studio's social profiles as icon links. */
 import SocialIcon from "@/components/site/SocialIcon.astro";
+import { socialProfiles } from "@/lib/studio";
 
 interface Props {
   class?: string;
@@ -8,17 +9,10 @@ interface Props {
 }
 
 const { class: className, linkClass } = Astro.props;
-
-const profiles = [
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
-  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/", icon: "linkedin" },
-  { label: "Pinterest", href: "https://www.pinterest.com/", icon: "pinterest" },
-] as const;
 ---
 
 <ul class:list={["flex list-none p-0", className]}>
-  {profiles.map(({ label, href, icon }) => (
+  {socialProfiles.map(({ label, href, icon }) => (
     <li>
       <a
         href={href}

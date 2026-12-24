@@ -1,23 +1,24 @@
 ---
-title: "Building Renovation"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 2
+title: "Building renovation"
+excerpt: "New life for existing buildings, with better light, comfort and layouts that respect what is already there."
+image: "/assets/img/house-architecture-design-v1-featured-image.webp"
+icon: "/assets/img/update-icon.svg"
+order: 9
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Most buildings have more to give than their current layout allows. We study the structure, find what is worth keeping and focus the work where it changes daily life the most. That often costs less than starting again and keeps the character of the place.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We begin with a measured survey, because surprises are easier to handle on paper than on site. The design then separates essential repairs from improvements, so you can set priorities.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Measured survey and condition review
+- New layouts that work with the existing structure
+- Upgrades to insulation, windows and services
+- A phased plan if you need to stay in the building
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Older buildings rarely follow the drawings exactly. We keep a contingency in the plan and visit the site often, which lets us solve problems before they delay the trades.
 
-![](/assets/img/exterior-design.webp)
+![Renovated bedroom with timber walls and new windows](/assets/img/remodelation-brooklyn-heights-default.webp)

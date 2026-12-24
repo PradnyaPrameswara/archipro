@@ -6,10 +6,10 @@ import SectionHeader from "@/components/sections/SectionHeader.astro";
 import { projects } from "@/lib/content";
 ---
 
-<Base title="Portfolio" description="Selected architecture and interior design works by Archipro.">
+<Base title="Portfolio" description="Houses, studios and apartments designed by Archipro, with the story behind each project.">
   <section class="px-gutter pt-26 pb-section md:pt-32">
     <div class="mx-auto max-w-site">
-      <SectionHeader page title="Selected works" intro="Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper." />
+      <SectionHeader page title="Selected works" intro="Houses, studios and apartments designed around the people who use them every day." />
       {projects.map((project) => <ProjectRow project={project} />)}
     </div>
   </section>

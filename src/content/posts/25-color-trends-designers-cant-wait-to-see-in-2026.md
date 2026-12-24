@@ -1,7 +1,7 @@
 ---
 title: "25 color trends designers can't wait to see in 2026"
-excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum justo et aliquam purus dictum."
-date: "Dec 3, 2025"
+excerpt: "Warm minerals, softened greens and deep wood tones are on our sample tables this season. We collected twenty-five colors we look forward to using in 2026, grouped by mood, with a short note on where each one works best at home."
+date: "Nov 19, 2025"
 category: "Design"
 heroImage: "/assets/img/top-25-color-trends-2026-1-1.webp"
 wideImage: "/assets/img/top-25-color-trends-2026-3-2.webp"
@@ -10,46 +10,53 @@ author: john-carter
 order: 2
 ---
 
-## Why regular wood maintenance matters
+## Warmer neutrals
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Cool gray has had a long run. The neutrals on our tables now have a little earth in them, which makes them kinder to timber, linen and evening light.
 
-### Understanding the type of wood you're working with
+1. **Oat.** A soft wall color for rooms with pale floors.
+2. **Raw linen.** Slightly textured and forgiving in busy halls.
+3. **Mushroom.** A brown-gray that sits well beside stone.
+4. **Warm chalk.** A white with no blue in it, ideal for ceilings.
+5. **Sandstone.** Calm in bathrooms with brass fittings.
+6. **Wet clay.** Deep enough for a dining room.
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+### Earth and spice
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+These colors bring warmth without shouting. Use them on one wall, inside a cabinet or on a favorite chair.
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+7. **Terracotta.** Best in matte finishes and natural light.
+8. **Burnt sienna.** A strong partner for walnut.
+9. **Paprika.** Small doses, such as a stool or a lamp.
+10. **Ochre.** Brightens rooms that face away from the sun.
+11. **Toasted almond.** An easy step away from plain beige.
+12. **Tobacco.** Lovely in leather and heavy curtains.
 
-![Round wooden dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
+![Round timber dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et magna.
+## Greens and blues with depth
 
-#### Essential tools and products for wood care
+Garden colors remain easy to live with. The new versions are quieter and a little darker.
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum lacus.
+13. **Sage.** Still useful, now paired with darker trim.
+14. **Olive leaf.** Good for kitchen cabinets.
+15. **Moss.** Rich in velvet and wool.
+16. **Eucalyptus.** Fresh in bedrooms with white linen.
+17. **Lake blue.** Clear but never icy.
+18. **Slate.** A softer choice than black for window frames.
+19. **Deep navy.** Turns a small study into a retreat.
 
-> "Sed id mi eget urna facilisis pharetra. Nunc viverra est at magna maximus consectetur. Sed nec maximus augue. Aliquam commodo sem eu nisl efficitur venenatis. Proin eu suscipit lorem. Nam vitae aliquet augue. Morbi rutrum ultrices lorem molestie suscipit. Sed mattis luctus odio eu porta."
+> "A trend is only useful if you would still choose the color when nobody else is talking about it."
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum.
+## Quiet accents
 
-##### How to clean wooden furniture properly
+20. **Plum.** Dark, warm and surprising in a hallway.
+21. **Dusty rose.** Reads as a neutral beside oak.
+22. **Butter yellow.** Cheerful in breakfast corners.
+23. **Copper.** A metal and a color at the same time.
+24. **Charcoal brown.** Softer than black for table legs and frames.
+25. **Dark cherry.** A single door or chair is plenty.
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet tempor vulputate tristique. Venenatis neque odio a nulla iaculis euismod etiam.
+## How to use them
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
-
-##### Protecting wood from moisture and sunlight
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet.
-
-###### How to treat scratches, stains, and surface damage
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac.
+Pick one group and stay inside it for walls and large furniture. Borrow a single accent from another group. Then test everything in your own light, because no list can tell you how a color behaves in your living room.
