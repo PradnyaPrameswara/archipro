@@ -2,7 +2,7 @@
 /** Three selected projects in tabs. */
 import ProjectTabs from "@/components/islands/ProjectTabs";
 import ButtonLink from "@/components/site/ButtonLink.astro";
-import Rule from "@/components/site/Rule.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import { responsiveImage } from "@/lib/image";
 
 const works = [
@@ -35,15 +35,11 @@ const projects = await Promise.all(
 const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
-<section class="px-6 py-24" aria-labelledby="home-v1-portfolio-heading">
+<section class="px-gutter py-section" aria-labelledby="home-v1-portfolio-heading">
   <div class="mx-auto max-w-site">
-    <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-12 max-w-intro">
-      <h2 id="home-v1-portfolio-heading" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Selected works</h2>
-      <p class="leading-copy text-neutral-600">{intro}</p>
-    </div>
+    <SectionHeader id="home-v1-portfolio-heading" title="Selected works" intro={intro} />
     <ProjectTabs client:visible projects={projects} description={intro}>
-      <ButtonLink href="/portfolio-pages/portfolio" class="px-4 sm:px-6">Browse all portfolio</ButtonLink>
+      <ButtonLink href="/portfolio-pages/portfolio" variant="ink-outline" class="px-4 sm:px-6">Browse all portfolio</ButtonLink>
     </ProjectTabs>
   </div>
 </section>

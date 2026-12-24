@@ -1,42 +1,36 @@
 ---
 /**
  * SectionHeader: a hairline, then a left-aligned heading with an optional
- * label, intro text and trailing action link.
+ * intro. `split` moves the intro to the right edge. The default slot holds
+ * buttons under the intro; the "aside" slot sits at the right edge.
  */
-import Link from "@/components/site/Link.astro";
 import Rule from "@/components/site/Rule.astro";
 
 interface Props {
-  eyebrow?: string;
   title: string;
   /** id for the heading, so a section can point aria-labelledby at it */
   id?: string;
   intro?: string;
-  linkHref?: string;
-  linkLabel?: string;
-  /** light = on dark backgrounds */
-  variant?: "default" | "light";
+  split?: boolean;
+  /** Page title: an h1 at the display size, without the hairline */
+  page?: boolean;
   class?: string;
 }
 
-const { eyebrow, title, id, intro, linkHref, linkLabel, variant = "default", class: className } = Astro.props;
+const { title, id, intro, split = false, page = false, class: className } = Astro.props;
 
-const dark = variant === "light";
+const Heading = page ? "h1" : "h2";
 ---
 
-<div class:list={["mb-12", className]}>
-  <Rule class={dark ? "bg-neutral-100" : "bg-neutral-800"} />
-  <div class="flex flex-wrap items-end justify-between gap-6 pt-5">
-    <div class="max-w-[760px]">
-      {eyebrow && <p class:list={["mb-3 text-base font-medium", dark ? "text-neutral-400" : "text-brand-primary"]}>{eyebrow}</p>}
-      <h2 id={id} class:list={[
-        "text-3xl leading-heading font-medium tracking-tightest sm:text-5xl",
-        dark ? "text-neutral-100" : "text-neutral-800",
-      ]}>
-        {title}
-      </h2>
-      {intro && <p class:list={["mt-4 max-w-[60ch] text-base leading-copy", dark ? "text-neutral-400" : "text-neutral-600"]}>{intro}</p>}
+<div class:list={["mb-8 lg:mb-10", className]}>
+  {!page && <Rule class="mb-5 bg-neutral-800" />}
+  <div class="flex flex-col items-start justify-between gap-x-12 gap-y-4 md:flex-row md:items-end">
+    <div class="max-w-intro max-md:w-full">
+      <Heading id={id} class:list={["font-medium tracking-tightest text-neutral-800", page ? "text-display" : "text-title"]}>{title}</Heading>
+      {intro && !split && <p class="mt-3 max-w-copy leading-copy text-neutral-600">{intro}</p>}
+      {Astro.slots.has("default") && <div class="mt-5 flex"><slot /></div>}
     </div>
-    {linkHref && linkLabel && <Link href={linkHref} label={linkLabel} variant={dark ? "light" : "default"} />}
+    {intro && split && <p class="max-w-80 leading-copy text-neutral-600">{intro}</p>}
+    <slot name="aside" />
   </div>
 </div>

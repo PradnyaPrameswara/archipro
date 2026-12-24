@@ -2,7 +2,7 @@
  * Content collections: services, portfolio, posts, categories and team.
  * Image paths must point at local files under /assets/.
  */
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -24,6 +24,7 @@ const portfolio = defineCollection({
     title: z.string(),
     description: z.string(),
     heroImage: assetImage,
+    order: z.number(),
     gallery: z.array(assetImage).default([]),
     category: z.string(),
     location: z.string(),
@@ -38,7 +39,14 @@ const posts = defineCollection({
     excerpt: z.string(),
     date: z.coerce.date(),
     category: z.string(),
+    /** Square crop */
     heroImage: assetImage,
+    /** 3:2 crop */
+    wideImage: assetImage,
+    /** 6:5 crop */
+    landscapeImage: assetImage,
+    author: reference("team"),
+    order: z.number(),
   }),
 });
 
@@ -57,6 +65,10 @@ const team = defineCollection({
     role: z.string(),
     bio: z.string(),
     photo: assetImage,
+    /** Portrait with room above the head for the name */
+    cardPhoto: assetImage,
+    avatar: assetImage.optional(),
+    order: z.number(),
   }),
 });
 

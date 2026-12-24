@@ -5,7 +5,7 @@
  */
 import Link from "@/components/site/Link.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
-import SocialIcon from "@/components/site/SocialIcon.astro";
+import SocialLinks from "@/components/site/SocialLinks.astro";
 import Credit from "@/components/site/Credit.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
@@ -53,20 +53,14 @@ const columns: { heading: string; links: { href: string; label: string }[] }[] =
   },
 ];
 
-const socials: { label: string; href: string; icon: "facebook" | "instagram" | "linkedin" | "pinterest" }[] = [
-  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
-  { label: "Instagram", href: "https://instagram.com/", icon: "instagram" },
-  { label: "LinkedIn", href: "https://linkedin.com/", icon: "linkedin" },
-  { label: "Pinterest", href: "https://www.pinterest.com/", icon: "pinterest" },
-];
 ---
 
 <footer class="bg-neutral-800 text-neutral-100">
-  <div class="mx-auto max-w-page px-6 py-20 sm:py-24">
+  <div class="mx-auto max-w-page px-gutter py-15 lg:py-30">
     {/* CTA + subscribe */}
-    <div class="mb-20 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+    <div class="mb-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
       <div class="max-w-[560px]">
-        <h2 class="mb-3 text-4xl leading-heading font-medium tracking-tightest text-neutral-100">
+        <h2 class="mb-3 text-subtitle font-medium tracking-tightest text-neutral-100">
           Bringing your vision to life
         </h2>
         <p class="text-base leading-normal text-neutral-400">
@@ -79,7 +73,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
     </div>
 
     {/* Link grid */}
-    <nav aria-label="Footer" class="mb-20 grid grid-cols-2 gap-6 border-t border-neutral-700 pt-12 md:grid-cols-4 lg:gap-12">
+    <nav aria-label="Footer" class="mb-10 grid grid-cols-2 gap-x-6 border-t border-neutral-700 pt-6 md:grid-cols-4 lg:gap-x-8">
       {columns.map((col) => (
         <div class="flex flex-col gap-0">
           <span class="sr-only">{col.heading}</span>
@@ -100,21 +94,7 @@ const socials: { label: string; href: string; icon: "facebook" | "instagram" | "
         </a>
         <p class="mt-2 text-sm text-neutral-400">Copyright © Archipro — Architecture Studio</p>
       </div>
-      <ul class="flex list-none gap-3 p-0">
-        {socials.map(({ label, href, icon }) => (
-          <li>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              class="flex size-10 items-center justify-center rounded-lg text-neutral-100 transition-colors duration-300 hover:text-brand-secondary-400"
-            >
-              <SocialIcon name={icon} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      <SocialLinks class="gap-3" linkClass="text-neutral-100 hover:text-brand-secondary-400" />
     </div>
     <Credit class="mt-10 border-t border-neutral-700 pt-4 text-neutral-400" />
   </div>

@@ -1,8 +1,8 @@
 ---
 /** Service tabs with one photograph per service. */
-import SiteButton from "@/components/site/SiteButton.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
+import ButtonLink from "@/components/site/ButtonLink.astro";
 import ServiceTabs from "@/components/islands/ServiceTabs";
-import Rule from "@/components/site/Rule.astro";
 import { responsiveImage } from "@/lib/image";
 
 const offers = [
@@ -23,16 +23,11 @@ const services = await Promise.all(
 const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
-<section class="px-6 pb-24 pt-28 sm:pt-40" aria-labelledby="home-v3-services-title">
+<section class="px-gutter pt-section pb-section-half" aria-labelledby="home-v3-services-title">
   <div class="mx-auto max-w-site">
-    <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-14 max-w-intro">
-      <h2 id="home-v3-services-title" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">From concept to completion</h2>
-      <p class="mb-7 max-w-copy leading-copy text-neutral-600">{intro}</p>
-      <div class="flex">
-        <SiteButton href="/service-pages/services" label="Browse all services" />
-      </div>
-    </div>
+    <SectionHeader id="home-v3-services-title" title="From concept to completion" intro={intro}>
+      <ButtonLink href="/service-pages/services" variant="ink-outline">Browse all services</ButtonLink>
+    </SectionHeader>
     <ServiceTabs client:interaction services={services} description={intro} />
   </div>
 </section>

@@ -4,6 +4,10 @@ excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nul
 date: "Dec 3, 2025"
 category: "Remodeling"
 heroImage: "/assets/img/15-stunning-floor-designs-1-1.webp"
+wideImage: "/assets/img/15-stunning-floor-designs-3-2.webp"
+landscapeImage: "/assets/img/15-stunning-floor-designs-2-1.webp"
+author: maya-collins
+order: 4
 ---
 
 ## Why regular wood maintenance matters

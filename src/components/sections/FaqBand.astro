@@ -1,0 +1,25 @@
+---
+/** Tinted band with the questions beside an introduction. */
+import FaqAccordion, { type FaqItem } from "@/components/islands/FaqAccordion";
+import SiteButton from "@/components/site/SiteButton.astro";
+
+interface Props {
+  intro: string;
+  items: FaqItem[];
+  /** Target of the "Get in touch" button */
+  href?: string;
+}
+
+const { intro, items, href = "/contact-pages/contact-v1" } = Astro.props;
+---
+
+<section class="bg-brand-secondary-200 px-gutter py-15 lg:py-30" aria-labelledby="faq-heading">
+  <div class="mx-auto grid max-w-site items-start gap-8 lg:grid-cols-[minmax(0,411fr)_minmax(0,686fr)] lg:gap-20">
+    <div>
+      <h2 id="faq-heading" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">You ask, we answer</h2>
+      <p class="mb-5 max-w-[350px] leading-copy text-neutral-700">{intro}</p>
+      <SiteButton href={href} label="Get in touch" />
+    </div>
+    <FaqAccordion client:visible items={items} />
+  </div>
+</section>

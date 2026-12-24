@@ -2,10 +2,11 @@
 name: "Sophie Moore"
 role: "Principal Architect"
 bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+avatar: "/assets/img/sophie-moore-avatar.webp"
+order: 2
 photo: "/assets/img/sophie-moore-portrait-page.webp"
+cardPhoto: "/assets/img/sophie-moore-portrait-card.webp"
 ---
-
-# About me
 
 Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
 

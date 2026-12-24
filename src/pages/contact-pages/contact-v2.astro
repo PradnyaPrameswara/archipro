@@ -2,12 +2,12 @@
 /** Contact V2. */
 import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
-import FaqAccordion from "@/components/islands/FaqAccordion";
+import FaqGroups from "@/components/islands/FaqGroups";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import SocialSlider from "@/components/sections/SocialSlider.astro";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
-import Rule from "@/components/site/Rule.astro";
-import ButtonLink from "@/components/site/ButtonLink.astro";
+import { withBase } from "@/lib/url";
 
 const officeIntro =
   "Lorem ipsum dolor sit amet consectetur ultricies enim sagittis aenean malesuada nunc molestie nam a tortor sed morbi facilisi ante tincidunt scelerisque nunc imperdiet nec convallis porttitor enim accumsan lacus.";
@@ -45,6 +45,7 @@ const socialLinks: { name: "facebook" | "instagram" | "linkedin" | "pinterest"; 
 const faqGroups = [
   {
     title: "Getting in touch",
+    icon: withBase("/assets/img/phone-icon.svg"),
     items: [
       {
         question: "What are your business hours?",
@@ -58,6 +59,7 @@ const faqGroups = [
   },
   {
     title: "Booking a chat",
+    icon: withBase("/assets/img/message-icon.svg"),
     items: [
       {
         question: "Can we schedule a virtual consultation?",
@@ -71,6 +73,7 @@ const faqGroups = [
   },
   {
     title: "Working together",
+    icon: withBase("/assets/img/couch-icon.svg"),
     items: [
       {
         question: "Do you work on projects outside your city?",
@@ -86,7 +89,7 @@ const faqGroups = [
 ---
 
 <Base title="Contact V2" description="Get in touch with Archipro offices around the world.">
-  <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-5 pt-32 pb-16 sm:px-8 sm:pt-36 sm:pb-20" aria-labelledby="contact-v2-title">
+  <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-gutter pt-26 pb-15 md:pt-36 lg:pb-36" aria-labelledby="contact-v2-title">
     <Img
       src="/assets/img/world-map.webp"
       alt=""
@@ -96,15 +99,15 @@ const faqGroups = [
       class="pointer-events-none absolute inset-0 h-full w-full object-contain object-center opacity-55"
     />
     <div class="relative z-10 mx-auto max-w-[1100px] text-center">
-      <h1 id="contact-v2-title" class="mx-auto max-w-[780px] text-[clamp(2rem,4.4vw,4.5rem)] font-medium leading-heading tracking-tightest text-neutral-800">
+      <h1 id="contact-v2-title" class="text-display font-medium tracking-tightest text-neutral-800">
         Our offices around the world
       </h1>
-      <p class="mx-auto mt-4 max-w-[700px] text-base leading-copy text-neutral-600">
+      <p class="mx-auto mt-3 max-w-[700px] leading-copy text-neutral-600">
         {officeIntro}
       </p>
-      <div class="mx-auto mt-9 grid max-w-[958px] gap-4 text-left sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mx-auto mt-9 grid max-w-[958px] gap-3 text-left sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
         {offices.map((office) => (
-          <div class="flex min-w-0 flex-col gap-5 rounded-lg bg-neutral-100 px-6 py-7 shadow-sm">
+          <div class="flex min-w-0 flex-col gap-5 rounded-lg bg-neutral-100 px-6 py-6">
             <div>
               <Img src={"/assets/img/" + office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
               <h2 class="text-xl font-medium tracking-tightest text-neutral-800">{office.city}</h2>
@@ -119,7 +122,7 @@ const faqGroups = [
     </div>
   </section>
 
-  <section class="px-6 py-24" aria-labelledby="contact-v2-form">
+  <section class="px-gutter py-section" aria-labelledby="contact-v2-form">
     <div class="mx-auto grid max-w-site items-start gap-12 lg:grid-cols-2 lg:gap-20">
       <div class="max-w-[460px]">
         <div class="mb-7 flex -space-x-2" aria-label="Our worldwide team">
@@ -138,10 +141,10 @@ const faqGroups = [
             />
           ))}
         </div>
-        <p class="mb-9 max-w-[450px] text-2xl font-medium leading-[1.35] tracking-tightest text-neutral-800 sm:text-3xl">
+        <p class="mb-7 max-w-[450px] font-heading text-label font-semibold tracking-tightest text-neutral-800">
           "We work from different parts of the world, but we're always connected and ready to help you whenever you need it."
         </p>
-        <div class="mb-6 grid gap-3">
+        <div class="mb-6 grid gap-2">
           <a href="mailto:info@archipro.com" class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
             <Img src="/assets/img/envelope-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 bg-brand-primary object-contain p-1.5" />
             <span>
@@ -166,7 +169,7 @@ const faqGroups = [
         </div>
       </div>
       <div>
-        <h2 id="contact-v2-form" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Send us a message</h2>
+        <h2 id="contact-v2-form" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Send us a message</h2>
         <p class="mb-8 max-w-[432px] text-base leading-copy text-neutral-600">
           Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
         </p>
@@ -175,50 +178,16 @@ const faqGroups = [
     </div>
   </section>
 
-  <section class="overflow-hidden px-6 py-24" aria-labelledby="contact-v2-work">
-    <div class="mx-auto grid max-w-site grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1fr)] lg:gap-12">
-      <div class="min-w-0">
-        <h2 id="contact-v2-work" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-        <p class="mb-6 text-base leading-copy text-neutral-600">
-          Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
-        </p>
-        <ButtonLink href="https://www.instagram.com/archipro" variant="brand" size="cta-sm">@archipro</ButtonLink>
-      </div>
-      <SocialSlider />
-    </div>
-  </section>
+  <SocialSlider />
 
-  <section class="px-6 py-24" aria-labelledby="contact-v2-faq">
-    <div class="mx-auto max-w-[820px]">
-      <Rule class="mb-5 bg-neutral-800" />
-      <h2 id="contact-v2-faq" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
-        Got questions? We've got you
-      </h2>
-      <p class="mb-10 max-w-[560px] text-base leading-copy text-neutral-600">
-        Lorem ipsum dolor sit amet consectetur cras suspendisse velit urna nibh tristique morbi adipiscing interdum mi ut blandit sit ullamcorper leo ut lacinia viverra habitasse eget.
-      </p>
-      <div class="space-y-6">
-        {faqGroups.map((group, index) => (
-          <div class="rounded-lg bg-brand-secondary-200 p-6 sm:p-8">
-            <div class="mb-5 flex items-center gap-3">
-              <Img
-                src={"/assets/img/" + [
-                  "phone-icon.svg",
-                  "message-icon.svg",
-                  "couch-icon.svg",
-                ][index]}
-                alt=""
-                width="40"
-                height="40"
-                loading="lazy"
-                class="size-10 shrink-0 bg-brand-primary object-contain p-1.5"
-              />
-              <h3 class="text-2xl font-medium tracking-tightest text-neutral-800">{group.title}</h3>
-            </div>
-            <FaqAccordion client:visible items={group.items} />
-          </div>
-        ))}
-      </div>
+  <section class="px-gutter py-section" aria-labelledby="contact-v2-faq">
+    <div class="mx-auto max-w-3xl">
+      <SectionHeader
+        id="contact-v2-faq"
+        title="Got questions? We've got you"
+        intro="Lorem ipsum dolor sit amet consectetur cras suspendisse velit urna nibh tristique morbi adipiscing interdum mi ut blandit sit ullamcorper leo ut lacinia viverra habitasse eget."
+      />
+      <FaqGroups client:visible groups={faqGroups} />
     </div>
   </section>
 </Base>

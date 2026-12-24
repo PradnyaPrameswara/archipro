@@ -1,6 +1,6 @@
 ---
 /** Blog post detail page. */
-import { getCollection, render } from "astro:content";
+import { getCollection, getEntry, render } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
 import RichText from "@/components/sections/RichText.astro";
@@ -8,6 +8,9 @@ import BlogNewsletter from "@/components/sections/BlogNewsletter.astro";
 import { Badge } from "@/components/ui/badge";
 import SocialIcon from "@/components/site/SocialIcon.astro";
 import Img from "@/components/site/Img.astro";
+import PostCard from "@/components/site/cards/PostCard.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
+import { featuredPosts, formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
@@ -26,81 +29,34 @@ const { title, excerpt, category, date, heroImage } = post.data;
 
 const { Content } = await render(post);
 
-const authors = {
-  "12-design-tricks-for-picking-the-perfect-home-color-palette": {
-    slug: "john-carter", avatar: "john-carter-avatar.webp",
-  },
-  "25-color-trends-designers-cant-wait-to-see-in-2026": {
-    slug: "john-carter", avatar: "john-carter-avatar.webp",
-  },
-  "clever-diy-home-improvements-you-can-easily-do-anytime": {
-    slug: "andy-smith", avatar: "andy-smith-avatar.webp",
-  },
-  "15-mind-blowing-floor-designs-to-make-your-home-look-great": {
-    slug: "maya-collins", avatar: "maya-collins-avatar.webp",
-  },
-  "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide": {
-    slug: "lilly-woods", avatar: "lilly-woods-avatar.webp",
-  },
-  "front-door-design-ideas-6-great-concepts-for-your-home": {
-    slug: "sophie-moore", avatar: "sophie-moore-avatar.webp",
-  },
-  "front-door-design-ideas-6-great-concepts-for-your-home-copy": {
-    slug: "sophie-moore", avatar: "sophie-moore-avatar.webp",
-  },
-} satisfies Record<string, { slug: string; avatar: string }>;
+const author = await getEntry(post.data.author);
 
-const authorInfo = Object.entries(authors).find(([slug]) => slug === post.id)?.[1];
-
-const team = await getCollection("team");
-
-const author = team.find((member) => member.id === authorInfo?.slug)?.data;
-
-const orderedSlugs = [
-  "12-design-tricks-for-picking-the-perfect-home-color-palette",
-  "25-color-trends-designers-cant-wait-to-see-in-2026",
-  "clever-diy-home-improvements-you-can-easily-do-anytime",
-  "15-mind-blowing-floor-designs-to-make-your-home-look-great",
-  "how-to-give-maintenance-to-your-wooden-furniture-the-full-guide",
-  "front-door-design-ideas-6-great-concepts-for-your-home",
-];
-
-const all = await getCollection("posts");
-
-const related = orderedSlugs
-  .flatMap((slug) => {
-    const item = all.find((p) => p.id === slug);
-
-    return item && item.id !== post.id ? [item] : [];
-  })
-  .slice(0, 3);
-
-const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const related = featuredPosts.filter((item) => item.id !== post.id).slice(0, 3);
 ---
 
 <Base title={title} description={excerpt} ogImage={heroImage}>
-  <section class="px-6 pt-32 pb-20 md:pt-36" aria-label="Article introduction">
-    <div class="mx-auto grid max-w-site items-stretch gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:gap-12">
+  <section class="px-gutter pt-26 pb-section-half md:pt-32" aria-label="Article introduction">
+    <div class="mx-auto grid max-w-site items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
       <div class="flex min-w-0 flex-col justify-between gap-10">
         <div>
           <div class="mb-5 flex flex-wrap items-center gap-3">
             <a href={withBase("/blog-categories/" + category.toLowerCase())}>
               <Badge variant="secondary">{category}</Badge>
             </a>
-            <time datetime={date.toISOString()} class="text-sm text-neutral-600">{displayDate(date)}</time>
+            <time datetime={date.toISOString()} class="text-sm text-neutral-600">{formatDate(date)}</time>
           </div>
-          <h1 class="mb-6 max-w-[700px] text-[clamp(2.2rem,4.2vw,5rem)] font-medium leading-heading tracking-tightest text-neutral-800">
+          <h1 class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
             {title}
           </h1>
           <p class="max-w-[540px] text-base leading-copy text-neutral-600">{excerpt}</p>
         </div>
-        {authorInfo && author && (
+        {author.data.avatar && (
           <div class="flex flex-wrap items-center justify-between gap-5 rounded-lg bg-neutral-200 px-6 py-5">
-            <a href={withBase("/team/" + authorInfo.slug)} class="flex min-w-0 items-center gap-3">
-              <Img src={"/assets/img/" + authorInfo.avatar} alt="" width="40" height="40" class="size-10 rounded-lg object-cover" loading="lazy" />
+            <a href={withBase("/team/" + author.id)} class="flex min-w-0 items-center gap-3">
+              <Img src={author.data.avatar} alt="" width="40" height="40" class="size-10 rounded-lg object-cover" loading="lazy" />
               <span>
-                <span class="block text-sm font-medium text-neutral-800">{author.name}</span>
-                <span class="block text-xs text-neutral-600">{author.role}</span>
+                <span class="block font-medium text-neutral-800">{author.data.name}</span>
+                <span class="block text-neutral-600">{author.data.role}</span>
               </span>
             </a>
             <nav aria-label="Author social profiles" class="flex gap-3">
@@ -116,8 +72,8 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
     </div>
   </section>
 
-  <section class="px-6 py-12" aria-label="Article body">
-    <div class="mx-auto max-w-intro">
+  <section class="px-gutter pt-section-half pb-section" aria-label="Article body">
+    <div class="mx-auto max-w-article">
       <RichText>
         <Content />
       </RichText>
@@ -126,28 +82,13 @@ const displayDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short",
 
   <BlogNewsletter />
 
-  <section class="px-6 py-20" aria-labelledby="related-articles-heading">
+  <section class="px-gutter py-section" aria-labelledby="related-articles-heading">
     <div class="mx-auto max-w-site">
-      <div class="mb-10 flex flex-wrap items-center justify-between gap-4">
-        <h2 id="related-articles-heading" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">
-          Related articles
-        </h2>
-        <ButtonLink href="/blog-pages/blog-v1">Browse all articles</ButtonLink>
-      </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        {related.map((item) => (
-          <a href={withBase("/blog-posts/" + item.id)} class="group block min-w-0">
-            <div class="mb-5 aspect-[1.25/1] overflow-hidden rounded-lg bg-neutral-200">
-              <Img src={item.data.heroImage} alt={item.data.title} width="580" height="452" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-            </div>
-            <div class="mb-3 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
-              <Badge variant="secondary">{item.data.category}</Badge>
-              <time datetime={item.data.date.toISOString()}>{displayDate(item.data.date)}</time>
-            </div>
-            <h3 class="mb-2 text-xl font-medium leading-tight tracking-tightest text-neutral-800">{item.data.title}</h3>
-            <p class="line-clamp-2 text-base leading-normal text-neutral-600">{item.data.excerpt}</p>
-          </a>
-        ))}
+      <SectionHeader id="related-articles-heading" title="Related articles">
+        <ButtonLink slot="aside" href="/blog-pages/blog-v1" variant="ink-outline">Browse all articles</ButtonLink>
+      </SectionHeader>
+      <div class="grid gap-x-5 gap-y-10 md:grid-cols-3">
+        {related.map((item) => <PostCard post={item} compact />)}
       </div>
     </div>
   </section>

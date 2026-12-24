@@ -1,23 +1,39 @@
 ---
 /**
  * Slider: CSS scroll-snap track with prev/next buttons wired by a small
- * script. Slides are passed through the default slot.
+ * script. Slides are passed through the default slot. An "intro" slot becomes
+ * a column on the left from lg up, with the buttons under it, and the track
+ * then runs to the right edge of the window.
  */
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "cn";
 
 import { buttonVariants } from "@/components/ui/button";
 
 interface Props {
   label: string;
+  /** Classes for the button row, to place it over the slides */
+  controls?: string;
   class?: string;
 }
 
-const { label, class: className } = Astro.props;
+const { label, controls, class: className } = Astro.props;
+
+const withIntro = Astro.slots.has("intro");
+
+const button = cn(buttonVariants({ variant: "brand", size: "icon-xl" }));
 ---
 
-<div class:list={["slider", className]} data-slider>
+<div
+  data-slider
+  class:list={["relative", withIntro && "grid grid-cols-[minmax(0,1fr)] gap-y-7 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:grid-rows-[1fr_auto] lg:gap-x-13", className]}
+>
+  {withIntro && <div><slot name="intro" /></div>}
   <div
-    class="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    class:list={[
+      "flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth [scrollbar-width:none]",
+      withIntro && "-mr-gutter pr-gutter lg:row-span-2 lg:mr-[calc(min(var(--container-site)-100vw,-3rem)/2)]",
+    ]}
     data-slider-track
     role="region"
     aria-label={label}
@@ -25,22 +41,12 @@ const { label, class: className } = Astro.props;
   >
     <slot />
   </div>
-  <div class="mt-6 flex gap-3">
-    <button
-      type="button"
-      data-slider-prev
-      aria-label="Previous slide"
-      class={cn(buttonVariants({ variant: "ink-outline", size: "icon-xl" }))}
-    >
-      ←
+  <div class:list={["flex gap-4", !withIntro && "mt-7", withIntro && "lg:col-start-1 lg:row-start-2", controls]}>
+    <button type="button" data-slider-prev aria-label="Previous slide" class={button}>
+      <ArrowLeft aria-hidden="true" className="size-4" />
     </button>
-    <button
-      type="button"
-      data-slider-next
-      aria-label="Next slide"
-      class={cn(buttonVariants({ variant: "ink-outline", size: "icon-xl" }))}
-    >
-      →
+    <button type="button" data-slider-next aria-label="Next slide" class={button}>
+      <ArrowRight aria-hidden="true" className="size-4" />
     </button>
   </div>
 </div>
@@ -48,12 +54,9 @@ const { label, class: className } = Astro.props;
 <script>
   document.querySelectorAll("[data-slider]").forEach((root) => {
     const track = root.querySelector("[data-slider-track]");
-    const step = () => (track?.firstElementChild?.clientWidth ?? 300) + 24;
-    root.querySelector("[data-slider-prev]")?.addEventListener("click", () => {
-      track?.scrollBy({ left: -step(), behavior: "smooth" });
-    });
-    root.querySelector("[data-slider-next]")?.addEventListener("click", () => {
-      track?.scrollBy({ left: step(), behavior: "smooth" });
-    });
+    const step = () => (track?.firstElementChild?.clientWidth ?? 300) + 20;
+
+    root.querySelector("[data-slider-prev]")?.addEventListener("click", () => track?.scrollBy({ left: -step() }));
+    root.querySelector("[data-slider-next]")?.addEventListener("click", () => track?.scrollBy({ left: step() }));
   });
 </script>

@@ -1,23 +1,22 @@
 ---
-/** Newsletter promotion for Blog V1 and V2. */
+/** Newsletter promotion for Blog V1, Blog V2 and blog posts. */
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import Img from "@/components/site/Img.astro";
 ---
 
-<section class="px-4 py-14 sm:px-6 sm:py-20" aria-labelledby="blog-weekly-newsletter">
-  <div class="mx-auto grid max-w-page items-center gap-8 overflow-hidden rounded-lg bg-brand-secondary-100 px-6 py-8 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] sm:gap-12 sm:px-12 sm:py-10">
+<section class="bg-brand-secondary-100 px-gutter py-10 lg:py-15" aria-labelledby="blog-weekly-newsletter">
+  <div class="mx-auto grid max-w-site items-center gap-8 md:grid-cols-[minmax(0,640fr)_minmax(0,438fr)] lg:gap-25">
     <Img
       src="/assets/img/blog-caption.webp"
       alt="Round wooden dining table beside a floor-to-ceiling forest window"
-      width="760"
-      loading="lazy"
-      class="aspect-[4/3] w-full object-cover"
+      width="640"
+      class="aspect-[3/2] w-full rounded-lg object-cover"
     />
-    <div class="max-w-[450px]">
-      <h2 id="blog-weekly-newsletter" class="mb-5 text-3xl font-medium leading-heading tracking-tightest text-neutral-100 sm:text-4xl">
+    <div>
+      <h2 id="blog-weekly-newsletter" class="mb-3 text-title font-medium tracking-tightest text-neutral-100">
         Subscribe for weekly design insights
       </h2>
-      <p class="mb-6 text-base leading-copy text-neutral-100">
+      <p class="mb-5 leading-copy text-neutral-100">
         Lorem ipsum dolor sit amet consectetur. Risus euismod sed aliquam nibh pellentesque velit. Augue sit sed et sit nisl tempor.
       </p>
       <SubscribeForm client:visible variant="newsletter" />

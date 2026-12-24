@@ -23,7 +23,7 @@ const { Content } = await render(service);
 ---
 
 <Base title={title} description={excerpt} ogImage={image}>
-  <section class="relative isolate min-h-[430px] overflow-hidden bg-neutral-700 px-6 pb-16 pt-36 sm:min-h-[600px] sm:pt-44 lg:min-h-[715px]" aria-labelledby="service-detail-title">
+  <section class="relative isolate min-h-[430px] overflow-hidden bg-neutral-700 px-gutter pt-28 pb-10 md:min-h-[600px] md:pt-32 lg:min-h-[735px]" aria-labelledby="service-detail-title">
     <Img
       src={image}
       alt=""
@@ -36,7 +36,7 @@ const { Content } = await render(service);
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/85 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
     <div class="relative z-10 mx-auto max-w-site">
       <div class="max-w-[680px]">
-        <h1 id="service-detail-title" class="mb-5 text-[clamp(2.6rem,5vw,5.5rem)] font-medium leading-heading tracking-tightest text-neutral-100">
+        <h1 id="service-detail-title" class="mb-3 text-display font-medium tracking-tightest text-neutral-100">
           {title}
         </h1>
         <p class="max-w-[338px] text-base leading-copy text-neutral-100">{excerpt}</p>
@@ -44,7 +44,7 @@ const { Content } = await render(service);
     </div>
   </section>
 
-  <section class="px-6 py-12 sm:py-16" aria-label="Service description">
+  <section class="px-gutter py-section lg:pt-30" aria-label="Service description">
     <div class="mx-auto max-w-article">
       <RichText>
         <Content />

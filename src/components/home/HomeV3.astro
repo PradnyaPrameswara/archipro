@@ -11,24 +11,20 @@ import ServiceTabs from "@/components/sections/ServiceTabs.astro";
 import PostsGrid from "@/components/sections/PostsGrid.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import ProcessTabs from "@/components/sections/ProcessTabs.astro";
-import Rule from "@/components/site/Rule.astro";
-
+import CircleButton from "@/components/site/CircleButton.astro";
 import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
-import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
+import { projects } from "@/lib/content";
+import { withBase } from "@/lib/url";
 
-const officeProjects = [
-  { slug: "house-architecture-design-in-los-angeles-ca", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v1-featured-image.webp" },
-  { slug: "house-architecture-design-in-los-angeles-ca-2", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v2-featured-image.webp" },
-  { slug: "house-architecture-design-in-los-angeles-ca-3", title: "House architecture design in Los Angeles, CA", image: "house-architecture-design-v3-featured-image.webp" },
-  { slug: "interior-design-in-san-francisco-california", title: "Interior design in San Francisco, California", image: "interior-design-in-san-francisco-featured-image.webp" },
-];
+const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 
+const statement = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.";
 ---
 
 {/* Hero: photographic card with a responsive email form */}
-<section class="relative isolate min-h-[426px] overflow-hidden bg-neutral-800 sm:min-h-[600px] lg:min-h-[770px]">
+<section class="relative isolate overflow-hidden bg-neutral-800">
   <Img
     src="/assets/img/modern-mountain-house.webp"
     alt="Modern mountain house with exterior deck"
@@ -39,10 +35,10 @@ const officeProjects = [
     class="absolute inset-0 h-full w-full object-cover object-center"
   />
   <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/35 via-neutral-800/10 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-page items-end px-6 pb-10 pt-36 sm:min-h-[600px] lg:min-h-[770px] lg:pb-32">
+  <div class="relative z-10 mx-auto flex min-h-[426px] max-w-page items-end px-gutter pt-28 pb-10 md:min-h-[573px] lg:min-h-[784px] lg:pb-30">
     <div class="w-full max-w-article">
-      <h1 class="max-w-[16ch] text-[clamp(2rem,3.8vw,4.8rem)] lg:max-w-[22ch] lg:text-[clamp(2rem,3.5vw,3.8rem)] leading-heading font-medium tracking-tightest text-neutral-100">
-        <span class="lg:block">Crafting spaces with</span> <span class="lg:block">purpose and personality</span>
+      <h1 class="text-display font-medium tracking-tightest text-neutral-100">
+        Crafting spaces with <span class="md:block">purpose and personality</span>
       </h1>
       <div class="mt-5 max-w-[402px]">
         <SubscribeForm client:interaction variant="hero" />
@@ -53,33 +49,23 @@ const officeProjects = [
 
 <ServiceTabs />
 
-{/* Four-project portfolio slider */}
-<section class="bg-neutral-200 px-6 py-24" aria-labelledby="office-projects-heading">
+{/* Four-project portfolio slider; the buttons sit under the text from md up */}
+<section class="px-gutter pt-section-half" aria-labelledby="office-projects-heading">
   <div class="mx-auto max-w-site">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
-      <div class="max-w-[440px]">
-        <h2 id="office-projects-heading" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
-        <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
-      </div>
-      <ButtonLink href="/contact-pages/contact-v1">Get in touch</ButtonLink>
-    </div>
-    <Slider label="Browse featured architecture and interior projects">
-      {officeProjects.map((project) => (
-        <a href={withBase("/portfolio/" + project.slug)} class="group grid w-[min(85vw,1060px)] shrink-0 snap-start items-center gap-8 overflow-hidden rounded-lg bg-neutral-100 p-5 text-neutral-800 no-underline md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:p-8">
-          <div class="aspect-[710/428] min-w-0 overflow-hidden rounded-lg bg-neutral-200">
-            <Img
-              src={"/assets/img/" + project.image}
-              alt={project.title}
-              width="710"
-              height="428"
-              loading="lazy"
-              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
+    <SectionHeader id="office-projects-heading" title="Tour our office space" intro={intro}>
+      <SiteButton slot="aside" href="/contact-pages/contact-v1" label="Get in touch" />
+    </SectionHeader>
+    <Slider label="Browse featured architecture and interior projects" controls="md:absolute md:bottom-0 md:left-[70%]">
+      {projects.map(({ id, data }) => (
+        <a href={withBase("/portfolio/" + id)} class="group/card grid w-full shrink-0 snap-start gap-5 no-underline md:grid-cols-[60.1%_minmax(0,30%)] md:justify-between md:gap-0">
+          <div class="aspect-[709/428] overflow-hidden rounded-lg bg-neutral-200">
+            <Img src={data.heroImage} alt={data.title} width="709" class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105" />
           </div>
           <div>
-            <h3 class="mb-5 text-2xl font-medium leading-tight tracking-tightest text-neutral-800 sm:text-3xl">{project.title}</h3>
-            <p class="mb-6 leading-copy text-neutral-600">Architecture and interior design projects from the Archipro portfolio.</p>
-            <span class="inline-flex rounded-lg border border-neutral-800 px-5 py-2.5 text-sm font-medium transition-colors group-hover:bg-neutral-800 group-hover:text-neutral-100">View project</span>
+            <h3 class="mb-2 text-heading font-medium tracking-tightest text-neutral-800">{data.title}</h3>
+            <p class="leading-7 text-neutral-600">{data.category}</p>
+            <p class="leading-7 text-neutral-600">{data.location}</p>
+            <p class="leading-7 text-neutral-600">{data.completed}</p>
           </div>
         </a>
       ))}
@@ -89,83 +75,60 @@ const officeProjects = [
 
 <ProcessTabs variant="v3" />
 
-{/* Photo-backed inquiry band */}
-<section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 py-24 sm:py-32" aria-labelledby="home-v3-inquiry">
-  <Img
-    src="/assets/img/minimalist-beige-sofa-setup.webp"
-    alt=""
-    width="1680"
-    height="452"
-    loading="lazy"
-    class="absolute inset-x-0 bottom-0 -z-10 h-full w-full object-cover object-bottom"
-  />
-  <div class="relative z-10 mx-auto max-w-site">
-    <div class="max-w-[520px] bg-background p-6 sm:p-10">
-      <h2 id="home-v3-inquiry" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
-      <p class="mb-7 max-w-[392px] leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
+{/* Inquiry band: the sofa on the left, the text over the open wall on the right */}
+<section class="relative isolate flex flex-col overflow-hidden bg-brand-secondary-200 lg:min-h-[588px]" aria-labelledby="home-v3-inquiry">
+  <div class="mx-auto w-full max-w-page px-gutter pt-10 lg:pt-20">
+    <div class="lg:ml-auto lg:max-w-[400px]">
+      <h2 id="home-v3-inquiry" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Let’s work together. Get a quote today.</h2>
+      <p class="mb-5 max-w-[392px] leading-copy text-neutral-700">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
   </div>
+  <Img src="/assets/img/minimalist-beige-sofa-setup.webp" alt="" width="1680" class="-z-10 mt-auto w-full pt-6 lg:absolute lg:bottom-0 lg:left-0 lg:pt-0" />
 </section>
 
 {/* Trust collage: image testimonial, two statistics and a quote card */}
-<section class="px-6 py-24" aria-labelledby="home-v3-trust">
+<section class="px-gutter py-section" aria-labelledby="home-v3-trust">
   <div class="mx-auto max-w-site">
-    <Rule class="mb-5 bg-neutral-800" />
-    <div class="mb-12 max-w-intro">
-      <h2 id="home-v3-trust" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Trusted by 10k+ happy clients worldwide</h2>
-      <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
-    </div>
-    <div class="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <a href={withBase("/contact-pages/contact-v1")} class="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-lg bg-neutral-200 p-7 text-neutral-100 no-underline sm:p-10">
-        <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" height="796" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
-        <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-neutral-800/90 via-neutral-800/35 to-transparent"></span>
-        <span class="relative z-10">
-          <h3 class="mb-5 max-w-[512px] text-3xl font-medium leading-heading tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
-          <span class="text-sm text-neutral-100">John Carter · VP of Design at Converra</span>
-        </span>
+    <SectionHeader id="home-v3-trust" title="Trusted by 10k+ happy clients worldwide" intro={intro} />
+    <div class="grid gap-5 md:grid-cols-[minmax(0,712fr)_minmax(0,446fr)]">
+      <a href={withBase("/contact-pages/contact-v1")} class="group/card relative min-h-96 overflow-hidden rounded-lg bg-neutral-800 p-6 no-underline md:min-h-102 lg:p-10">
+        <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-[1.02]" />
+        <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-neutral-800/85 via-neutral-800/30 to-transparent"></span>
+        <div class="relative">
+          <h3 class="mb-2 max-w-[512px] text-subtitle font-medium tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
+          <p class="font-medium text-neutral-100">John Carter | VP of Design at Converra</p>
+        </div>
+        <span class="absolute right-5 bottom-5 lg:right-7 lg:bottom-7"><CircleButton label="Contact us" /></span>
       </a>
-      <div class="flex min-h-[330px] flex-col justify-between rounded-lg bg-neutral-800 p-7 text-neutral-100 sm:p-10">
-        <div class="font-heading text-6xl font-semibold tracking-tightest sm:text-7xl">80+</div>
-        <div>
-          <p class="mb-3 font-heading text-2xl font-semibold">Clients across sectors</p>
-          <p class="leading-copy text-neutral-200">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
-        </div>
+      <div class="flex flex-col justify-end rounded-lg bg-neutral-800 p-6 text-neutral-100 md:min-h-102 lg:p-10">
+        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">80+</p>
+        <p class="mt-1 mb-2 font-heading text-label font-semibold">Clients across sectors</p>
+        <p class="max-w-80 leading-copy text-neutral-200">{statement}</p>
       </div>
     </div>
-    <div class="mt-4 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-      <div class="flex min-h-[310px] flex-col justify-between rounded-lg bg-brand-secondary-200 p-7 text-neutral-800 sm:p-10">
-        <div class="font-heading text-6xl font-semibold tracking-tightest sm:text-7xl">340+</div>
-        <div>
-          <p class="mb-3 font-heading text-2xl font-semibold">Clients across sectors</p>
-          <p class="leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.</p>
-        </div>
+    <div class="mt-5 grid gap-5 md:grid-cols-[minmax(0,446fr)_minmax(0,714fr)]">
+      <div class="flex flex-col justify-end rounded-lg bg-brand-primary p-6 text-neutral-100 md:min-h-102 lg:p-10">
+        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">340+</p>
+        <p class="mt-1 mb-2 font-heading text-label font-semibold">Clients across sectors</p>
+        <p class="max-w-80 leading-copy">{statement}</p>
       </div>
-      <div class="flex min-h-[310px] flex-col justify-between rounded-lg bg-neutral-100 p-7 sm:p-10">
-        <p class="max-w-[560px] text-2xl font-medium leading-[1.3] tracking-tightest text-neutral-800 sm:text-3xl">Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.</p>
-        <p class="mt-7 text-sm text-neutral-600">John Carter · VP of Design at Converra</p>
+      <div class="flex flex-col justify-between gap-7 rounded-lg bg-neutral-100 p-6 md:min-h-102 lg:p-10">
+        <p class="max-w-[520px] font-heading text-heading font-semibold tracking-tightest text-neutral-800">Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.</p>
+        <p class="text-neutral-600">John Carter | VP of Design at Converra</p>
       </div>
     </div>
   </div>
 </section>
 
-{/* Social cards, shared with Contact V2 */}
-<section class="overflow-hidden px-6 py-24" aria-labelledby="home-v3-follow">
-  <div class="mx-auto grid max-w-site grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,1fr)] lg:gap-14">
-    <div>
-      <h2 id="home-v3-follow" class="mb-5 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-      <p class="mb-6 max-w-[310px] leading-copy text-neutral-600">
-        Lorem ipsum dolor sit amet consectetur adipiscing id viverra quis viverra tellus nunc at turpis amet nulla pellentesque pharetra.
-      </p>
-      <ButtonLink href="https://www.instagram.com/archipro" variant="brand" size="cta-sm">@archipro</ButtonLink>
-    </div>
-    <SocialSlider />
-  </div>
-</section>
+<SocialSlider />
 
-<section class="px-6 py-24">
+<section class="px-gutter py-section" aria-labelledby="home-v3-articles">
   <div class="mx-auto max-w-site">
-    <SectionHeader eyebrow="Blog" title="Read our latest articles" linkHref="/blog-pages/blog-v3" linkLabel="All articles" />
-    <PostsGrid limit={3} />
+    <SectionHeader id="home-v3-articles" title="Read our latest articles" intro={intro} />
+    <PostsGrid limit={2} />
+    <div class="mt-8 flex">
+      <ButtonLink href="/blog-pages/blog-v3" variant="ink-outline">Browse all articles</ButtonLink>
+    </div>
   </div>
 </section>

@@ -51,6 +51,40 @@
   --border: var(--neutral-300);
   --input: var(--neutral-300);
   --ring: var(--brand-primary);
+
+  /* Type scale and spacing: phone values, stepped up at md and lg below */
+  --type-display: 2rem;
+  --type-title: 1.875rem;
+  --type-subtitle: 1.625rem;
+  --type-heading: 1.5rem;
+  --type-label: 1.375rem;
+  --space-gutter: 1.25rem;
+  --space-section: 5rem;
+  --space-band: 21.25rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --type-display: 3rem;
+    --type-title: 2.25rem;
+    --type-subtitle: 1.875rem;
+    --type-heading: 1.75rem;
+    --type-label: 1.5rem;
+    --space-gutter: 1.5rem;
+    --space-section: 7.5rem;
+    --space-band: 32.1875rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --type-display: 3.75rem;
+    --type-title: 3rem;
+    --type-subtitle: 2.25rem;
+    --type-heading: 1.875rem;
+    --space-section: 10rem;
+    --space-band: 40.9375rem;
+  }
 }
 
 @theme inline {
@@ -106,14 +140,32 @@
   --radius-xl: var(--radius);
 
   /* Widths: page adds the 24px gutters to site */
-  --container-site: 76.75rem;
-  --container-page: 79.75rem;
+  --container-site: 73.75rem;
+  --container-page: 76.75rem;
   --container-intro: 45rem;
   --container-article: 39.125rem;
-  --container-copy: 26.625rem;
+  --container-copy: 29rem;
 
-  --leading-copy: 1.6;
-  --leading-heading: 1.1;
+  --leading-copy: 1.5;
+  --leading-heading: 1.25;
+
+  /* display: h1. title: h2. subtitle: lead cards. heading: cards. label: small cards */
+  --text-display: var(--type-display);
+  --text-display--line-height: 1.115;
+  --text-title: var(--type-title);
+  --text-title--line-height: 1.25;
+  --text-subtitle: var(--type-subtitle);
+  --text-subtitle--line-height: 1.25;
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: 1.25;
+  --text-label: var(--type-label);
+  --text-label--line-height: 1.25;
+
+  /* section: space above and below a section. band: height of a photo band */
+  --spacing-gutter: var(--space-gutter);
+  --spacing-section: var(--space-section);
+  --spacing-section-half: calc(var(--space-section) / 2);
+  --spacing-band: var(--space-band);
 
   /* Animations */
   --animate-marquee: marquee 35s linear infinite;

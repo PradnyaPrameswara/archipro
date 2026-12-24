@@ -2,10 +2,11 @@
 name: "John Carter"
 role: "CEO & Founder"
 bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+avatar: "/assets/img/john-carter-avatar.webp"
+order: 1
 photo: "/assets/img/john-carter-portrait-page.webp"
+cardPhoto: "/assets/img/john-carter-portrait-card.webp"
 ---
-
-# About me
 
 Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
 

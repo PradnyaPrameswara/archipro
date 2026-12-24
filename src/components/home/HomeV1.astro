@@ -8,12 +8,11 @@ import Marquee from "@/components/site/Marquee.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 import ServiceFeatureCard from "@/components/sections/ServiceFeatureCard.astro";
 import PortfolioTabs from "@/components/sections/PortfolioTabs.astro";
-import PostsGrid from "@/components/sections/PostsGrid.astro";
+import LeadPosts from "@/components/sections/LeadPosts.astro";
 import HomeV1Testimonials from "@/components/home/HomeV1Testimonials.astro";
 import ProcessCards from "@/components/sections/ProcessCards.astro";
 import Img from "@/components/site/Img.astro";
 import ButtonLink from "@/components/site/ButtonLink.astro";
-
 
 const heroImage = "/assets/img/designing-places.webp";
 
@@ -28,18 +27,18 @@ const partners = [
   { name: "Socium", file: "socium-logo-company.svg", width: 148 },
   { name: "Bridgr", file: "bridgr-logo-company.svg", width: 148 },
   { name: "Netspire", file: "netspire-logo-company.svg", width: 148 },
-]; 
+];
 
 const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
 {/* Hero: the house cut-out standing on a blueprint-blue field. */}
-<section class="relative isolate flex min-h-[600px] flex-col justify-between overflow-hidden bg-brand-primary pt-32 lg:pt-36" aria-labelledby="home-v1-title">
-  <div class="mx-auto grid w-full max-w-page items-end gap-8 px-6 lg:grid-cols-[minmax(0,1fr)_auto]">
-    <h1 id="home-v1-title" class="max-w-[14ch] text-[clamp(2.5rem,6.4vw,5.75rem)] leading-[0.98] font-medium tracking-tightest text-neutral-100">
+<section class="relative isolate overflow-hidden bg-brand-primary pt-24 md:pt-28 lg:pt-32" aria-labelledby="home-v1-title">
+  <div class="mx-auto max-w-page px-gutter">
+    <h1 id="home-v1-title" class="max-w-[24ch] text-display font-medium tracking-tightest text-neutral-100">
       Designing places that feel as good as they look
     </h1>
-    <div class="lg:pb-3">
+    <div class="mt-5">
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
     </div>
   </div>
@@ -49,80 +48,73 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
     width="1584"
     fetchpriority="high"
     loading="eager"
-    class="pointer-events-none mt-10 animate-rise h-[300px] w-full max-w-none object-cover object-left-bottom sm:h-auto lg:-mb-px"
+    class="pointer-events-none mt-8 h-[220px] w-full max-w-none animate-rise object-cover object-left-bottom sm:h-auto lg:-mb-px"
   />
 </section>
 
 {/* Partner logos */}
-<section class="overflow-hidden px-4 py-12 sm:px-6" aria-label="Our partners">
-  <div class="mx-auto max-w-site">
-    <Marquee copies={4}>
-      {partners.map((partner) => (
-        <Img
-          src={"/assets/brand/partners/" + partner.file}
-          alt={partner.name}
-          width={partner.width}
-          height="40"
-          loading="lazy"
-          class="h-10 w-auto max-w-none object-contain"
-        />
-      ))}
-    </Marquee>
-  </div>
+<section class="overflow-hidden py-10 md:py-15 lg:py-16" aria-label="Our partners">
+  <Marquee copies={4}>
+    {partners.map((partner) => (
+      <Img
+        src={"/assets/brand/partners/" + partner.file}
+        alt={partner.name}
+        width={partner.width}
+        height="40"
+        class="h-10 w-auto max-w-none object-contain"
+      />
+    ))}
+  </Marquee>
 </section>
 
-{/* Service cards: title first on mobile, first image left on desktop. */}
-<section class="px-6 py-20 lg:py-24">
-  <div class="mx-auto max-w-site">
-    <div class="grid gap-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,0.85fr)] lg:gap-14">
+{/* Service cards: title first on mobile, first card left on desktop. */}
+<section class="px-gutter pt-10 pb-section md:pt-15 lg:pt-24" aria-labelledby="home-v1-services-title">
+  <div class="mx-auto grid max-w-site gap-5 lg:grid-cols-2">
+    <div class="grid gap-7 lg:col-span-2 lg:grid-cols-[minmax(0,772fr)_minmax(0,294fr)] lg:justify-between lg:gap-x-28">
+      <div class="lg:order-2">
+        <h2 id="home-v1-services-title" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
+          From concept to completion
+        </h2>
+        <p class="mb-5 max-w-copy leading-copy text-neutral-600">{serviceDescription}</p>
+        <ButtonLink href="/service-pages/services" variant="ink-outline">Browse all services</ButtonLink>
+      </div>
       <ServiceFeatureCard
-        href="/service-pages/services"
         title="Exterior design"
         image="/assets/img/exterior-design-2.webp"
         alt="Outdoor seating and natural wood exterior design"
         description={serviceDescription}
-        class="order-2 lg:order-1"
-      />
-      <div class="order-1 flex flex-col justify-center lg:order-2">
-        <h2 class="mb-4 text-2xl leading-heading font-medium tracking-tightest text-neutral-800 sm:text-4xl lg:text-5xl">
-          From concept to completion
-        </h2>
-        <p class="mb-6 max-w-copy leading-copy text-neutral-600">
-          {serviceDescription}
-        </p>
-        <ButtonLink href="/service-pages/services">Browse all services</ButtonLink>
-      </div>
-    </div>
-    <div class="mt-6 grid items-start gap-6 sm:grid-cols-2">
-      <ServiceFeatureCard
-        href="/service-pages/services"
-        title="Decoration"
-        image="/assets/img/construction.webp"
-        alt="Decorative ceramic vases and candles"
-        description={serviceDescription}
-        fit="contain"
-        tall
-      />
-      <ServiceFeatureCard
-        href="/service-pages/services"
-        title="Construction"
-        image="/assets/img/decoration.webp"
-        alt="Contemporary residential architecture"
-        description={serviceDescription}
-        tall
+        class="h-93"
+        markClass="top-5 right-5 max-md:hidden lg:top-10 lg:right-10"
       />
     </div>
+    <ServiceFeatureCard
+      title="Decoration"
+      image="/assets/img/construction.webp"
+      alt="Decorative ceramic vases and candles"
+      description={serviceDescription}
+      class="h-110 md:h-95 lg:h-93"
+      textClass="ml-auto max-w-[78%] md:max-w-85 lg:max-w-64 xl:max-w-85"
+      markClass="top-5 left-5 lg:top-10 lg:left-10"
+    />
+    <ServiceFeatureCard
+      title="Construction"
+      image="/assets/img/decoration.webp"
+      alt="Contemporary residential architecture"
+      description={serviceDescription}
+      class="h-112 md:h-150 lg:h-116"
+      markClass="bottom-5 left-5 lg:bottom-10 lg:left-10"
+    />
   </div>
 </section>
 
 {/* Studio photograph behind the quote call to action */}
 <section class="relative isolate overflow-hidden bg-neutral-800">
   <Img src={studioImage} alt="" width="2800" height="1308" loading="lazy" data-motion="drift" class="absolute inset-0 h-full w-full object-cover" />
-  <div class="absolute inset-0 bg-gradient-to-r from-neutral-800/90 via-neutral-800/45 to-transparent" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto max-w-page px-6 py-24 sm:py-36 lg:py-48">
+  <div class="absolute inset-0 from-neutral-800/80 via-neutral-800/20 to-transparent max-md:bg-neutral-800/60 md:bg-gradient-to-r" aria-hidden="true"></div>
+  <div class="relative z-10 mx-auto flex min-h-band max-w-page items-center px-gutter py-10">
     <div class="max-w-[350px]">
-      <h2 class="mb-5 text-4xl leading-heading font-medium tracking-tightest text-neutral-100 sm:text-5xl">Inside the firm</h2>
-      <p class="mb-8 text-lg leading-copy text-neutral-200">
+      <h2 class="mb-3 text-title font-medium tracking-tightest text-neutral-100">Inside the firm</h2>
+      <p class="mb-5 leading-copy text-neutral-100">
         Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
       </p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
@@ -132,39 +124,27 @@ const serviceDescription = "Lorem ipsum dolor sit amet consectetur faucibus nunc
 
 <PortfolioTabs />
 
-{/* Home V1's photo-backed CTA, not the generic solid-color reusable band. */}
-<section class="relative isolate overflow-hidden bg-brand-secondary-200 px-6 pt-24 pb-0" aria-labelledby="home-v1-quote-title">
-  <div class="relative z-10 mx-auto max-w-site">
-    <div class="max-w-[580px] text-left">
-      <h2 id="home-v1-quote-title" class="mb-5 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Let’s work together. Get a quote today.</h2>
-      <p class="mb-7 max-w-copy leading-copy text-neutral-600">Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.</p>
-      <div>
-        <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
-      </div>
-    </div>
-    <Img
-      src="/assets/img/modern-lounge-setup.webp"
-      alt="Architectural lounge with contemporary furniture"
-      width="2160"
-      height="1005"
-      loading="lazy"
-      class="mx-auto mt-10 w-full object-contain object-bottom sm:-mt-24"
-    />
+{/* Quote call to action beside the armchair, whose floor runs the full width */}
+<section class="relative isolate overflow-hidden bg-brand-secondary-200 lg:min-h-[659px]" aria-labelledby="home-v1-quote-title">
+  <div class="mx-auto max-w-page px-gutter pt-10 lg:pt-20">
+    <h2 id="home-v1-quote-title" class="mb-3 max-w-[408px] text-title font-medium tracking-tightest text-neutral-800">Let’s work together. Get a quote today.</h2>
+    <p class="mb-5 max-w-copy leading-copy text-neutral-700 lg:max-w-80 xl:max-w-[380px]">{serviceDescription}</p>
+    <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
   </div>
+  <Img
+    src="/assets/img/modern-lounge-setup.webp"
+    alt="Architectural lounge with contemporary furniture"
+    width="2160"
+    class="-z-10 w-full max-lg:-mt-6 lg:absolute lg:inset-0 lg:h-full lg:object-cover lg:object-bottom"
+  />
 </section>
 
 <ProcessCards />
 <HomeV1Testimonials />
 
-{/* Latest articles */}
-<section class="px-6 py-24">
+<section class="px-gutter py-section" aria-labelledby="home-v1-articles">
   <div class="mx-auto max-w-site">
-    <SectionHeader
-      eyebrow="Blog"
-      title="Read our latest articles"
-      linkHref="/blog-pages/blog-v1"
-      linkLabel="All articles"
-    />
-    <PostsGrid limit={3} />
+    <SectionHeader id="home-v1-articles" title="Read our latest articles" intro={serviceDescription} />
+    <LeadPosts variant="list" />
   </div>
 </section>

@@ -9,6 +9,7 @@ gallery:
   - "/assets/img/cozy-modern-living-room.webp"
   - "/assets/img/house-architecture-design-v1-featured-image.webp"
   - "/assets/img/house-architecture-design-v2-featured-image.webp"
+order: 4
 category: "Interior design"
 location: "San Francisco, CA"
 completed: "Jul 2026"

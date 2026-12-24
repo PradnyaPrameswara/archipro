@@ -1,36 +1,19 @@
 ---
-/** PostsGrid: blog post card grid. */
-import { getCollection } from "astro:content";
+/** PostsGrid: large two-column post cards. */
 import PostCard from "@/components/site/cards/PostCard.astro";
+import { posts } from "@/lib/content";
 
 interface Props {
   limit?: number;
+  /** Category title; all posts when left out */
   category?: string;
 }
 
 const { limit, category } = Astro.props;
 
-const all = (await getCollection("posts")).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-
-const filtered = category ? all.filter((p) => p.data.category.toLowerCase() === category.toLowerCase()) : all;
-
-const posts = limit ? filtered.slice(0, limit) : filtered;
-
-const formatDate = (date: Date) =>
-  date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const shown = posts.filter((post) => !category || post.data.category === category).slice(0, limit);
 ---
 
-<div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-  {
-    posts.map((post) => (
-      <PostCard
-        href={`/blog-posts/${post.id}`}
-        title={post.data.title}
-        category={post.data.category}
-        date={formatDate(post.data.date)}
-        imageSrc={post.data.heroImage}
-        imageAlt={post.data.title}
-      />
-    ))
-  }
+<div class="grid gap-x-5 gap-y-10 md:grid-cols-2">
+  {shown.map((post) => <PostCard post={post} />)}
 </div>

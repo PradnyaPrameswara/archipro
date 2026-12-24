@@ -1,30 +1,24 @@
 ---
-/** TeamCard: photo with a hover zoom, name and role. */
+/** TeamCard: portrait with the name and role above the head. */
+import type { CollectionEntry } from "astro:content";
+import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
 
 interface Props {
-  href: string;
-  name: string;
-  role: string;
-  photoSrc: string;
-  class?: string;
+  member: CollectionEntry<"team">;
 }
 
-const { href, name, role, photoSrc, class: className } = Astro.props;
+const { member } = Astro.props;
+
+const { name, role, cardPhoto } = member.data;
 ---
 
-<div class:list={["group/card", className]}>
-  <a href={withBase(href)} class="block no-underline">
-    <div data-motion="reveal" class="mb-5 h-[380px] overflow-hidden rounded-lg max-lg:h-[300px]">
-      <Img
-        src={photoSrc}
-        alt={name}
-        loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
-      />
-    </div>
-    <h3 class="mb-1 text-2xl leading-tight font-medium tracking-tightest text-neutral-800">{name}</h3>
-    <p class="text-base text-neutral-600">{role}</p>
-  </a>
-</div>
+<a href={withBase("/team/" + member.id)} data-motion="reveal" class="group/card relative block aspect-[280/366] overflow-hidden rounded-lg bg-neutral-200 no-underline">
+  <Img src={cardPhoto} alt={"Portrait of " + name} class="absolute inset-0 h-full w-full origin-bottom object-cover transition-transform duration-500 group-hover/card:scale-105" />
+  <div class="relative p-5 lg:p-7">
+    <h2 class="text-xl leading-heading font-medium tracking-tightest text-neutral-800">{name}</h2>
+    <p class="text-neutral-800">{role}</p>
+  </div>
+  <span class="absolute right-5 bottom-5"><CircleButton label={"View profile: " + name} /></span>
+</a>

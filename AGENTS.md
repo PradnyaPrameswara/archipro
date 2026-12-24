@@ -68,17 +68,27 @@ drawing sheet and keep the site apart from the ProForma site
 headlines. Bands run the full width of the page. Change values in `global.css`,
 not in components.
 
+Layout follows the original reference design: 1180px content (`max-w-site`),
+`px-gutter`, `py-section` between sections and `min-h-band` for photo bands.
+Headings use the type tokens `text-display`, `text-title`, `text-subtitle`,
+`text-heading` and `text-label`; each steps down for tablet and phone by itself,
+so do not add breakpoint variants. Do not pass those tokens through `cn` next to
+a text colour, because it treats both as the same property. Colours, square
+corners, left-aligned headings and the typeface differ from the reference on
+purpose.
+
 ## Layout of `src`
 
 - `pages/`: routes. `pages/api/` holds the three server-rendered form endpoints.
 - `content/`: Markdown collections (services, portfolio, posts, categories, team), schemas in `content.config.ts`.
 - `components/home/`: home page compositions. `components/sections/`: sections shared by several pages.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
+- `lib/content.ts`: posts, projects and team in display order (`order` in the front matter).
 - `lib/navigation.ts`: menu links. `islands/DesktopNav` (Navigation Menu) and `islands/MobileNav` (Sheet) render them, and each hydrates only at its own widths.
 - `components/site/`: header, footer, buttons, links, image wrapper.
 - `server/`: request parsing and delivery for the form endpoints.
 - `hooks/use-form-submission.ts`: submission state for every form. `lib/image.ts`: responsive image attributes for `Img` and islands.
-- `layouts/Base.astro`: head, SEO metadata, header and footer.
+- `layouts/Base.astro`: head, SEO metadata, header and footer; `minimal` for landing pages.
 
 ## Commands
 

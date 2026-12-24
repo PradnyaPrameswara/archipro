@@ -1,48 +1,38 @@
 ---
+/** ServiceFeatureCard: a cut-out photograph standing on the card's base, text above it. */
+import CircleButton from "@/components/site/CircleButton.astro";
 import Img from "@/components/site/Img.astro";
 import { withBase } from "@/lib/url";
 
 interface Props {
-  href: string;
   title: string;
   image: string;
   alt: string;
   description: string;
-  tall?: boolean;
-  /** contain keeps a tall cut-out whole; cover fills the card width */
-  fit?: "contain" | "cover";
+  /** Height and placement of the card */
   class?: string;
+  /** Placement of the text, for photographs that fill the left side */
+  textClass?: string;
+  /** Placement of the + mark */
+  markClass?: string;
 }
 
-const { href, title, image, alt, description, tall = false, fit = "cover", class: className } = Astro.props;
+const { title, image, alt, description, class: className, textClass, markClass = "right-5 bottom-5 lg:right-7 lg:bottom-7" } = Astro.props;
 ---
 
 <a
   data-motion="reveal"
-  href={withBase(href)}
-  class:list={[
-    "group flex flex-col overflow-hidden bg-brand-secondary-200",
-    tall ? "h-[520px]" : "h-[440px]",
-    className,
-  ]}
+  href={withBase("/service-pages/services")}
+  class:list={["group/card relative block overflow-hidden rounded-lg bg-brand-secondary-200 no-underline", className]}
 >
-  <div class="max-w-[440px] p-6 sm:p-8">
-    <h3 class="mb-3 text-2xl font-medium tracking-tightest text-neutral-800">
-      {title}
-    </h3>
-    <p class="leading-copy text-neutral-600">
-      {description}
-    </p>
-  </div>
   <Img
     src={image}
     alt={alt}
-    width="1160"
-    height={tall ? 928 : 748}
-    loading="lazy"
-    class:list={[
-      "min-h-0 w-full flex-1 origin-bottom object-bottom transition-transform duration-500 group-hover:scale-[1.02]",
-      fit === "cover" ? "object-cover" : "object-contain",
-    ]}
+    class="absolute inset-x-0 bottom-0 h-auto w-full origin-bottom transition-transform duration-500 group-hover/card:scale-[1.02]"
   />
+  <div class:list={["relative max-w-96 p-6 lg:p-10", textClass]}>
+    <h3 class="mb-2 text-heading font-medium tracking-tightest text-neutral-800">{title}</h3>
+    <p class="leading-copy text-neutral-700">{description}</p>
+  </div>
+  <span class:list={["absolute", markClass]}><CircleButton label={"Browse services: " + title} /></span>
 </a>

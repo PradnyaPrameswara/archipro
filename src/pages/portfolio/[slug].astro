@@ -3,15 +3,17 @@
 import { getCollection } from "astro:content";
 import type { GetStaticPaths } from "astro";
 import Base from "@/layouts/Base.astro";
-import CircleButton from "@/components/site/CircleButton.astro";
+import ProjectRow from "@/components/sections/ProjectRow.astro";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import Img from "@/components/site/Img.astro";
+import { projects } from "@/lib/content";
 import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection("portfolio");
+  const entries = await getCollection("portfolio");
 
-  return projects.map((project) => ({
+  return entries.map((project) => ({
     params: { slug: project.id },
     props: { project },
   }));
@@ -28,37 +30,24 @@ const [aboutHtml = "", executionHtml = ""] = (project.rendered?.html ?? "")
 
 const proseClass = "[&_p]:mb-5 [&_p]:text-base [&_p]:leading-copy [&_p]:text-neutral-600";
 
-const projectOrder = [
-  "house-architecture-design-in-los-angeles-ca",
-  "house-architecture-design-in-los-angeles-ca-2",
-  "house-architecture-design-in-los-angeles-ca-3",
-  "interior-design-in-san-francisco-california",
-];
-
-const projects = await getCollection("portfolio");
-
-const related = projectOrder.flatMap((slug) => {
-  const entry = projects.find((item) => item.id === slug);
-
-  return entry && entry.id !== project.id ? [entry] : [];
-}).slice(0, 2);
+const related = projects.filter((item) => item.id !== project.id).slice(0, 2);
 
 const contentGallery = gallery.slice(1, 4);
 ---
 
 <Base title={title} description={description} ogImage={heroImage}>
-  <section class="px-6 pb-12 pt-24 sm:pt-24" aria-labelledby="portfolio-detail-title">
-    <div class="mx-auto max-w-[934px]">
-      <div class="mb-10 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,180px)]">
+  <section class="px-gutter pt-28 md:pt-40" aria-labelledby="portfolio-detail-title">
+    <div class="mx-auto max-w-[886px]">
+      <div class="mb-8 grid items-end gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,180px)]">
         <div class="min-w-0">
-          <h1 id="portfolio-detail-title" class="mb-5 text-[clamp(2.5rem,4.5vw,5rem)] font-medium leading-heading tracking-tightest text-neutral-800">
+          <h1 id="portfolio-detail-title" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
             {title}
           </h1>
           <p class="max-w-copy text-base leading-copy text-neutral-600">
             Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
           </p>
         </div>
-        <div class="space-y-1 text-sm text-neutral-600 md:text-right">
+        <div class="leading-7 text-neutral-600 md:text-right">
           <p>{category}</p>
           <p>{location}</p>
           <p>{completed}</p>
@@ -76,10 +65,10 @@ const contentGallery = gallery.slice(1, 4);
     </div>
   </section>
 
-  <section class="px-6 pb-8 pt-12 sm:pt-24" aria-labelledby="about-project">
-    <div class="mx-auto max-w-[934px]">
+  <section class="px-gutter pt-section-half lg:pt-30" aria-labelledby="about-project">
+    <div class="mx-auto max-w-[886px]">
       <div class="mx-auto max-w-article">
-        <h2 id="about-project" class="mb-6 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">
+        <h2 id="about-project" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
           About the project
         </h2>
         <div class={proseClass} set:html={aboutHtml} />
@@ -97,10 +86,10 @@ const contentGallery = gallery.slice(1, 4);
     </div>
   </section>
 
-  <section class="px-6 pb-20 pt-12 sm:pb-28" aria-labelledby="project-execution">
-    <div class="mx-auto max-w-[934px]">
+  <section class="px-gutter pt-section-half pb-section" aria-labelledby="project-execution">
+    <div class="mx-auto max-w-[886px]">
       <div class="mx-auto max-w-article">
-        <h2 id="project-execution" class="mb-6 text-3xl font-medium tracking-tightest text-neutral-800 sm:text-4xl">
+        <h2 id="project-execution" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">
           Project execution
         </h2>
         <div class={proseClass} set:html={executionHtml} />
@@ -122,33 +111,12 @@ const contentGallery = gallery.slice(1, 4);
     </div>
   </section>
 
-  <section class="px-6 pb-28" aria-labelledby="related-works-title">
+  <section class="px-gutter pb-section" aria-labelledby="related-works-title">
     <div class="mx-auto max-w-site">
-      <div class="mb-9 flex flex-wrap items-center justify-between gap-5">
-        <h2 id="related-works-title" class="text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Related articles</h2>
-        <ButtonLink href="/portfolio-pages/portfolio">Browse all projects</ButtonLink>
-      </div>
-      <div class="grid gap-8 md:grid-cols-2">
-        {related.map((entry) => (
-          <a href={withBase("/portfolio/" + entry.id)} class="group/card block min-w-0">
-            <div class="relative mb-5 aspect-[702/364] overflow-hidden rounded-lg bg-neutral-200">
-              <Img
-                src={entry.data.heroImage}
-                alt={entry.data.title}
-                width="702"
-                height="364"
-                loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-300 group-hover/card:scale-105"
-              />
-              <span class="absolute bottom-5 right-5">
-                <CircleButton label={"View project: " + entry.data.title} />
-              </span>
-            </div>
-            <h2 class="mb-2 text-2xl font-medium leading-tight tracking-tightest text-neutral-800">{entry.data.title}</h2>
-            <p class="text-sm text-neutral-600">{entry.data.category} · {entry.data.location}</p>
-          </a>
-        ))}
-      </div>
+      <SectionHeader id="related-works-title" title="Related articles">
+        <ButtonLink slot="aside" href="/portfolio-pages/portfolio" variant="ink-outline">Browse all projects</ButtonLink>
+      </SectionHeader>
+      {related.map((entry) => <ProjectRow project={entry} />)}
     </div>
   </section>
 </Base>

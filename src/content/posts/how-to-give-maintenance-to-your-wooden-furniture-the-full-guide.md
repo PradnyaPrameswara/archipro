@@ -4,6 +4,10 @@ excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nul
 date: "Dec 3, 2025"
 category: "Design"
 heroImage: "/assets/img/wood-furniture-care-guide-1-1.webp"
+wideImage: "/assets/img/wood-furniture-care-guide-3-2.webp"
+landscapeImage: "/assets/img/wood-furniture-care-guide-2-1.webp"
+author: lilly-woods
+order: 5
 ---
 
 ## Why regular wood maintenance matters

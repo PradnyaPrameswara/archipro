@@ -1,0 +1,25 @@
+---
+/** Blog category links. `current` is the category's id; without it, "All" is current. */
+import ButtonLink from "@/components/site/ButtonLink.astro";
+
+interface Props {
+  /** Blog page that "All" links to */
+  all?: string;
+  current?: string;
+}
+
+const { all = "/blog-pages/blog-v1", current } = Astro.props;
+
+const links = [
+  { href: all, label: "All", id: undefined },
+  { href: "/blog-categories/construction", label: "Construction", id: "construction" },
+  { href: "/blog-categories/design", label: "Design", id: "design" },
+  { href: "/blog-categories/remodeling", label: "Remodeling", id: "remodeling" },
+];
+---
+
+<nav aria-label="Article categories" class="flex flex-wrap items-center gap-2">
+  {links.map(({ href, label, id }) => (
+    <ButtonLink href={href} size="chip" variant={id === current ? "ink" : "secondary"} aria-current={id === current ? "page" : undefined}>{label}</ButtonLink>
+  ))}
+</nav>

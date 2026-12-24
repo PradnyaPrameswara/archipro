@@ -5,9 +5,9 @@ import ContactForm from "@/components/islands/ContactForm";
 import ContactOfficeTabs from "@/components/islands/ContactOfficeTabs";
 import { officeContacts } from "@/lib/offices";
 import FaqAccordion from "@/components/islands/FaqAccordion";
+import SectionHeader from "@/components/sections/SectionHeader.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import Img from "@/components/site/Img.astro";
-import Rule from "@/components/site/Rule.astro";
 
 const intro = "Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.";
 
@@ -25,30 +25,39 @@ const faqs = questions.map((question) => ({
   answer: "Lorem ipsum dolor sit amet consectetur sagittis facilisis neque lectus eget amet morbi tristique metus dolor nulla amet vulputate ullamcorper dui nibh odio.",
 }));
 
+const officeIntro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+
+// Three columns; small photographs hang off the large ones.
 const gallery = [
-  { name: "our-work-gallery-01.webp", label: "Architectural living room", style: "mt-20 w-full rounded-lg" },
-  { name: "our-work-gallery-02.webp", label: "Warm contemporary interior", style: "ml-auto w-[55%] rounded-lg" },
-  { name: "our-work-gallery-03.webp", label: "Sculptural armchair and table", style: "w-full rounded-lg" },
-  { name: "our-work-gallery-04.webp", label: "Dining room and furnishings", style: "mt-12 w-[65%] rounded-lg" },
-  { name: "our-work-gallery-05.webp", label: "Modern bedroom", style: "mt-20 w-full rounded-lg" },
-  { name: "our-work-gallery-06.webp", label: "Modern bathroom", style: "w-full rounded-lg" },
+  [
+    { name: "our-work-gallery-01.webp", label: "Architectural living room", width: 202, place: "w-full" },
+    { name: "our-work-gallery-02.webp", label: "Warm contemporary interior", width: 100, place: "ml-auto w-1/2" },
+  ],
+  [
+    { name: "our-work-gallery-03.webp", label: "Sculptural armchair and table", width: 424, place: "w-full" },
+    { name: "our-work-gallery-04.webp", label: "Dining room and furnishings", width: 100, place: "ml-auto w-1/4" },
+  ],
+  [
+    { name: "our-work-gallery-05.webp", label: "Modern bedroom", width: 303, place: "w-full" },
+    { name: "our-work-gallery-06.webp", label: "Modern bathroom", width: 202, place: "w-2/3" },
+  ],
 ];
 ---
 
 <Base title="Contact V3" description="Get in touch with the Archipro architecture studio.">
-  <section id="get-in-touch" class="px-6 pt-28 pb-24 sm:pt-36" aria-labelledby="contact-v3-title">
+  <section id="get-in-touch" class="px-gutter pt-26 pb-section md:pt-32" aria-labelledby="contact-v3-title">
     <div class="mx-auto grid max-w-site items-start gap-12 md:grid-cols-2 lg:gap-20">
       <div class="max-w-[555px]">
         <ContactForm client:interaction />
       </div>
       <div class="flex min-h-[470px] flex-col justify-between gap-10 md:min-h-[560px]">
         <div>
-          <h1 id="contact-v3-title" class="mb-5 text-[clamp(2.5rem,4.5vw,5.2rem)] font-medium leading-heading tracking-tightest text-neutral-800">Let’s work together</h1>
+          <h1 id="contact-v3-title" class="mb-3 text-display font-medium tracking-tightest text-neutral-800">Let’s work together</h1>
           <p class="max-w-[480px] text-base leading-copy text-neutral-600">{intro}</p>
         </div>
         <div class="rounded-lg bg-neutral-200 px-8 py-9 sm:p-10">
           <p class="mb-8 text-sm font-medium text-neutral-600">Sales & inquiries</p>
-          <h2 class="mb-3 text-2xl font-medium leading-heading tracking-tightest text-neutral-800">Reach out via email</h2>
+          <h2 class="mb-2 text-label font-medium tracking-tightest text-neutral-800">Reach out via email</h2>
           <p class="mb-4 max-w-[346px] text-base leading-normal text-neutral-600">
             Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed.
           </p>
@@ -60,63 +69,40 @@ const gallery = [
     </div>
   </section>
 
-  <section class="bg-brand-secondary-200 px-6 py-24" aria-labelledby="contact-v3-faq">
+  <section class="bg-brand-secondary-200 px-gutter py-15 lg:py-35" aria-labelledby="contact-v3-faq">
     <div class="mx-auto max-w-site">
-      <Rule class="mb-5 bg-neutral-800" />
-      <div class="mb-10 max-w-intro">
-        <h2 id="contact-v3-faq" class="mb-4 text-4xl font-medium leading-heading tracking-tightest text-neutral-800 sm:text-5xl">Frequently asked questions</h2>
-        <p class="max-w-[544px] text-base leading-copy text-neutral-600">
-          Lorem ipsum dolor sit amet consectetur nulla enim egestas quis nec mattis parturient sem posuere eget ut fringilla amet sit felis adipiscing et ut est.
-        </p>
-      </div>
-      <div class="grid gap-3 rounded-lg bg-neutral-100 p-3 md:grid-cols-2">
+      <SectionHeader
+        id="contact-v3-faq"
+        title="Frequently asked questions"
+        intro="Lorem ipsum dolor sit amet consectetur nulla enim egestas quis nec mattis parturient sem posuere eget ut fringilla amet sit felis adipiscing et ut est."
+      />
+      <div class="grid gap-1 md:grid-cols-2">
         <FaqAccordion client:visible items={faqs.slice(0, 3)} />
         <FaqAccordion client:visible items={faqs.slice(3)} />
       </div>
     </div>
   </section>
 
-  <section class="px-6 py-24" aria-labelledby="contact-v3-offices">
+  <section class="px-gutter py-section" aria-labelledby="contact-v3-offices">
     <div class="mx-auto max-w-site">
-      <div class="mb-10 flex flex-wrap items-center justify-between gap-6">
-        <div>
-          <h2 id="contact-v3-offices" class="mb-3 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Tour our office space</h2>
-          <p class="max-w-copy text-base leading-copy text-neutral-600">
-            Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
-          </p>
-        </div>
-        <SiteButton href="#get-in-touch" label="Get in touch" />
-      </div>
+      <SectionHeader id="contact-v3-offices" title="Tour our office space" intro={officeIntro}>
+        <SiteButton slot="aside" href="#get-in-touch" label="Get in touch" />
+      </SectionHeader>
       <ContactOfficeTabs client:visible offices={officeContacts} />
     </div>
   </section>
 
-  <section class="overflow-hidden px-6 py-24" aria-labelledby="contact-v3-gallery">
+  <section class="px-gutter pb-section" aria-labelledby="contact-v3-gallery">
     <div class="mx-auto max-w-site">
-      <Rule class="mb-5 bg-neutral-800" />
-      <div class="mb-12 max-w-intro">
-        <h2 id="contact-v3-gallery" class="mb-4 text-4xl font-medium tracking-tightest text-neutral-800 sm:text-5xl">Follow our work</h2>
-        <p class="mb-6 text-base leading-copy text-neutral-600">
-          Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
-        </p>
-        <SiteButton href="mailto:careers@archipro.com" label="@archipro" />
-      </div>
-      <div class="mx-auto grid max-w-[968px] grid-cols-3 items-center gap-3 sm:gap-5">
-        <div class="grid gap-4">
-          {gallery.slice(0, 2).map((item) => (
-            <Img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
-          ))}
-        </div>
-        <div class="grid gap-4">
-          {gallery.slice(2, 4).map((item) => (
-            <Img src={"/assets/img/" + item.name} alt={item.label} width="860" height="860" loading="lazy" class={item.style} />
-          ))}
-        </div>
-        <div class="grid gap-4">
-          {gallery.slice(4).map((item) => (
-            <Img src={"/assets/img/" + item.name} alt={item.label} width="404" height="404" loading="lazy" class={item.style} />
-          ))}
-        </div>
+      <SectionHeader id="contact-v3-gallery" title="Follow our work" intro={officeIntro}>
+        <SiteButton href="https://www.instagram.com/archipro" label="@archipro" />
+      </SectionHeader>
+      <div class="mx-auto grid max-w-[968px] grid-cols-[202fr_424fr_303fr] items-center gap-3 sm:gap-5">
+        {gallery.map((column) => (
+          <div class="grid gap-3 sm:gap-5">
+            {column.map((photo) => <Img src={"/assets/img/" + photo.name} alt={photo.label} width={photo.width} class:list={["rounded-lg", photo.place]} />)}
+          </div>
+        ))}
       </div>
     </div>
   </section>
