@@ -25,7 +25,7 @@ const dark = variant === "light";
 ---
 
 <div class:list={["mb-12", className]}>
-  <Rule class={dark ? "bg-neutral-100" : undefined} />
+  <Rule class={dark ? "bg-neutral-100" : "bg-neutral-800"} />
   <div class="flex flex-wrap items-end justify-between gap-6 pt-5">
     <div class="max-w-[760px]">
       {eyebrow && <p class:list={["mb-3 text-base font-medium", dark ? "text-neutral-400" : "text-brand-primary"]}>{eyebrow}</p>}

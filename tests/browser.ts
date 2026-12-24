@@ -8,17 +8,21 @@ try {
 
   await page.goto("http://127.0.0.1:4321/home-pages/home-v1", { waitUntil: "networkidle" });
 
-  const hydrated = (name: string) =>
-    page.waitForFunction((part) => {
+  // The menus and the islands near the top hydrate at the first input.
+  const touchPage = () => page.mouse.wheel(0, 1);
+
+  const hydrated = async (name: string) => {
+    await touchPage();
+    await page.waitForFunction((part) => {
       const island = document.querySelector('astro-island[component-url*="' + part + '"]');
 
       return island && !island.hasAttribute("ssr");
     }, name, { timeout: 15000 });
+  };
 
   const hasFocus = (locator: Locator) => locator.evaluate((element) => element.contains(document.activeElement));
 
-  await hydrated("MobileNav");
-
+  // Pressed before hydration, the menu button still opens the menu.
   const mobileToggle = page.getByRole("button", { name: "Open menu" });
 
   const sheet = page.getByRole("dialog", { name: "Menu" });
@@ -117,11 +121,12 @@ try {
     const tablist = page.getByRole("tablist", { name: list });
 
     await tablist.scrollIntoViewIfNeeded();
+    await touchPage();
     await page.waitForFunction((name) => {
       const island = document.querySelector('[role="tablist"][aria-label="' + name + '"]')?.closest("astro-island");
 
       return island && !island.hasAttribute("ssr");
-    }, list, { timeout: 15000 });
+    }, list, { timeout: 5000 }).catch(() => { throw new Error(path + ": \"" + list + "\" did not hydrate"); });
 
     for (const { index, act } of [
       { index: clicked, act: () => tablist.getByRole("tab").nth(clicked).click() },

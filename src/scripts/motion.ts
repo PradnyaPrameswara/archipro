@@ -1,12 +1,11 @@
 /**
- * Page motion, loaded once from Base.astro. Every animation lives in one
+ * Page motion, loaded by load-motion.ts. Every animation lives in one
  * gsap.matchMedia() so turning on reduced motion reverts it. Content is only
  * hidden here, never in CSS, so pages stay readable without JavaScript.
  *
  * Markup hooks:
  *   data-motion="rule"    hairline drawn from the left
  *   data-motion="reveal"  image or card uncovered from the bottom edge
- *   data-motion="rise"    hero photograph settling onto its base line
  *   data-motion="drift"   photograph drifting slower than its band
  * Never put a hook inside a React island: hydration must see its own markup.
  */
@@ -23,8 +22,6 @@ const start = "top 88%";
 const isBelowFold = (element: Element) => element.getBoundingClientRect().top > window.innerHeight;
 
 gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-  gsap.from('[data-motion="rise"]', { yPercent: 7, duration: 1.1, ease: "power3.out" });
-
   gsap.utils.toArray<HTMLElement>('[data-motion="drift"]').forEach((image) => {
     gsap.fromTo(
       image,

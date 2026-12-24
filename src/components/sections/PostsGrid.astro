@@ -28,7 +28,7 @@ const formatDate = (date: Date) =>
         title={post.data.title}
         category={post.data.category}
         date={formatDate(post.data.date)}
-        imageSrc={post.data.heroImage || undefined}
+        imageSrc={post.data.heroImage}
         imageAlt={post.data.title}
       />
     ))
