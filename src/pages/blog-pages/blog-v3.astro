@@ -5,13 +5,13 @@ import SubscribeForm from "@/components/islands/SubscribeForm";
 import { Badge } from "@/components/ui/badge";
 import Img from "@/components/site/Img.astro";
 import CategoryNav from "@/components/sections/CategoryNav.astro";
-import { featuredPosts, formatDate } from "@/lib/content";
+import { posts, formatDate } from "@/lib/content";
 import { withBase } from "@/lib/url";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
 ---
 
-<Base title="Blog V3" description="Articles and news about architecture, design, and remodeling by Archipro.">
+<Base title="Latest articles" description="The newest articles from the Archipro studio on home design, remodeling and construction.">
   <section class="relative isolate overflow-hidden bg-brand-secondary-300 px-gutter pt-26 pb-10 md:pt-32 lg:min-h-[660px]" aria-labelledby="blog-v3-title">
     <Img
       src="/assets/img/our-blog.webp"
@@ -26,7 +26,7 @@ import ButtonLink from "@/components/site/ButtonLink.astro";
       <div class="w-full max-w-[520px] bg-background p-6 sm:p-10">
         <h1 id="blog-v3-title" class="mb-3 text-display font-medium tracking-tightest text-neutral-800">Our blog</h1>
         <p class="mb-5 max-w-[460px] leading-copy text-neutral-600">
-          Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
+          Ideas and practical advice on architecture, interiors and building work from our studio.
         </p>
         <div class="max-w-[480px]">
           <SubscribeForm client:interaction variant="newsletter" />
@@ -42,7 +42,7 @@ import ButtonLink from "@/components/site/ButtonLink.astro";
         <CategoryNav all="/blog-pages/blog-v3" />
       </div>
       <div class="divide-y divide-neutral-300">
-        {featuredPosts.map((post) => (
+        {posts.map((post) => (
           <a href={withBase("/blog-posts/" + post.id)} class="group grid items-center gap-5 py-6 sm:grid-cols-[minmax(0,420px)_minmax(0,496px)] sm:justify-between">
             <div>
               <h3 class="mb-2 text-heading font-medium tracking-tightest text-neutral-800 group-hover:text-brand-primary">

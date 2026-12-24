@@ -1,7 +1,7 @@
 ---
 title: "Front door design ideas: 6 great concepts for your home"
-excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum justo et aliquam purus dictum."
-date: "Dec 3, 2025"
+excerpt: "Your front door is the first thing guests see and the last thing you touch when you leave. We look at six concepts, from solid timber to a glazed entrance, and at the practical details that make a door feel good for many years."
+date: "Sep 24, 2025"
 category: "Construction"
 heroImage: "/assets/img/6-front-door-design-ideas-1-1.webp"
 wideImage: "/assets/img/6-front-door-design-ideas-3-2.webp"
@@ -10,46 +10,44 @@ author: sophie-moore
 order: 6
 ---
 
-## Why regular wood maintenance matters
+## A door sets the tone
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+A front door has to be secure, keep out the weather and still feel like a welcome. The six concepts below solve that in different ways. Think about your facade first, then about how much light and privacy the hall needs.
 
-### Understanding the type of wood you're working with
+### 1. Solid timber with vertical boards
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+Vertical boards make a door look taller and suit modern and older houses alike. Oak and larch turn silver outdoors unless you oil them, so decide early which look you prefer.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+### 2. A bold painted door
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Color is the least expensive change on this list. Deep green, navy and clay red work with most brick and render. Paint the frame in the same tone for a calmer result.
 
-![Round wooden dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
+### 3. Glazed side panels
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et magna.
+If the hall is dark, keep the door solid and add a narrow window next to it. Textured glass lets in the light and blurs the view from the street.
 
-#### Essential tools and products for wood care
+![Round timber dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum lacus.
+### 4. The extra-wide pivot door
 
-> "Sed id mi eget urna facilisis pharetra. Nunc viverra est at magna maximus consectetur. Sed nec maximus augue. Aliquam commodo sem eu nisl efficitur venenatis. Proin eu suscipit lorem. Nam vitae aliquet augue. Morbi rutrum ultrices lorem molestie suscipit. Sed mattis luctus odio eu porta."
+A pivot door turns on a point set in from the edge, which allows a much wider panel. It needs a strong floor and careful sealing, so plan it together with the threshold.
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum.
+### 5. A door hidden in the facade
 
-##### How to clean wooden furniture properly
+Continue the wall cladding across the door and only the handle gives it away. Good lighting and a clear path help visitors find the entrance.
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet tempor vulputate tristique. Venenatis neque odio a nulla iaculis euismod etiam.
+### 6. The split door
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+The upper half opens while the lower half stays closed. It is friendly, practical with children or pets, and at home in a cottage or a garden room.
 
-##### Protecting wood from moisture and sunlight
+> "Spend a little more on the handle. It is the first handshake your house offers."
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet.
+## Details that make the difference
 
-###### How to treat scratches, stains, and surface damage
+- A roof or canopy that keeps rain off the threshold
+- A level entrance without a step, for prams and wheelchairs
+- Warm light beside the door, at face height
+- A bench or shelf for bags, inside or out
+- A lock and hinges rated for exterior use
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac.
+Measure the opening in three places before you order, and allow time for delivery. A well-fitted simple door will always feel better than an expensive one that sticks.

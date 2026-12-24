@@ -1,23 +1,24 @@
 ---
-title: "Decoring"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 5
+title: "Decoration"
+excerpt: "Finishing touches that bring a room together: textiles, lamps, ceramics and art chosen for the way you live."
+image: "/assets/img/inside-the-firm.webp"
+icon: "/assets/img/design-icon.svg"
+order: 14
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Decoration is the layer you touch every day. We work with what you already own, remove what gets in the way and add a small number of pieces that make the room feel complete.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+A visit and a short conversation are enough to begin. We prepare a palette and a list of pieces with prices, so you can buy everything at once or one step at a time.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Color and material palette for each room
+- Curtains, rugs, cushions and bed linen
+- Lamps placed for reading, cooking and relaxing
+- Art, ceramics and plants, arranged on site
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+We prefer natural materials that look better with use. Linen, wool, clay and oak age well, are easy to repair and sit comfortably next to older furniture.
 
-![](/assets/img/exterior-design.webp)
+![Bedroom with layered linen, cushions and a warm lamp](/assets/img/cozy-modern-bedroom.webp)

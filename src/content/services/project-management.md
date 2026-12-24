@@ -1,23 +1,24 @@
 ---
-title: "Project Management"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 11
+title: "Project management"
+excerpt: "One point of contact for schedule, budget and trades, so you always know what happens next on site."
+image: "/assets/img/ottawa-ca-thumbnail.webp"
+icon: "/assets/img/project-icon.svg"
+order: 7
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Building projects involve many people and even more decisions. We keep them in the right order. You get a realistic schedule, a budget that is updated as things change and one person to call when you have a question.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We join at any stage, though earlier is better. Regular site visits and short written updates keep everyone working from the same information.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Schedule with decisions marked in advance
+- Cost tracking against the agreed budget
+- Coordination of builders, engineers and suppliers
+- Quality checks, handover list and follow-up
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Problems happen on every site. Our job is to spot them early, set out the options with their cost and time, and help you choose. You will hear about an issue from us first.
 
-![](/assets/img/exterior-design.webp)
+![Desk with a laptop in a bright studio](/assets/img/ottawa.webp)

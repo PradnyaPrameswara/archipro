@@ -7,18 +7,18 @@ import type { ResponsiveImage } from "@/lib/image";
 interface Project {
   value: string;
   title: string;
+  description: string;
   photo: ResponsiveImage;
   thumbnail: ResponsiveImage;
 }
 
 interface ProjectTabsProps {
   projects: Project[];
-  description: string;
   /** Link rendered by Astro, shown next to the thumbnails */
   children?: ReactNode;
 }
 
-export default function ProjectTabs({ projects, description, children }: ProjectTabsProps) {
+export default function ProjectTabs({ projects, children }: ProjectTabsProps) {
   const [selected, setSelected] = useState<string | null>(projects[0]?.value ?? null);
 
   return (
@@ -34,7 +34,7 @@ export default function ProjectTabs({ projects, description, children }: Project
             <span className="block font-heading text-subtitle font-semibold tracking-tightest text-neutral-500 group-data-[selected]:text-neutral-800">{project.title}</span>
             <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 group-data-[selected]:grid-rows-[1fr]">
               <span className="overflow-hidden">
-                <span className="mt-2 block max-w-copy text-base leading-copy font-normal text-neutral-600">{description}</span>
+                <span className="mt-2 block max-w-copy text-base leading-copy font-normal text-neutral-600">{project.description}</span>
                 <span aria-hidden="true" className="mt-3 flex size-12 items-center justify-center rounded-lg bg-brand-secondary-200 text-2xl leading-none text-neutral-800">+</span>
               </span>
             </span>

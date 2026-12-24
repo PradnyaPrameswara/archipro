@@ -1,19 +1,19 @@
 ---
 name: "Patrick Meyer"
 role: "Architectural Intern"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Patrick supports the design team with models, site surveys and drawings while finishing an architecture degree."
 order: 7
 photo: "/assets/img/patrick-meyer-portrait-page.webp"
 cardPhoto: "/assets/img/patrick-meyer-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I am learning how a studio works by taking part in real projects. One day I am measuring an old house, and the next I am building a model of what it could become.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I support several teams, which means I see projects at every stage. I enjoy physical models most, since they start better conversations than a screen. Each month I pick one finished building and draw how it was put together.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Site surveys and measured drawings
+- Physical and digital models
+- Presentation boards and diagrams
+- Material library and samples

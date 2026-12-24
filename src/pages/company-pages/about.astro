@@ -1,5 +1,6 @@
 ---
 /** About page: hero, values, studio photograph and office location tabs. */
+import { getCollection } from "astro:content";
 import Base from "@/layouts/Base.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 import FaqBand from "@/components/sections/FaqBand.astro";
@@ -11,59 +12,34 @@ import Rule from "@/components/site/Rule.astro";
 import OfficeLocations from "@/components/islands/OfficeLocations";
 import Lightbox from "@/components/islands/Lightbox";
 import Img from "@/components/site/Img.astro";
+import { team } from "@/lib/content";
 import { officeLocations } from "@/lib/offices";
+import { faqs, offices } from "@/lib/studio";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 
-const summary =
-  "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+const services = await getCollection("services");
 
 const values = [
-  { title: "Passion", icon: "heart-icon.svg" },
-  { title: "Comfort", icon: "couch-icon.svg" },
-  { title: "Client first", icon: "user-icon.svg" },
-  { title: "Innovation", icon: "lightbulb-icon.svg" },
-  { title: "Sustainability", icon: "plant-icon.svg" },
-  { title: "Safety", icon: "check-icon.svg" },
+  { title: "Passion", icon: "heart-icon.svg", copy: "We care about the details nobody asks for." },
+  { title: "Comfort", icon: "couch-icon.svg", copy: "Every room has to feel good to be in." },
+  { title: "Client first", icon: "user-icon.svg", copy: "Your routines shape the plan, not our habits." },
+  { title: "Innovation", icon: "lightbulb-icon.svg", copy: "New tools, used where they help the project." },
+  { title: "Sustainability", icon: "plant-icon.svg", copy: "We keep, repair and reuse before we build new." },
+  { title: "Safety", icon: "check-icon.svg", copy: "Careful planning protects everyone on site." },
 ];
 
 const stats = [
-  { value: "340+", label: "Built & designed projects" },
-  { value: "65+", label: "Architects & designers" },
-  { value: "80+", label: "Clients across sectors" },
-  { value: "12+", label: "Industry awards" },
+  { value: services.length, label: "Services in one studio" },
+  { value: offices.length, label: "Offices to visit" },
+  { value: team.length, label: "People on the team" },
+  { value: 3, label: "Stages in every project" },
 ];
 
 const inlinePhoto = "mx-2 inline-block h-11 w-18 rounded-lg object-cover align-middle lg:h-15 lg:w-24";
 
-const faqs = [
-  {
-    question: "Do you offer virtual meetings or consultations?",
-    answer: "Contact our team to arrange a consultation and discuss your project requirements.",
-  },
-  {
-    question: "What types of architecture projects do you specialize in?",
-    answer: "Our services span residential, commercial, renovation and interior design projects.",
-  },
-  {
-    question: "What information should I include in my initial inquiry?",
-    answer: "Share your project location, goals, timeline, scope and any references you already have.",
-  },
-  {
-    question: "Do you work on projects outside your city or region?",
-    answer: "Contact our team to discuss project locations and the support we can provide.",
-  },
-  {
-    question: "Who should I contact for press or collaboration inquiries?",
-    answer: "Use our contact page to reach the team about media or collaboration requests.",
-  },
-  {
-    question: "Where are your offices located?",
-    answer: "Explore our office locations in the section above or contact us for current details.",
-  },
-];
 ---
 
-<Base title="About" description="About Archipro — an architecture firm designing places that feel as good as they look.">
+<Base title="About" description="Meet Archipro, an architecture studio designing places that feel as good as they look: our values, team and offices.">
   <section class="px-gutter pt-26 pb-section-half md:pt-32" aria-labelledby="about-title">
     <div class="mx-auto max-w-site">
       <div class="mb-8 grid items-start gap-4 md:grid-cols-[minmax(0,420px)_minmax(0,424px)] md:justify-between lg:mb-10">
@@ -71,7 +47,7 @@ const faqs = [
           About our architecture firm
         </h1>
         <div class="flex flex-col items-start gap-5">
-          <p class="max-w-[424px] leading-copy text-neutral-600">{summary}</p>
+          <p class="max-w-[424px] leading-copy text-neutral-600">We are architects, designers and builders who believe that a good place makes ordinary days better.</p>
           <ButtonLink href="/portfolio-pages/portfolio" variant="ink-outline">Browse portfolio</ButtonLink>
         </div>
       </div>
@@ -79,7 +55,7 @@ const faqs = [
       <div class="relative">
         <Img
           src="/assets/img/scenic-mountain-terrace.webp"
-          alt="Scenic mountain terrace designed by Archipro"
+          alt="Terrace with a long timber table and a view of the mountains"
           width="1180"
           fetchpriority="high"
           loading="eager"
@@ -95,7 +71,7 @@ const faqs = [
                 </span>
               </span>
               <span class="flex flex-col justify-between gap-2 py-1 sm:py-4">
-                <span class="text-sm leading-[1.3] text-neutral-600 sm:text-base">At Archipro, we don’t just design buildings—we bring spaces to life with care, creativity, and purpose.</span>
+                <span class="text-sm leading-[1.3] text-neutral-600 sm:text-base">At Archipro, we design buildings and bring spaces to life with care, creativity and purpose.</span>
                 <span class="font-medium text-neutral-800 group-hover/video:text-brand-primary">Watch video</span>
               </span>
             </span>
@@ -135,7 +111,7 @@ const faqs = [
       <SectionHeader
         id="about-values"
         title="What guides every step we take"
-        intro="Lorem ipsum dolor sit amet consectetur risus at a diam sed id dui lectus nullam platea mi non mattis elit tincidunt condimentum eget id in auctor aliquet orci."
+        intro="Six principles help us choose between good options. We come back to them in every design review, on every site visit and in every conversation with a client."
       />
       <div class="grid gap-1.5 md:grid-cols-2">
         {[
@@ -150,9 +126,7 @@ const faqs = [
                 </div>
                 <div>
                   <h3 class="text-xl leading-heading font-medium tracking-tightest text-neutral-800">{value.title}</h3>
-                  <p class="leading-copy text-neutral-600">
-                    Lorem ipsum dolor sit amet consectetur eualiquam.
-                  </p>
+                  <p class="leading-copy text-neutral-600">{value.copy}</p>
                 </div>
               </div>
             ))}
@@ -176,7 +150,7 @@ const faqs = [
     <div class="relative z-10 mx-auto flex min-h-band max-w-page items-center px-gutter py-10">
       <div class="max-w-[338px]">
         <h2 id="about-studio" class="mb-3 text-title font-medium tracking-tightest text-neutral-100">Inside the firm</h2>
-        <p class="mb-5 leading-copy text-neutral-100">{summary}</p>
+        <p class="mb-5 leading-copy text-neutral-100">Our architects, interior designers and site managers share one table. You meet the people who draw your project and the ones who get it built.</p>
         <SiteButton href="/contact-pages/contact-v1" label="Get in touch" variant="light" />
       </div>
     </div>
@@ -184,7 +158,7 @@ const faqs = [
 
   <section class="px-gutter pt-section pb-section-half" aria-labelledby="about-team">
     <div class="mx-auto max-w-site">
-      <SectionHeader id="about-team" title="Our creative minds" intro={summary} split />
+      <SectionHeader id="about-team" title="Our creative minds" intro="Architects, designers and organizers who stay with your project from the first call to the handover." split />
       <TeamGrid limit={4} />
       <div class="mt-8 flex">
         <ButtonLink href="/company-pages/team" variant="ink-outline">Browse all team members</ButtonLink>
@@ -194,11 +168,11 @@ const faqs = [
 
   <section class="px-gutter pt-section-half pb-section" aria-labelledby="about-offices">
     <div class="mx-auto max-w-site">
-      <SectionHeader id="about-offices" title="Tour our office space" intro={summary} />
-      <OfficeLocations client:visible offices={officeLocations} description={summary} />
+      <SectionHeader id="about-offices" title="Tour our office space" intro="Visit us to see material samples, models and drawings, or just to talk your idea through over coffee." />
+      <OfficeLocations client:visible offices={officeLocations} />
     </div>
   </section>
 
-  <FaqBand intro={summary} items={faqs} />
-  <WorkGallery intro={summary} />
+  <FaqBand intro="Short answers to the questions we hear most often. If yours is missing, send us a message." items={faqs} />
+  <WorkGallery />
 </Base>

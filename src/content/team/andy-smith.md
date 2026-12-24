@@ -1,20 +1,20 @@
 ---
 name: "Andy Smith"
 role: "Project Architect"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Andy takes designs from drawing to building site, solving details with the trades before they turn into delays."
 avatar: "/assets/img/andy-smith-avatar.webp"
 order: 5
 photo: "/assets/img/andy-smith-portrait-page.webp"
 cardPhoto: "/assets/img/andy-smith-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I am the person who makes sure the drawing works on site. I enjoy solving details with builders, and I would rather answer ten questions early than one late.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I prepare construction drawings, compare offers and visit our sites every week. Renovations are my specialty, since no wall is ever quite where the plan says. In my free time I fix up my own house, usually more slowly than planned.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Construction drawings and specifications
+- Site visits and quality checks
+- Renovation surveys and condition reports
+- Schedules and coordination of trades

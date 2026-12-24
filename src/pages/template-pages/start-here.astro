@@ -8,7 +8,7 @@ const topics = [
     id: "running",
     heading: "Running the site",
     items: [
-      { title: "Local development", body: "From the app folder, install dependencies once, then start the development server.", code: "npm ci\nnpm run dev" },
+      { title: "Local development", body: "From the root of the repository, install dependencies once, then start the development server.", code: "npm ci\nnpm run dev" },
       { title: "Checks before shipping", body: "Type-check, lint, build and scan the output. Continuous integration runs the same commands.", code: "npm run typecheck\nnpm run lint\nnpm run build\nnpm run check:site -- --require-build" },
     ],
   },
@@ -25,6 +25,7 @@ const topics = [
     heading: "Editing content",
     items: [
       { title: "Services, projects, posts and team", body: "Each entry is a Markdown file. Add a file and its page is created at build time.", code: "src/content/services\nsrc/content/portfolio\nsrc/content/posts\nsrc/content/team" },
+      { title: "Contact details and social links", body: "Email addresses, phone number, offices, social profiles and common questions are kept in one file. The current values are examples.", code: "src/lib/studio.ts" },
       { title: "Images", body: "Save photographs as WebP. Add a second file ending in -960.webp to give phones a smaller download.", code: "public/assets/img" },
     ],
   },
@@ -32,7 +33,7 @@ const topics = [
     id: "forms",
     heading: "Forms",
     items: [
-      { title: "Delivery", body: "Contact, quote and newsletter forms post to a webhook you configure on the server. Until it is set, the forms report that delivery is unavailable.", code: "FORM_WEBHOOK_URL\nFORM_WEBHOOK_TOKEN" },
+      { title: "Delivery", body: "Contact, quote and newsletter forms post to a webhook you configure on the server. On a static host such as GitHub Pages, set PUBLIC_FORMS_DISABLED to true and the forms say that nothing is sent.", code: "FORM_WEBHOOK_URL\nFORM_WEBHOOK_TOKEN\nPUBLIC_FORMS_DISABLED" },
     ],
   },
 ];

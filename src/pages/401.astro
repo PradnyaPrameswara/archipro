@@ -4,15 +4,15 @@ import Base from "@/layouts/Base.astro";
 import SiteButton from "@/components/site/SiteButton.astro";
 ---
 
-<Base minimal title="Unauthorized" description="You are not authorized to view this page.">
+<Base minimal title="Private page" description="This page is private and needs permission to view.">
   <section class="flex min-h-[640px] items-center px-gutter py-15">
     <div class="mx-auto max-w-site text-center">
       <p class="mb-4 text-sm font-medium tracking-wide text-brand-primary uppercase">401</p>
       <h1 class="text-display font-medium tracking-tightest text-neutral-800">
-        Password protected
+        This page is private
       </h1>
       <p class="mx-auto mt-3 max-w-copy leading-copy text-neutral-600">
-        You are not authorized to view this page.
+        You need permission to open it. If you are working with us on a project, ask your contact for access.
       </p>
       <div class="mt-5 flex justify-center">
         <SiteButton href="/" label="Back to home" />

@@ -7,7 +7,7 @@ import LeadPosts from "@/components/sections/LeadPosts.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 import Rule from "@/components/site/Rule.astro";
 import PostCard from "@/components/site/cards/PostCard.astro";
-import { featuredPosts } from "@/lib/content";
+import { posts } from "@/lib/content";
 
 interface Props {
   variant: "v1" | "v2";
@@ -24,7 +24,7 @@ const compact = variant === "v1";
       <SectionHeader
         page
         title="Our blog"
-        intro="Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+        intro="Ideas and practical advice on architecture, interiors and building work from our studio."
       >
         <div class="w-[402px] max-w-full">
           <SubscribeForm client:interaction variant="newsletter" />
@@ -49,7 +49,7 @@ const compact = variant === "v1";
       <CategoryNav all={"/blog-pages/blog-" + variant} />
     </div>
     <div class:list={["grid gap-x-5 gap-y-10 md:grid-cols-2", compact && "lg:grid-cols-3"]}>
-      {featuredPosts.map((post) => <PostCard post={post} compact={compact} />)}
+      {posts.map((post) => <PostCard post={post} compact={compact} />)}
     </div>
   </div>
 </section>

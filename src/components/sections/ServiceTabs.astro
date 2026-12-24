@@ -6,28 +6,27 @@ import ServiceTabs from "@/components/islands/ServiceTabs";
 import { responsiveImage } from "@/lib/image";
 
 const offers = [
-  { title: "Exterior design", image: "exterior-design-service-tab.webp" },
-  { title: "Decoration", image: "decoration-service-tab.webp" },
-  { title: "Construction", image: "construction-service-tab.webp" },
-  { title: "Interior design", image: "interior-design-service-tab.webp" },
+  { title: "Exterior design", image: "exterior-design-service-tab.webp", description: "Terraces, facades and gardens that extend your living space and hold up in every season." },
+  { title: "Decoration", image: "decoration-service-tab.webp", description: "Textiles, lamps and ceramics chosen to bring a room together." },
+  { title: "Construction", image: "construction-service-tab.webp", description: "Clear drawings, a realistic schedule and regular site visits until the work is done." },
+  { title: "Interior design", image: "interior-design-service-tab.webp", description: "Layout, light, storage and materials planned together from the start." },
 ];
 
 const services = await Promise.all(
-  offers.map(async ({ title, image }) => ({
+  offers.map(async ({ title, image, description }) => ({
     value: image.replace("-service-tab.webp", ""),
     title,
+    description,
     photo: await responsiveImage("/assets/img/" + image, 1160),
   })),
 );
-
-const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
 <section class="px-gutter pt-section pb-section-half" aria-labelledby="home-v3-services-title">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v3-services-title" title="From concept to completion" intro={intro}>
+    <SectionHeader id="home-v3-services-title" title="From concept to completion" intro="One team takes care of design, drawings and building work, from the first sketch to the day you move in.">
       <ButtonLink href="/service-pages/services" variant="ink-outline">Browse all services</ButtonLink>
     </SectionHeader>
-    <ServiceTabs client:interaction services={services} description={intro} />
+    <ServiceTabs client:interaction services={services} />
   </div>
 </section>

@@ -1,23 +1,24 @@
 ---
 title: "Painting"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 10
+excerpt: "Lasting color and clean edges, with the right preparation, paint and finish for every surface."
+image: "/assets/img/easy-diy-home-improvements-3-2.webp"
+icon: "/assets/img/roller-paint-brush-icon.svg"
+order: 15
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Paint is the quickest way to change a room, and preparation decides how long it lasts. We repair and sand the surfaces, choose a finish that suits the use of the room and protect everything that stays in place.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We test colors on the wall in large samples, next to your floor and furniture. Once you have lived with them for a few days, choosing is easy.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Color advice with large painted samples
+- Filling, sanding and priming
+- Low-odor paints for bedrooms and living rooms
+- Durable finishes for kitchens, halls and trim
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+We work room by room, so you can keep using the rest of the house. At the end you receive a list of the colors and finishes we used, which makes later touch-ups simple.
 
-![](/assets/img/exterior-design.webp)
+![Sunlit room with warm painted walls and a round stool](/assets/img/minimal-living-room.webp)

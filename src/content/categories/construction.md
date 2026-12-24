@@ -1,6 +1,4 @@
 ---
 title: "Construction"
-description: "Lorem ipsum dolor sit amet consectetur viverra bibendum eu nisl nunc eget augue proin a convallis consectetur."
+description: "Practical guides to building work, from planning a small repair to choosing doors, materials and trades."
 ---
-
-

@@ -25,16 +25,16 @@ export const pageGroups: NavGroup[] = [
       { href: "/home-pages/home-v3", label: "Home V3" },
       { href: "/company-pages/about", label: "About" },
       { href: "/company-pages/team", label: "Team" },
-      { href: "/team/john-carter", label: "Team member" },
+      { href: "/team/john-carter", label: "Meet the founder" },
     ],
   },
   {
     heading: "Services & portfolio",
     links: [
       { href: "/service-pages/services", label: "Services" },
-      { href: "/services/exterior-design", label: "Service single" },
+      { href: "/services/exterior-design", label: "Exterior design" },
       { href: "/portfolio-pages/portfolio", label: "Portfolio" },
-      { href: "/portfolio/house-architecture-design-in-los-angeles-ca", label: "Portfolio single" },
+      { href: "/portfolio/house-architecture-design-in-los-angeles-ca", label: "Canyon house" },
     ],
   },
   {
@@ -43,7 +43,7 @@ export const pageGroups: NavGroup[] = [
       { href: "/blog-pages/blog-v1", label: "Blog V1" },
       { href: "/blog-pages/blog-v2", label: "Blog V2" },
       { href: "/blog-pages/blog-v3", label: "Blog V3" },
-      { href: "/blog-posts/how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", label: "Blog post" },
+      { href: "/blog-posts/how-to-give-maintenance-to-your-wooden-furniture-the-full-guide", label: "Wood care guide" },
     ],
   },
   {

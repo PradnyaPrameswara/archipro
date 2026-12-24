@@ -1,10 +1,11 @@
 ---
 /**
  * HomeV3: photographic hero with email capture, service tabs, project slider,
- * process tabs, quote call to action, testimonials, social cards, latest
+ * process tabs, quote call to action, testimonials, detail photographs, latest
  * articles.
  */
-import SocialSlider from "@/components/sections/SocialSlider.astro";
+import { getCollection } from "astro:content";
+import DetailSlider from "@/components/sections/DetailSlider.astro";
 import SubscribeForm from "@/components/islands/SubscribeForm";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 import ServiceTabs from "@/components/sections/ServiceTabs.astro";
@@ -16,11 +17,10 @@ import Slider from "@/components/site/Slider.astro";
 import Img from "@/components/site/Img.astro";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 import { projects } from "@/lib/content";
+import { offices } from "@/lib/studio";
 import { withBase } from "@/lib/url";
 
-const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
-
-const statement = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla.";
+const services = await getCollection("services");
 ---
 
 {/* Hero: photographic card with a responsive email form */}
@@ -52,8 +52,8 @@ const statement = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitass
 {/* Four-project portfolio slider; the buttons sit under the text from md up */}
 <section class="px-gutter pt-section-half" aria-labelledby="office-projects-heading">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="office-projects-heading" title="Tour our office space" intro={intro}>
-      <SiteButton slot="aside" href="/contact-pages/contact-v1" label="Get in touch" />
+    <SectionHeader id="office-projects-heading" title="Explore our projects" intro="Four recent projects, from a family house in the hills to a compact city apartment.">
+      <SiteButton slot="aside" href="/portfolio-pages/portfolio" label="Browse portfolio" />
     </SectionHeader>
     <Slider label="Browse featured architecture and interior projects" controls="md:absolute md:bottom-0 md:left-[70%]">
       {projects.map(({ id, data }) => (
@@ -80,7 +80,7 @@ const statement = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitass
   <div class="mx-auto w-full max-w-page px-gutter pt-10 lg:pt-20">
     <div class="lg:ml-auto lg:max-w-[400px]">
       <h2 id="home-v3-inquiry" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Let’s work together. Get a quote today.</h2>
-      <p class="mb-5 max-w-[392px] leading-copy text-neutral-700">Lorem ipsum dolor sit amet consectetur sit ultrices rhoncus mi commodo dis nullam feugiat nibh mi duis suspendisse.</p>
+      <p class="mb-5 max-w-[392px] leading-copy text-neutral-700">Tell us about your site, your plans and your budget. We will come back with first thoughts and a clear next step.</p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>
   </div>
@@ -90,42 +90,42 @@ const statement = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitass
 {/* Trust collage: image testimonial, two statistics and a quote card */}
 <section class="px-gutter py-section" aria-labelledby="home-v3-trust">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v3-trust" title="Trusted by 10k+ happy clients worldwide" intro={intro} />
+    <SectionHeader id="home-v3-trust" title="What it is like to work with us" intro="Good projects depend on trust. Here is what clients tell us, and what one studio can take care of." />
     <div class="grid gap-5 md:grid-cols-[minmax(0,712fr)_minmax(0,446fr)]">
       <a href={withBase("/contact-pages/contact-v1")} class="group/card relative min-h-96 overflow-hidden rounded-lg bg-neutral-800 p-6 no-underline md:min-h-102 lg:p-10">
         <Img src="/assets/img/neutral-toned-room.webp" alt="Neutral-toned contemporary interior" width="1424" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-[1.02]" />
         <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-neutral-800/85 via-neutral-800/30 to-transparent"></span>
         <div class="relative">
           <h3 class="mb-2 max-w-[512px] text-subtitle font-medium tracking-tightest text-neutral-100">From concept to build, every step was smooth and thoughtful.</h3>
-          <p class="font-medium text-neutral-100">John Carter | VP of Design at Converra</p>
+          <p class="font-medium text-neutral-100">Homeowner, Los Angeles, CA</p>
         </div>
         <span class="absolute right-5 bottom-5 lg:right-7 lg:bottom-7"><CircleButton label="Contact us" /></span>
       </a>
       <div class="flex flex-col justify-end rounded-lg bg-neutral-800 p-6 text-neutral-100 md:min-h-102 lg:p-10">
-        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">80+</p>
-        <p class="mt-1 mb-2 font-heading text-label font-semibold">Clients across sectors</p>
-        <p class="max-w-80 leading-copy text-neutral-200">{statement}</p>
+        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">{services.length}</p>
+        <p class="mt-1 mb-2 font-heading text-label font-semibold">Services in one studio</p>
+        <p class="max-w-80 leading-copy text-neutral-200">From feasibility studies to the last coat of paint, with one team responsible throughout.</p>
       </div>
     </div>
     <div class="mt-5 grid gap-5 md:grid-cols-[minmax(0,446fr)_minmax(0,714fr)]">
       <div class="flex flex-col justify-end rounded-lg bg-brand-primary p-6 text-neutral-100 md:min-h-102 lg:p-10">
-        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">340+</p>
-        <p class="mt-1 mb-2 font-heading text-label font-semibold">Clients across sectors</p>
-        <p class="max-w-80 leading-copy">{statement}</p>
+        <p class="font-heading text-display font-semibold tracking-tightest lg:text-7xl">{offices.length}</p>
+        <p class="mt-1 mb-2 font-heading text-label font-semibold">Studios to visit</p>
+        <p class="max-w-80 leading-copy">Meet us in New York, Ottawa, Amsterdam or London, or start with a video call.</p>
       </div>
       <div class="flex flex-col justify-between gap-7 rounded-lg bg-neutral-100 p-6 md:min-h-102 lg:p-10">
-        <p class="max-w-[520px] font-heading text-heading font-semibold tracking-tightest text-neutral-800">Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.</p>
-        <p class="text-neutral-600">John Carter | VP of Design at Converra</p>
+        <p class="max-w-[520px] font-heading text-heading font-semibold tracking-tightest text-neutral-800">They asked better questions than we did. The apartment feels twice as large, and everything finally has its place.</p>
+        <p class="text-neutral-600">Homeowner, San Francisco, CA</p>
       </div>
     </div>
   </div>
 </section>
 
-<SocialSlider />
+<DetailSlider />
 
 <section class="px-gutter py-section" aria-labelledby="home-v3-articles">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v3-articles" title="Read our latest articles" intro={intro} />
+    <SectionHeader id="home-v3-articles" title="Read our latest articles" intro="Practical advice on color, floors, furniture and building work from the people in our studio." />
     <PostsGrid limit={2} />
     <div class="mt-8 flex">
       <ButtonLink href="/blog-pages/blog-v3" variant="ink-outline">Browse all articles</ButtonLink>

@@ -5,8 +5,10 @@ blog, team and contact pages.
 
 **Live preview:** https://pradnyaprameswara.github.io/archipro/
 
-The copy, contact details and photographs are placeholders. Open launch items
-are tracked in [issue #50](https://github.com/PradnyaPrameswara/archipro/issues/50).
+Archipro is an example studio: its team, projects, client quotes and contact
+details are fictional, and the photographs need a licence before commercial use.
+Edit contact details and social links in `src/lib/studio.ts`. The remaining
+steps are in [docs/release-readiness.md](docs/release-readiness.md).
 
 ## Stack
 
@@ -36,7 +38,7 @@ npm run dev
 | `node dist/server/entry.mjs` | Serve the production build, form endpoints included |
 | `npm run lint` | oxlint with the vendored anti-slop rules |
 | `npm run typecheck` | Strict type-check of `.astro`, `.ts` and `.tsx` files |
-| `npm run check:site -- --require-build` | Broken links, unused assets, legacy code |
+| `npm run check:site -- --require-build` | Broken links, unused assets, filler copy, legacy code |
 | `npm run test:forms` | Form endpoint contract |
 | `npm run test:browser` | Menus, tabs and accordion against a server on port 4321 |
 

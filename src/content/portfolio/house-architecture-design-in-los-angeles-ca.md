@@ -1,14 +1,14 @@
 ---
-title: "House architecture design in Los Angeles, CA"
-description: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum."
+title: "Canyon house in Los Angeles, CA"
+description: "A single-story family house wrapped around its kitchen. Timber walls, a curved oak island and glass from floor to ceiling keep daily life close to the trees, and one long roof shades the rooms through the summer."
 heroImage: "/assets/img/house-architecture-design-v1-featured-image.webp"
 gallery:
-  - "/assets/img/house-architecture-design-v1-featured-image.webp"
-  - "/assets/img/modern-bedroom-with-large-window.webp"
-  - "/assets/img/modern-bathroom-with-freestanding-tub.webp"
-  - "/assets/img/cozy-modern-living-room.webp"
-  - "/assets/img/house-architecture-design-v2-featured-image.webp"
-  - "/assets/img/house-architecture-design-v3-featured-image.webp"
+  - src: "/assets/img/modern-bedroom-with-large-window.webp"
+    alt: "Bedroom with timber walls and a corner window facing the trees"
+  - src: "/assets/img/modern-bathroom-with-freestanding-tub.webp"
+    alt: "Bathroom with a freestanding tub beside a tall window"
+  - src: "/assets/img/cozy-modern-living-room.webp"
+    alt: "Living room with low sofas and a timber wall"
 order: 1
 category: "Architecture"
 location: "Los Angeles, CA"
@@ -17,10 +17,10 @@ completed: "Oct 2026"
 
 ## About the project
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+The owners wanted one place where cooking, homework and long dinners could happen at the same time. We put the kitchen at the center of the plan and let every other room open from it. The curved island gives children a seat on one side and leaves a clear working edge on the other.
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+The slope set the rest of the layout. Bedrooms sit on the quiet side, facing the trees, while the living spaces follow the sun from breakfast to evening. A deep roof overhang keeps out the high summer light and lets in the low winter sun.
 
 ## Project execution
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+We tested the plan with a full-size outline on the ground before finalizing the drawings, which moved the island by half a meter and saved a structural column. The timber lining was cut off site and numbered, so the joinery went in quickly and the lines run straight from wall to ceiling. Concrete floors, oak and linen are the only main finishes.

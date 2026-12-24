@@ -4,43 +4,11 @@ import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import FaqGroups from "@/components/islands/FaqGroups";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
-import SocialSlider from "@/components/sections/SocialSlider.astro";
-import SocialIcon from "@/components/site/SocialIcon.astro";
+import DetailSlider from "@/components/sections/DetailSlider.astro";
+import SocialLinks from "@/components/site/SocialLinks.astro";
 import Img from "@/components/site/Img.astro";
+import { offices, studio } from "@/lib/studio";
 import { withBase } from "@/lib/url";
-
-const officeIntro =
-  "Lorem ipsum dolor sit amet consectetur ultricies enim sagittis aenean malesuada nunc molestie nam a tortor sed morbi facilisi ante tincidunt scelerisque nunc imperdiet nec convallis porttitor enim accumsan lacus.";
-
-const offices = [
-  {
-    city: "Ottawa,CA",
-    email: "ottawa@archipro.com",
-    flag: "canada-flag.webp",
-  },
-  {
-    city: "New York, NY",
-    email: "newyork@archipro.com",
-    flag: "eeuu-flag.webp",
-  },
-  {
-    city: "London, UK",
-    email: "london@archipro.com",
-    flag: "england-flag.webp",
-  },
-  {
-    city: "Amsterdam, NL",
-    email: "amsterdam@archipro.com",
-    flag: "netherlands-flag.webp",
-  },
-];
-
-const socialLinks: { name: "facebook" | "instagram" | "linkedin" | "pinterest"; href: string }[] = [
-  { name: "facebook", href: "https://www.facebook.com/" },
-  { name: "instagram", href: "https://instagram.com/" },
-  { name: "linkedin", href: "https://linkedin.com/" },
-  { name: "pinterest", href: "https://www.pinterest.com/" },
-];
 
 const faqGroups = [
   {
@@ -49,11 +17,11 @@ const faqGroups = [
     items: [
       {
         question: "What are your business hours?",
-        answer: "Please contact the team for current working hours and office availability.",
+        answer: "Our studios are open on weekdays during local office hours. Messages sent at the weekend are answered at the start of the week.",
       },
       {
         question: "Can I visit your office in person? Do I need an appointment?",
-        answer: "Get in touch to arrange an office visit before arriving.",
+        answer: "You are welcome to visit. Please book a time first, so the right person is there to show you around.",
       },
     ],
   },
@@ -63,11 +31,11 @@ const faqGroups = [
     items: [
       {
         question: "Can we schedule a virtual consultation?",
-        answer: "Contact us to discuss the available consultation options.",
+        answer: "Yes. A video call is the easiest way to start, and you can share photos or plans on screen.",
       },
       {
         question: "What should I prepare for an introductory meeting?",
-        answer: "Share your project scope, goals and any design references.",
+        answer: "Bring photos, any existing plans, a rough budget and a list of what you would like to change. Pictures of places you like help too.",
       },
     ],
   },
@@ -77,18 +45,18 @@ const faqGroups = [
     items: [
       {
         question: "Do you work on projects outside your city?",
-        answer: "Contact the team to discuss coverage for your project location.",
+        answer: "Yes. We travel for the key stages and work with a local team for permits and construction.",
       },
       {
         question: "How do we get started?",
-        answer: "Send us your project details through the form above.",
+        answer: "Send us a message with the form above. We will arrange a call, visit the site and then send you a written proposal.",
       },
     ],
   },
 ];
 ---
 
-<Base title="Contact V2" description="Get in touch with Archipro offices around the world.">
+<Base title="Our offices" description="Contact the Archipro studios in New York, Ottawa, Amsterdam and London, or send us a message.">
   <section class="relative isolate overflow-hidden bg-brand-secondary-200 px-gutter pt-26 pb-15 md:pt-36 lg:pb-36" aria-labelledby="contact-v2-title">
     <Img
       src="/assets/img/world-map.webp"
@@ -103,14 +71,14 @@ const faqGroups = [
         Our offices around the world
       </h1>
       <p class="mx-auto mt-3 max-w-[700px] leading-copy text-neutral-600">
-        {officeIntro}
+        Four studios share one way of working. Write to the office closest to your project, and we will bring in the right people from the others whenever you need them.
       </p>
       <div class="mx-auto mt-9 grid max-w-[958px] gap-3 text-left sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
         {offices.map((office) => (
           <div class="flex min-w-0 flex-col gap-5 rounded-lg bg-neutral-100 px-6 py-6">
             <div>
-              <Img src={"/assets/img/" + office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
-              <h2 class="text-xl font-medium tracking-tightest text-neutral-800">{office.city}</h2>
+              <Img src={office.flag} alt="" width="24" height="24" loading="lazy" class="mb-2 size-6 object-contain" />
+              <h2 class="text-xl font-medium tracking-tightest text-neutral-800">{office.name}</h2>
             </div>
             <div>
               <p class="text-sm leading-normal text-neutral-600">Email address</p>
@@ -142,50 +110,42 @@ const faqGroups = [
           ))}
         </div>
         <p class="mb-7 max-w-[450px] font-heading text-label font-semibold tracking-tightest text-neutral-800">
-          "We work from different parts of the world, but we're always connected and ready to help you whenever you need it."
+          “We work from four cities, but you will always have one person who knows your project and answers your questions.”
         </p>
         <div class="mb-6 grid gap-2">
-          <a href="mailto:info@archipro.com" class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
+          <a href={"mailto:" + studio.email} class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
             <Img src="/assets/img/envelope-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 bg-brand-primary object-contain p-1.5" />
             <span>
               <span class="block text-sm text-neutral-600">Send us an email</span>
-              <span class="block break-all text-lg font-medium">info@archipro.com</span>
+              <span class="block break-all text-lg font-medium">{studio.email}</span>
             </span>
           </a>
-          <a href="tel:(456)789-123" class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
+          <a href={studio.phoneHref} class="flex items-center gap-4 rounded-lg bg-brand-secondary-200 p-5 text-neutral-800 no-underline transition-colors hover:bg-neutral-200">
             <Img src="/assets/img/phone-icon.svg" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 bg-brand-primary object-contain p-1.5" />
             <span>
               <span class="block text-sm text-neutral-600">Give us a call</span>
-              <span class="block text-lg font-medium">(456) 789 - 123</span>
+              <span class="block text-lg font-medium">{studio.phone}</span>
             </span>
           </a>
         </div>
-        <div class="flex items-center gap-3">
-          {socialLinks.map((social) => (
-            <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={`Archipro on ${social.name}`} class="flex size-10 items-center justify-center rounded-lg border border-neutral-300 text-neutral-800 transition-colors hover:border-brand-primary hover:text-brand-primary">
-              <SocialIcon name={social.name} />
-            </a>
-          ))}
-        </div>
+        <SocialLinks class="gap-3" linkClass="border border-neutral-300 text-neutral-800 hover:border-brand-primary hover:text-brand-primary" />
       </div>
       <div>
         <h2 id="contact-v2-form" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">Send us a message</h2>
-        <p class="mb-8 max-w-[432px] text-base leading-copy text-neutral-600">
-          Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.
-        </p>
+        <p class="mb-8 max-w-[432px] text-base leading-copy text-neutral-600">Share the location, your goals and your timeline. A few lines are enough to start the conversation.</p>
         <ContactForm client:interaction variant="v2" />
       </div>
     </div>
   </section>
 
-  <SocialSlider />
+  <DetailSlider />
 
   <section class="px-gutter py-section" aria-labelledby="contact-v2-faq">
     <div class="mx-auto max-w-3xl">
       <SectionHeader
         id="contact-v2-faq"
-        title="Got questions? We've got you"
-        intro="Lorem ipsum dolor sit amet consectetur cras suspendisse velit urna nibh tristique morbi adipiscing interdum mi ut blandit sit ullamcorper leo ut lacinia viverra habitasse eget."
+        title="Good to know before we talk"
+        intro="How to reach us, what to prepare for a first meeting and what happens after you decide to work with us."
       />
       <FaqGroups client:visible groups={faqGroups} />
     </div>

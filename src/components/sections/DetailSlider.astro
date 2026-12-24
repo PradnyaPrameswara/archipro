@@ -1,0 +1,42 @@
+---
+/** "A closer look" band with three detail photographs, on Contact V2 and Home V3. */
+import SiteButton from "@/components/site/SiteButton.astro";
+import Slider from "@/components/site/Slider.astro";
+import Img from "@/components/site/Img.astro";
+import { withBase } from "@/lib/url";
+
+const details = [
+  { image: "/assets/img/work-thumbnail-v1.webp", label: "Living room", alt: "Round stool and low timber tables in soft morning light" },
+  { image: "/assets/img/work-thumbnail-v2.webp", label: "Bedroom", alt: "Bed with natural linen beside a woven pendant lamp" },
+  { image: "/assets/img/work-thumbnail-v3.webp", label: "Bathroom", alt: "Freestanding tub under a lit wall niche" },
+];
+---
+
+<section class="overflow-hidden bg-brand-secondary-200 px-gutter py-section-half lg:py-35" aria-labelledby="follow-our-work">
+  <Slider label="Details from Archipro projects" class="mx-auto max-w-site">
+    <Fragment slot="intro">
+      <h2 id="follow-our-work" class="mb-3 text-title font-medium tracking-tightest text-neutral-800">A closer look</h2>
+      <p class="mb-5 max-w-80 leading-copy text-neutral-600">
+        Honest materials, soft light and corners you want to sit in. These are the details we care about in every room.
+      </p>
+      <SiteButton href="/portfolio-pages/portfolio" label="Browse portfolio" />
+    </Fragment>
+    {details.map(({ image, label, alt }) => (
+      <a
+        href={withBase("/portfolio-pages/portfolio")}
+        class="group relative block h-[470px] w-[min(82vw,354px)] shrink-0 snap-start overflow-hidden rounded-lg bg-neutral-800 text-neutral-100 no-underline"
+      >
+        <Img
+          src={image}
+          alt={alt}
+          width="708"
+          height="940"
+          loading="lazy"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+        <span aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-neutral-800/80"></span>
+        <span class="absolute bottom-7 left-7 font-heading text-label font-semibold">{label}</span>
+      </a>
+    ))}
+  </Slider>
+</section>

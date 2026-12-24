@@ -13,6 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import FormMessage from "@/components/islands/FormMessage";
 import { useFormSubmission } from "@/hooks/use-form-submission";
 
 const services = [
@@ -45,7 +46,7 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
   if (status === "success") {
     return (
       <div className="rounded-lg bg-neutral-200 p-8 text-center" role="status">
-        <p className="text-lg font-medium text-neutral-800">Your message was accepted for processing.</p>
+        <p className="text-lg font-medium text-neutral-800">Thank you. We have your message and will get back to you.</p>
       </div>
     );
   }
@@ -59,33 +60,33 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
       {variant === "v2" ? (
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="Full-Name">Full name</Label>
-          <Input id="Full-Name" name="Full Name" required maxLength={256} placeholder="ex. Full Name" className={fieldClass} />
+          <Input id="Full-Name" name="Full Name" required maxLength={256} autoComplete="name" placeholder="Your full name" className={fieldClass} />
         </div>
       ) : (
         <>
           <div className="space-y-2">
             <Label htmlFor="First-Name">First name</Label>
-            <Input id="First-Name" name="First Name" required maxLength={256} placeholder="ex. First Name" className={fieldClass} />
+            <Input id="First-Name" name="First Name" required maxLength={256} autoComplete="given-name" placeholder="Your first name" className={fieldClass} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="Last-Name">Last name</Label>
-            <Input id="Last-Name" name="Last Name" required maxLength={256} placeholder="ex. Last Name" className={fieldClass} />
+            <Input id="Last-Name" name="Last Name" required maxLength={256} autoComplete="family-name" placeholder="Your last name" className={fieldClass} />
           </div>
         </>
       )}
       <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="Contact-Email">Email address</Label>
-        <Input id="Contact-Email" name="Email" type="email" required maxLength={256} placeholder="example@youremail.com" className={fieldClass} />
+        <Input id="Contact-Email" name="Email" type="email" required maxLength={256} autoComplete="email" placeholder="you@example.com" className={fieldClass} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="Phone">Phone number</Label>
-        <Input id="Phone" name="Phone" type="tel" maxLength={256} placeholder="(123) 456 - 7890" className={fieldClass} />
+        <Input id="Phone" name="Phone" type="tel" maxLength={256} autoComplete="tel" placeholder="(212) 555-0100" className={fieldClass} />
       </div>
       <div className="space-y-2">
         <Label htmlFor="Service">Service</Label>
         <Select name="Service">
           <SelectTrigger id="Service" className="w-full data-[size=default]:h-12 rounded-lg border-neutral-300 bg-neutral-100 px-5 text-base">
-            <SelectValue placeholder="ex. General construction" />
+            <SelectValue placeholder="Select one" />
           </SelectTrigger>
           <SelectContent>
             {services.map((s) => (
@@ -96,17 +97,13 @@ export default function ContactForm({ variant = "v1" }: { variant?: "v1" | "v2" 
       </div>
       <div className="space-y-2 sm:col-span-2">
         <Label htmlFor="Message">Message</Label>
-        <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project..." className="min-h-32 w-full rounded-lg border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
+        <Textarea id="Message" name="Message" required maxLength={5000} placeholder="Tell us about your project, the location and your timeline" className="min-h-32 w-full rounded-lg border border-neutral-300 bg-neutral-100 px-5 py-4 text-base text-neutral-800 placeholder:text-neutral-500 focus:border-brand-primary focus:outline-none" />
       </div>
       <div className="sm:col-span-2">
         <Button type="submit" variant="brand" size="cta" disabled={status === "submitting"}>
-          {status === "submitting" ? "Please wait..." : "Send message"}
+          {status === "submitting" ? "Please wait…" : "Send message"}
         </Button>
-        {status === "error" && (
-          <p className="mt-3 text-sm text-system-red" role="alert">
-            Your message could not be sent. Please try again later.
-          </p>
-        )}
+        <FormMessage notice status={status} error="Your message could not be sent. Please try again later." />
       </div>
     </form>
   );

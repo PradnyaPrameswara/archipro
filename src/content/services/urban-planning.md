@@ -1,23 +1,24 @@
 ---
 title: "Urban planning"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 14
+excerpt: "Streets, courtyards and neighborhoods arranged for people first, with buildings that belong together."
+image: "/assets/img/scenic-mountain-terrace.webp"
+icon: "/assets/img/urban-planning-icon.svg"
+order: 3
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+A place is more than the buildings in it. We look at how people arrive, meet and rest, then arrange buildings, paths and green areas so that everyday routes are short, safe and pleasant.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We work with landowners, communities and developers on sites of different sizes. Clear drawings and open workshops help everyone discuss the same plan.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Site analysis covering access, sun and drainage
+- Layout options with building heights and uses
+- Streets, courtyards, planting and play areas
+- Design guidelines for later phases
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+Plans take years to complete, so they need to stay flexible. We fix the things that matter most, such as routes and green space, and leave room for the buildings to respond to future needs.
 
-![](/assets/img/exterior-design.webp)
+![Shared timber terrace with a long table and a view of the coast](/assets/img/exterior-design.webp)

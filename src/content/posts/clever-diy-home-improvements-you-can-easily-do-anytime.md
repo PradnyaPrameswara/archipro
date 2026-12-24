@@ -1,7 +1,7 @@
 ---
 title: "Clever DIY home improvements you can easily do anytime"
-excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum justo et aliquam purus dictum."
-date: "Dec 3, 2025"
+excerpt: "You do not need a full renovation to enjoy your home more. These small jobs take an afternoon or a weekend, need only basic tools and fix the things that bother you every day. We also explain when it is wiser to call a professional."
+date: "Nov 5, 2025"
 category: "Construction"
 heroImage: "/assets/img/easy-diy-home-improvements-1-1.webp"
 wideImage: "/assets/img/easy-diy-home-improvements-3-2.webp"
@@ -10,46 +10,36 @@ author: andy-smith
 order: 3
 ---
 
-## Why regular wood maintenance matters
+## Fix what you touch every day
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+The best small projects are the ones you notice without looking. Start with handles, hinges and drawers, because you use them many times a day.
 
-### Understanding the type of wood you're working with
+- **Tighten and oil hinges.** A drop of oil and a screwdriver silence most doors.
+- **Replace cabinet handles.** Measure the distance between the screw holes first, so the new ones fit without drilling.
+- **Add soft-close pads.** They cost little and make a kitchen feel calmer.
+- **Refresh the sealant.** New silicone around a sink or tub looks clean and keeps water out of the wall.
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+### Improve the light
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+Swap harsh bulbs for warm ones, then add a lamp in the darkest corner. A mirror opposite a window sends daylight deeper into the room. Plug-in wall lamps give you the look of a wired fitting without opening the wall.
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+![Round timber dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
 
-![Round wooden dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
+## One weekend, one room
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et magna.
+Choose a single room and finish it before you start another. A coat of paint is still the change with the biggest effect for the money. Wash and sand the wall, fill the holes, and let each layer dry fully.
 
-#### Essential tools and products for wood care
+Shelves come next. Use fixings made for your type of wall and check the weight they can carry. Place the lowest shelf high enough to keep the surface below it useful.
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum lacus.
+> "Do the preparation twice as carefully as you think you need to. The painting is the easy part."
 
-> "Sed id mi eget urna facilisis pharetra. Nunc viverra est at magna maximus consectetur. Sed nec maximus augue. Aliquam commodo sem eu nisl efficitur venenatis. Proin eu suscipit lorem. Nam vitae aliquet augue. Morbi rutrum ultrices lorem molestie suscipit. Sed mattis luctus odio eu porta."
+## Save energy while you are at it
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum.
+- Fit draft strips to windows and exterior doors.
+- Close the gap under a door with a brush seal.
+- Bleed radiators before the cold season.
+- Hang lined curtains in rooms that lose heat at night.
 
-##### How to clean wooden furniture properly
+## Know when to stop
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet tempor vulputate tristique. Venenatis neque odio a nulla iaculis euismod etiam.
-
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
-
-##### Protecting wood from moisture and sunlight
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet.
-
-###### How to treat scratches, stains, and surface damage
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac.
+Some jobs are not worth the risk. Leave gas, main electrical wiring, structural walls and roof work to qualified trades. If a crack keeps growing or a damp patch returns, ask for advice before you cover it up. A short visit now can prevent a large repair later.

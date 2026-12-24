@@ -30,7 +30,10 @@
 9. **Styling** is Tailwind utilities and the tokens in `global.css`. No `<style>`
    blocks. Button-like links use `ButtonLink` or `SiteButton`; tabs use
    `components/ui/tabs`.
-10. Everything is TypeScript, scripts, tests and config included. Node runs the
+10. **Copy** is plain, specific American English about the example studio. No filler
+    text, invented figures, awards or partner logos. Example contact details use
+    `.example` addresses and 555-01xx numbers.
+11. Everything is TypeScript, scripts, tests and config included. Node runs the
     scripts directly.
 
 ## Stack
@@ -84,6 +87,7 @@ purpose.
 - `components/home/`: home page compositions. `components/sections/`: sections shared by several pages.
 - `components/islands/`: React islands. `components/ui/`: shadcn primitives.
 - `lib/content.ts`: posts, projects and team in display order (`order` in the front matter).
+- `lib/studio.ts`: contact details, offices, social profiles and common questions; the only place for them.
 - `lib/navigation.ts`: menu links. `islands/DesktopNav` (Navigation Menu) and `islands/MobileNav` (Sheet) render them, and each hydrates only at its own widths.
 - `components/site/`: header, footer, buttons, links, image wrapper.
 - `server/`: request parsing and delivery for the form endpoints.
@@ -98,7 +102,7 @@ npm run build               # production build → dist/{client,server}
 node dist/server/entry.mjs  # serve the production build (pages + /api/*)
 npm run typecheck           # astro check (strict TypeScript for .astro/.ts/.tsx)
 npm run lint                # bundles the vendored anti-slop plugin, then runs oxlint
-npm run check:site          # legacy code, vendor leftovers, broken or unused assets
+npm run check:site          # legacy code, vendor leftovers, filler copy, broken or unused assets
 npm run test:forms          # form endpoint contract
 npm run test:browser        # navigation, tabs and accordion against a server on :4321
 npm run build:lint-plugin   # re-bundle anti-slop plugin after editing vendored rules

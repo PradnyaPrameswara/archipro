@@ -14,6 +14,7 @@ const services = defineCollection({
     title: z.string(),
     excerpt: z.string(),
     image: assetImage,
+    icon: assetImage,
     order: z.number(),
   }),
 });
@@ -25,7 +26,8 @@ const portfolio = defineCollection({
     description: z.string(),
     heroImage: assetImage,
     order: z.number(),
-    gallery: z.array(assetImage).default([]),
+    /** One wide photograph, then two for the pair below it */
+    gallery: z.array(z.object({ src: assetImage, alt: z.string() })),
     category: z.string(),
     location: z.string(),
     completed: z.string(),

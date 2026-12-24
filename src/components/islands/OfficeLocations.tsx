@@ -5,10 +5,11 @@ import type { ResponsiveImage } from "@/lib/image";
 interface Office {
   value: string;
   label: string;
+  description: string;
   photo: ResponsiveImage;
 }
 
-export default function OfficeLocations({ offices, description }: { offices: Office[]; description: string }) {
+export default function OfficeLocations({ offices }: { offices: Office[] }) {
   return (
     <Tabs
       defaultValue={offices[0]?.value}
@@ -19,7 +20,7 @@ export default function OfficeLocations({ offices, description }: { offices: Off
         {offices.map((office) => (
           <TabsTrigger key={office.value} value={office.value} variant="stack" className="group flex-col py-4 first:pt-0 lg:py-7">
             <span className="font-heading text-subtitle font-semibold tracking-tightest text-neutral-500 group-data-[selected]:text-neutral-800">{office.label}</span>
-            <span className="mt-1 hidden max-w-[350px] text-base leading-copy font-normal text-neutral-600 group-data-[selected]:block">{description}</span>
+            <span className="mt-1 hidden max-w-[350px] text-base leading-copy font-normal text-neutral-600 group-data-[selected]:block">{office.description}</span>
           </TabsTrigger>
         ))}
       </TabsList>

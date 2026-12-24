@@ -1,23 +1,24 @@
 ---
 title: "Construction documentation"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 3
+excerpt: "Clear drawings and specifications that builders can price accurately and follow on site without guesswork."
+image: "/assets/img/minimalist-home-office.webp"
+icon: "/assets/img/file-icon.svg"
+order: 5
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+A well-documented project is easier to price, easier to build and easier to check. We turn the approved design into a complete set of drawings and written specifications, with every junction and finish described once and in the right place.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We coordinate our drawings with the structural and services engineers before they reach the builder. Clashes are solved in the model, where they cost very little.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Plans, sections and elevations to scale
+- Details for junctions, openings and joinery
+- Schedules for doors, windows and finishes
+- Written specification for tender and construction
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+During the tender we answer questions from builders and compare the offers line by line. On site, the same documents become the reference for quality, progress and payment.
 
-![](/assets/img/exterior-design.webp)
+![Timber desk with a laptop and a reading lamp](/assets/img/warm-toned-wooden-desk-setup.webp)

@@ -4,26 +4,15 @@ import Base from "@/layouts/Base.astro";
 import ContactForm from "@/components/islands/ContactForm";
 import OfficeLocations from "@/components/islands/OfficeLocations";
 import { officeLocations } from "@/lib/offices";
+import { faqs } from "@/lib/studio";
 import FaqBand from "@/components/sections/FaqBand.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
 import WorkGallery from "@/components/sections/WorkGallery.astro";
 import Img from "@/components/site/Img.astro";
 
-const description =
-  "Lorem ipsum dolor sit amet consectetur risus euismod sed aliquam nibh pellentesque velit augue sit sed et sit nisl tempor.";
-
-const faqs = [
-  { question: "Do you offer virtual meetings or consultations?", answer: "Contact our team to arrange an initial consultation." },
-  { question: "What types of architecture projects do you specialize in?", answer: "We work on residential, commercial, renovation and interior design projects." },
-  { question: "What information should I include in my initial inquiry?", answer: "Include the location, scope, timeline and goals of your project." },
-  { question: "Do you work on projects outside your city or region?", answer: "Contact our team to discuss project coverage and availability." },
-  { question: "Who should I contact for press or collaboration inquiries?", answer: "Use the contact form and describe the nature of your inquiry." },
-  { question: "Where are your offices located?", answer: "Review our locations below or contact the team for current details." },
-];
-
 ---
 
-<Base title="Contact" description="Get in touch with the Archipro architecture studio.">
+<Base title="Contact" description="Tell the Archipro architecture studio about your project, visit one of our offices or read answers to common questions.">
   <section id="get-in-touch" class="px-gutter pt-26 pb-section-half md:pt-32" aria-labelledby="contact-v1-heading">
     <div class="mx-auto grid max-w-site items-stretch gap-10 lg:grid-cols-[minmax(0,565fr)_minmax(0,567fr)] lg:gap-12">
       <div class="flex flex-col gap-8">
@@ -31,7 +20,7 @@ const faqs = [
           <h1 id="contact-v1-heading" class="mb-3 text-display font-medium tracking-tightest text-neutral-800">
             Let’s work together
           </h1>
-          <p class="max-w-[480px] text-base leading-copy text-neutral-600">{description}</p>
+          <p class="max-w-[480px] text-base leading-copy text-neutral-600">Tell us a little about your project. We read every message and answer with questions, first thoughts and a suggestion for the next step.</p>
         </div>
         <ContactForm client:interaction />
       </div>
@@ -49,7 +38,7 @@ const faqs = [
             <p class="mb-2 font-heading text-heading font-semibold tracking-tightest text-neutral-800">
               From concept to build, every step was smooth and thoughtful.
             </p>
-            <footer class="font-medium">John Carter | New York, NY</footer>
+            <footer class="font-medium">Homeowner, New York, NY</footer>
           </blockquote>
         </div>
       </div>
@@ -58,11 +47,11 @@ const faqs = [
 
   <section class="px-gutter pt-section-half pb-section" aria-labelledby="contact-v1-offices">
     <div class="mx-auto max-w-site">
-      <SectionHeader id="contact-v1-offices" title="Tour our office space" intro={description} />
-      <OfficeLocations client:visible offices={officeLocations} description={description} />
+      <SectionHeader id="contact-v1-offices" title="Tour our office space" intro="Visit us to see material samples, models and drawings, or just to talk your idea through over coffee." />
+      <OfficeLocations client:visible offices={officeLocations} />
     </div>
   </section>
 
-  <FaqBand intro={description} items={faqs} href="#get-in-touch" />
-  <WorkGallery intro={description} />
+  <FaqBand intro="Short answers to the questions we hear most often. If yours is missing, send us a message." items={faqs} href="#get-in-touch" />
+  <WorkGallery />
 </Base>

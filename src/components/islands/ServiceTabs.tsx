@@ -5,10 +5,11 @@ import type { ResponsiveImage } from "@/lib/image";
 interface Service {
   value: string;
   title: string;
+  description: string;
   photo: ResponsiveImage;
 }
 
-export default function ServiceTabs({ services, description }: { services: Service[]; description: string }) {
+export default function ServiceTabs({ services }: { services: Service[] }) {
   return (
     <Tabs
       defaultValue={services[0]?.value}
@@ -25,7 +26,7 @@ export default function ServiceTabs({ services, description }: { services: Servi
                 <span className="hidden group-data-[selected]:inline">−</span>
               </span>
             </span>
-            <span className="mt-1 hidden max-w-xs text-base leading-copy font-normal text-neutral-600 group-data-[selected]:block">{description}</span>
+            <span className="mt-1 hidden max-w-xs text-base leading-copy font-normal text-neutral-600 group-data-[selected]:block">{service.description}</span>
           </TabsTrigger>
         ))}
       </TabsList>

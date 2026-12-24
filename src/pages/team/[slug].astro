@@ -21,14 +21,14 @@ export const getStaticPaths = (async () => {
 
 const { member } = Astro.props;
 
-const { name, bio, photo } = member.data;
+const { name, role, bio, photo } = member.data;
 
 const { Content } = await render(member);
 
 const authoredPosts = posts.filter((post) => post.data.author.id === member.id);
 ---
 
-<Base title={name} description={bio} ogImage={photo}>
+<Base title={`${name}, ${role}`} description={bio} ogImage={photo}>
   <section class="px-gutter pt-26 pb-section-half md:pt-32">
     <div class="mx-auto grid max-w-site items-start justify-between gap-10 lg:grid-cols-[minmax(0,490px)_minmax(0,564px)] lg:gap-16">
       <Img
@@ -58,7 +58,7 @@ const authoredPosts = posts.filter((post) => post.data.author.id === member.id);
           {authoredPosts.map((post) => <PostCard post={post} />)}
         </div>
       ) : (
-        <p class="rounded-lg bg-neutral-200 px-6 py-7 text-neutral-600">No items found.</p>
+        <p class="rounded-lg bg-neutral-200 px-6 py-7 text-neutral-600">{name} has not published an article yet. Browse the blog for advice from the rest of the team.</p>
       )}
     </div>
   </section>

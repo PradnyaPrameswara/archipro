@@ -6,26 +6,26 @@ import { responsiveImage } from "@/lib/image";
 
 const reviews = [
   {
-    author: "John Carter",
-    city: "New York, NY",
+    project: "Living room",
+    author: "Homeowner, New York, NY",
     quote: "From concept to build, every step was smooth and thoughtful.",
     image: "minimalist-sofa-and-wooden-tables-in-cozy-workspace.webp",
   },
   {
-    author: "Sophie Moore",
-    city: "San Francisco, CA",
-    quote: "Every phase—from vision to execution—was handled with precision and care.",
+    project: "Bedroom",
+    author: "Homeowner, San Francisco, CA",
+    quote: "It is the first room in the house where all of us slow down.",
     image: "cozy-modern-bedroom.webp",
   },
   {
-    author: "Matt Cannon",
-    city: "Amsterdam, NL",
-    quote: "They turned our vision into reality with clarity, care, and a flawless execution.",
+    project: "Home office",
+    author: "Consultant, Amsterdam, NL",
+    quote: "Good light, a big desk and a door that closes. I get more done and finish earlier.",
     image: "minimalist-home-office.webp",
   },
   {
-    author: "Lilly Woods",
-    city: "London, UK",
+    project: "Family room",
+    author: "Homeowner, London, UK",
     quote: "They handled everything with care, from the first sketch to the final detail.",
     image: "cozy-beige-living-room.webp",
   },
@@ -34,7 +34,7 @@ const reviews = [
 const testimonials = await Promise.all(
   reviews.map(async ({ image, ...review }) => ({
     ...review,
-    value: review.author.toLowerCase().replace(" ", "-"),
+    value: review.project.toLowerCase().replace(" ", "-"),
     photo: await responsiveImage("/assets/img/" + image),
   })),
 );
@@ -44,8 +44,8 @@ const testimonials = await Promise.all(
   <div class="mx-auto max-w-page px-gutter">
     <SectionHeader
       id="home-v2-client-reviews"
-      title="Trusted by 10k+ happy clients worldwide"
-      intro="Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+      title="What it is like to work with us"
+      intro="Four rooms, four different briefs, and what the people who use them every day think of the result."
     />
   </div>
   <TestimonialTabs client:visible testimonials={testimonials} />

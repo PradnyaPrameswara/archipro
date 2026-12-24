@@ -1,66 +1,25 @@
 ---
 /** Vertical two-column quote marquee. */
 import SiteButton from "@/components/site/SiteButton.astro";
-import Img from "@/components/site/Img.astro";
 
 const left = [
-  {
-    quote: "The best architectural experience we’ve had—professional, creative, and incredibly responsive from beginning to end.",
-    author: "Lilly Woods",
-    location: "Los Angeles, CA",
-    photo: "lily-woods-avatar-image.webp",
-  },
-  {
-    quote: "Remarkable service, thoughtful process, and a final result that speaks for itself—refined, timeless, and functional.",
-    author: "John Carter",
-    location: "New York, NY",
-    photo: "john-carter-avatar-image.webp",
-  },
-  {
-    quote: "They understood our vision perfectly and delivered a design beyond our expectations—efficient, elegant, and inspiring.",
-    author: "Sophie Moore",
-    location: "San Francisco, CA",
-    photo: "sophie-moore-avatar-image.webp",
-  },
-  {
-    quote: "They combined artistic vision with practical function—an exceptional architectural collaboration throughout our entire project.",
-    author: "Andy Smith",
-    location: "Chicago, IL",
-    photo: "andy-smith-avatar-image.webp",
-  },
+  { quote: "They listened first and drew second. The house fits our mornings, our dog and our terrible storage habits.", author: "Homeowner", location: "Los Angeles, CA" },
+  { quote: "Every drawing was explained in plain language, so we always knew what we were deciding and why.", author: "Homeowner", location: "San Francisco, CA" },
+  { quote: "The shop is easier to run, and customers find what they need. We could rearrange the displays ourselves.", author: "Shop owner", location: "Amsterdam, NL" },
+  { quote: "The schedule was realistic from day one. When something changed on site, we heard about it the same day.", author: "Developer", location: "New York, NY" },
 ];
 
 const right = [
-  {
-    quote: "From our first call to the final reveal, every detail was handled with care—precise, elegant, and made for living.",
-    author: "Sandy Houston",
-    location: "Amsterdam, NL",
-    photo: "sandy-houston-avatar-image.webp",
-  },
-  {
-    quote: "Inspired ideas, detailed planning, and a result that elevates everyday life—smart, timeless, and stunning in every way.",
-    author: "Matt Cannon",
-    location: "Ottawa, CA",
-    photo: "matt-cannon-avatar-image.webp",
-  },
-  {
-    quote: "Creative minds, clear communication, and a space that reflects who we are—functional, beautiful, and uniquely ours.",
-    author: "Lilly Woods",
-    location: "Chicago, FL",
-    photo: "lily-woods-avatar-image-1.webp",
-  },
-  {
-    quote: "Their work blends vision with practicality, creating something truly special—subtle, sophisticated, and deeply livable.",
-    author: "Andy Smith",
-    location: "Chicago, IL",
-    photo: "andy-smith-avatar-image.webp",
-  },
+  { quote: "Our new studio is calm, bright and warm in winter. We use it far more than we ever expected to.", author: "Homeowner", location: "Los Angeles, CA" },
+  { quote: "They kept the old floors we loved and solved the damp problem that three other people had missed.", author: "Homeowner", location: "Ottawa, ON" },
+  { quote: "The feasibility study saved us from buying the wrong site. The second one was perfect.", author: "Homeowner", location: "London, UK" },
+  { quote: "Our team stopped fighting over meeting rooms. The new layout simply makes sense.", author: "Office manager", location: "New York, NY" },
 ];
 ---
 
 <section class="overflow-hidden bg-brand-secondary-200 px-gutter max-lg:pt-15" aria-labelledby="home-v1-client-reviews">
   <div class="mx-auto grid max-w-site items-center gap-10 lg:grid-cols-[minmax(0,702fr)_minmax(0,432fr)] lg:gap-11">
-    <div class="relative order-2 h-[450px] overflow-hidden lg:order-1 lg:h-[746px]" aria-label="Reviews from architecture clients">
+    <div class="relative order-2 h-[450px] overflow-hidden lg:order-1 lg:h-[746px]" aria-label="Client quotes">
       <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-brand-secondary-200 to-transparent"></div>
       <div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 bg-gradient-to-t from-brand-secondary-200 to-transparent"></div>
       <div class="grid gap-5 sm:grid-cols-2">
@@ -69,12 +28,9 @@ const right = [
             {[...column, ...column].map((item, index) => (
               <figure class="m-0 mb-5 rounded-lg bg-neutral-100 p-6 lg:p-8" aria-hidden={index >= column.length ? "true" : undefined}>
                 <blockquote class="mb-7 leading-copy text-neutral-800">{item.quote}</blockquote>
-                <figcaption class="flex items-center gap-3">
-                  <Img src={"/assets/img/" + item.photo} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-lg object-cover" />
-                  <span class="min-w-0">
-                    <span class="block font-medium text-neutral-800">{item.author}</span>
-                    <span class="block text-neutral-600">{item.location}</span>
-                  </span>
+                <figcaption class="border-l-2 border-brand-primary pl-3">
+                  <span class="block font-medium text-neutral-800">{item.author}</span>
+                  <span class="block text-neutral-600">{item.location}</span>
                 </figcaption>
               </figure>
             ))}
@@ -84,10 +40,10 @@ const right = [
     </div>
     <div class="order-1 lg:order-2">
       <h2 id="home-v1-client-reviews" class="mb-3 max-w-[470px] text-title font-medium tracking-tightest text-neutral-800">
-        A global reputation for client satisfaction
+        What it is like to work with us
       </h2>
       <p class="mb-5 max-w-copy leading-copy text-neutral-600">
-        Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.
+        We keep people informed, answer questions quickly and stay until the work is finished. Our clients describe it best.
       </p>
       <SiteButton href="/contact-pages/contact-v1" label="Get in touch" />
     </div>

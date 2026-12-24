@@ -1,20 +1,20 @@
 ---
 name: "Lilly Woods"
 role: "Senior Architect"
-bio: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
+bio: "Lilly designs warm, practical interiors and writes about materials that become better with daily use."
 avatar: "/assets/img/lilly-woods-avatar.webp"
 order: 4
 photo: "/assets/img/lilly-woods-portrait-page.webp"
 cardPhoto: "/assets/img/lilly-woods-portrait-card.webp"
 ---
 
-Lorem ipsum dolor sit amet consectetur est mauris turpis aliquet at maecenas viverra arcu cursus dictum tellus sed tellus quam congue pulvinar sed semper vel habitasse fringilla massa dui integer est elit quis at lectus at volutpat pharetra quam tellus sit.
+I design interiors that people can relax in. My favorite projects start with a home that already has a story, where we keep the good parts and quietly fix the rest.
 
 ## My experience
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla.
+I work across homes, small offices and shops, often from layout to furniture selection. Timber is my favorite material, and I have repaired enough old tables to know how to care for it. I share that knowledge in our articles.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Interior layouts, storage and lighting plans
+- Furniture selection and restoration advice
+- Natural materials for busy households
+- Workshops with clients to test options

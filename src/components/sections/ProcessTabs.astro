@@ -12,13 +12,13 @@ interface Props {
 
 const { variant = "v2" } = Astro.props;
 
-const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
+const intro = "Three clear stages, with a decision from you at the end of each one.";
 
 const stages = [
   {
     value: "talk",
     label: "Let’s talk",
-    content: intro,
+    content: "We visit the site, listen to your plans and agree on a brief, a budget range and the first steps.",
     image: variant === "v3"
       ? "/assets/img/lets-talk-accordion.webp"
       : "/assets/img/lets-talk-tab-image.webp",
@@ -26,7 +26,7 @@ const stages = [
   {
     value: "create",
     label: "We start creating",
-    content: intro,
+    content: "Sketches become plans and models. You compare options early, while changes are still easy to make.",
     image: variant === "v3"
       ? "/assets/img/we-start-creating-accordion.webp"
       : "/assets/img/we-start-creating-tab-image.webp",
@@ -34,7 +34,7 @@ const stages = [
   {
     value: "build",
     label: variant === "v3" ? "Building" : "Time to build",
-    content: intro,
+    content: "We coordinate the trades, check the quality on site and hand over a finished building.",
     image: variant === "v3"
       ? "/assets/img/time-to-build-accordion.webp"
       : "/assets/img/time-to-build-tab-image.webp",

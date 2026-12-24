@@ -1,23 +1,24 @@
 ---
 title: "Interior design"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
-order: 9
+excerpt: "Calm, practical interiors where layout, light, storage and materials are planned together from the start."
+image: "/assets/img/cozy-beige-living-room.webp"
+icon: "/assets/img/couch-icon-2.svg"
+order: 2
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+An interior works when you stop noticing it. We plan movement, storage and light before choosing any finish, so the room supports what you do in it. Color and texture then give it a character of its own.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+We can design a single room or a whole building. In both cases you get a layout, a lighting plan and a set of materials that belong together.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Space planning and circulation
+- Built-in storage and joinery drawings
+- Lighting plan with switches and scenes
+- Palette of floors, walls, textiles and metal
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+We bring real samples to the site and look at them in the morning and in the evening. Light changes everything, and a color that looks right in a showroom can feel very different at home.
 
-![](/assets/img/exterior-design.webp)
+![Curved sofa and a round timber table in a sunlit room](/assets/img/slider-image-v1.webp)

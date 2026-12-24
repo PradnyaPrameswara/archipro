@@ -1,6 +1,6 @@
 ---
 title: "12 design tricks for picking the perfect home color palette"
-excerpt: "Lorem ipsum dolor sit amet consectetur ac habitant viverra pretium nulla vel ac scelerisque proin volutpat misl integer lorem pellentesque sed convallis pharetra adipiscing turpis elementum in eu nunc ipsum justo et aliquam purus dictum."
+excerpt: "Choosing colors is easier when you work in the right order. These twelve habits help you read the light, build a palette from things you already own and test it properly, so the whole home feels connected and nothing needs repainting next month."
 date: "Dec 3, 2025"
 category: "Remodeling"
 heroImage: "/assets/img/12-tricks-perfect-color-palette-1-1.webp"
@@ -10,46 +10,38 @@ author: john-carter
 order: 1
 ---
 
-## Why regular wood maintenance matters
+## Start with what stays
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+A palette is a set of relationships, so begin with the parts of the room that will not change. Floors, counters and large furniture already have a color. Your walls need to get along with them.
 
-### Understanding the type of wood you're working with
+1. **Name the undertone of your floor.** Most timber leans yellow, red or gray, and that decides which whites and neutrals will look clean beside it.
+2. **Pull colors from one object.** A rug, a painting or a ceramic bowl has already solved the problem of what goes together.
+3. **Count your neutrals.** Two are usually enough: one for walls and one for trim or ceilings.
+4. **Decide how the room should feel.** Restful, bright and sheltered lead to very different colors.
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+### Read the light
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+Light changes a color more than any brand name on the tin. Look at the room in the morning, at midday and with the lamps on before you choose.
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+5. **Check the direction of the windows.** In the northern hemisphere, rooms facing north get cooler light and often suit warmer tones.
+6. **Look up the light reflectance value.** This number, printed on most paint cards, tells you how much light the color sends back into the room.
+7. **Choose your lamps first.** Warm bulbs make beige glow and can turn some grays pink or green.
 
-![Round wooden dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
+![Round timber dining table beside a floor-to-ceiling forest window](/assets/img/blog-caption.webp)
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et magna.
+## Build the balance
 
-#### Essential tools and products for wood care
+Once you have a few candidates, think about how much of each you will use. Proportion matters as much as the colors themselves.
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum lacus.
+8. **Try the 60-30-10 split.** Give most of the room to one color, about a third to a second and the rest to an accent.
+9. **Repeat the accent.** A color that appears three times looks intended. Once can look like an accident.
+10. **Link the rooms.** Carry one tone through the home so that open doors frame a view that belongs together.
 
-> "Sed id mi eget urna facilisis pharetra. Nunc viverra est at magna maximus consectetur. Sed nec maximus augue. Aliquam commodo sem eu nisl efficitur venenatis. Proin eu suscipit lorem. Nam vitae aliquet augue. Morbi rutrum ultrices lorem molestie suscipit. Sed mattis luctus odio eu porta."
+> "Paint a large sample, move it around for three days, and the right color will usually choose itself."
 
-Cursus curabitur euismod vel fermentum sapien non dolor odio vel. Tortor lectus mauris in praesent a tincidunt nam. In aenean odio aliquet pretium viverra elit quis magna. Eget ut risus posuere velit purus nisi nec sollicitudin. Tellus enim interdum neque sit vestibulum.
+## Test before you commit
 
-##### How to clean wooden furniture properly
+11. **Paint a board, not the wall.** Use a sheet of card at least as big as a newspaper page. You can hold it beside the sofa and the curtains.
+12. **Wait.** Live with the samples through a sunny day and a gray one before you order.
 
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet tempor vulputate tristique. Venenatis neque odio a nulla iaculis euismod etiam.
-
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
-
-##### Protecting wood from moisture and sunlight
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac amet.
-
-###### How to treat scratches, stains, and surface damage
-
-Sed non quis tellus velit orci. Quam sed mauris elementum tempor viverra. Luctus semper risus ipsum id diam praesent. Pretium eget mauris ultrices curabitur sed sem amet. Erat nulla habitant in mattis massa mi adipiscing ullamcorper condimentum. Erat quisque integer tincidunt ac.
+If two colors still seem equally good, pick the quieter one for the walls. You can bring the stronger color in with textiles, and change your mind later without a ladder.

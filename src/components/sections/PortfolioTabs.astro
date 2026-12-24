@@ -3,42 +3,24 @@
 import ProjectTabs from "@/components/islands/ProjectTabs";
 import ButtonLink from "@/components/site/ButtonLink.astro";
 import SectionHeader from "@/components/sections/SectionHeader.astro";
+import { projects } from "@/lib/content";
 import { responsiveImage } from "@/lib/image";
 
-const works = [
-  {
-    title: "House architecture design in Los Angeles, CA",
-    large: "house-los-angeles-default.webp",
-    thumb: "house-los-angeles-small.webp",
-  },
-  {
-    title: "Remodelation in Brooklyn Heights, New York",
-    large: "remodelation-brooklyn-heights-default.webp",
-    thumb: "remodelation-brooklyn-heights-small.webp",
-  },
-  {
-    title: "Office architecture design in Manhattan, New York",
-    large: "office-architecture-in-manhattan-default.webp",
-    thumb: "office-architecture-in-manhattan-small.webp",
-  },
-];
-
-const projects = await Promise.all(
-  works.map(async ({ title, large, thumb }) => ({
-    value: large.replace("-default.webp", ""),
-    title,
-    photo: await responsiveImage("/assets/img/" + large, 1062),
-    thumbnail: await responsiveImage("/assets/img/" + thumb, 320),
+const tabs = await Promise.all(
+  projects.slice(0, 3).map(async ({ id, data }) => ({
+    value: id,
+    title: data.title,
+    description: data.description,
+    photo: await responsiveImage(data.heroImage, 1062),
+    thumbnail: await responsiveImage(data.heroImage, 78),
   })),
 );
-
-const intro = "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper.";
 ---
 
 <section class="px-gutter py-section" aria-labelledby="home-v1-portfolio-heading">
   <div class="mx-auto max-w-site">
-    <SectionHeader id="home-v1-portfolio-heading" title="Selected works" intro={intro} />
-    <ProjectTabs client:visible projects={projects} description={intro}>
+    <SectionHeader id="home-v1-portfolio-heading" title="Selected works" intro="Houses and studios designed around the people who use them every day." />
+    <ProjectTabs client:visible projects={tabs}>
       <ButtonLink href="/portfolio-pages/portfolio" variant="ink-outline" class="px-4 sm:px-6">Browse all portfolio</ButtonLink>
     </ProjectTabs>
   </div>

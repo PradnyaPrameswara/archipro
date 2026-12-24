@@ -1,23 +1,24 @@
 ---
 title: "Architectural design"
-excerpt: "Lorem ipsum dolor sit amet consectetur faucibus nunc habitasse aliquam vestibulum auctor fringilla risus consequat est semper."
-image: "/assets/img/exterior-design.webp"
+excerpt: "Buildings shaped around how you live and work, from the first sketch to a design that is ready for approval."
+image: "/assets/img/modern-mountain-house.webp"
+icon: "/assets/img/building-icon.svg"
 order: 1
 ---
 
 ## About the service
 
-Venenatis sollicitudin posuere elit consequat et enim. Neque tortor amet dictum tempor. Leo facilisis aliquet viverra scelerisque eleifend viverra est. At massa erat vel amet enim laoreet dictum pellentesque. Urna cursus quam pulvinar tellus. Duis fermentum nibh volutpat morbi. Et ac sed ultricies ut nunc sodales lectus. Ultricies pharetra mauris eget pellentesque accumsan tincidunt.
+Good architecture starts with careful listening. We look at your routines, the site and the budget together, then develop a design that answers all three. The result is a building that is easy to live in and clear to construct.
 
 ### Everything that comes with it
 
-Et urna ac et maecenas fusce amet. Nibh nec commodo massa sed. Tincidunt porttitor in pharetra egestas sit neque ac lacus. Amet a nunc et cum. Odio at volutpat volutpat in leo eget ipsum diam elementum. Erat magna arcu orci lorem senectus orci fringilla. Tincidunt metus nisl vitaeilisis.
+One team stays with the project from the first visit to the approved design. You see several directions early, while changes are still simple, and one of them grows into a complete proposal.
 
-- Morbi fringilla molestie magna sed dictum. Praesent pharetra turpis augue.
-- Cras mi purus, viverra vitae felis sit amet, tincidunt fringilla lorem.
-- Non mattis urna ex nec sem. Donec varius diam et suscipit venenati proin tincidunt.
-- Quisque euismod posuere lacus sit amet volutpat. Praesent vel imperdiet.
+- Site visit and a written brief
+- Concept options with plans and simple models
+- Developed design with materials and structure
+- Drawings and documents for the permit application
 
-Quis faucibus massa sit egestas. Sit fermentum est ac pulvinar et sagittis sed sit ut. Quis faucibus aenean nibh vestibulum enim mi sit. Sollicitudin ultrices ultrices in ipsum urna fringilla massa leo. Sapien ultricies vitae rhoncus molestie purus. Urna urna dolor euismod porttitor et. Magna adipiscing dictum et adipiscing mollis feugiat. Est ac ultrices varius volutpat nibh purus placerat.
+We coordinate the engineers and explain each decision in plain language. You always know what is fixed, what is still open and what a change would mean for cost and time.
 
-![](/assets/img/exterior-design.webp)
+![Timber house with a pool terrace at dusk](/assets/img/studio-video.webp)
