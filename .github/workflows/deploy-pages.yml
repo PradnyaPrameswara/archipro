@@ -40,6 +40,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Pages has no server, so the forms say that nothing is sent.
+          PUBLIC_FORMS_DISABLED: "true"
         run: |
           npm run build
           npm run check:site -- --require-build

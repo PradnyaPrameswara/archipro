@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "cn";
+import FormMessage from "@/components/islands/FormMessage";
 import { useFormSubmission } from "@/hooks/use-form-submission";
 
 interface SubscribeFormProps {
@@ -28,7 +29,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
     return (
       <div className="flex items-center gap-3 rounded-lg bg-neutral-700 p-5" role="status">
         <Check className="size-5 text-brand-secondary-500" aria-hidden />
-        <p className="text-sm font-medium text-neutral-100">Your subscription request was accepted for processing.</p>
+        <p className="text-sm font-medium text-neutral-100">Thank you for subscribing.</p>
       </div>
     );
   }
@@ -40,6 +41,7 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
         <Input
           type="email"
           name="Email"
+          autoComplete="email"
           required
           maxLength={256}
           placeholder="Enter your email"
@@ -57,14 +59,10 @@ export default function SubscribeForm({ variant = "footer" }: SubscribeFormProps
           disabled={status === "submitting"}
           className={hero ? "sm:absolute sm:right-1.5" : "absolute right-1.5"}
         >
-          {status === "submitting" ? "Please wait..." : hero ? "Get in touch" : "Subscribe"}
+          {status === "submitting" ? "Please wait…" : hero ? "Get in touch" : "Subscribe"}
         </Button>
       </div>
-      {status === "error" && (
-        <p className="mt-3 text-sm text-system-red" role="alert">
-          Your subscription request could not be sent. Please try again later.
-        </p>
-      )}
+      <FormMessage status={status} error="Your subscription could not be sent. Please try again later." />
     </form>
   );
 }

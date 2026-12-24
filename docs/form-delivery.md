@@ -2,7 +2,10 @@
 
 Contact V1–V3, Request a Quote, and Newsletter use the Astro Node SSR adapter.
 They **do not send email by default**. GitHub Pages is static-only and
-cannot host the form POST endpoints.
+cannot host the form POST endpoints. Its workflow builds with
+`PUBLIC_FORMS_DISABLED=true`: the contact and quote forms then say up front that
+this is a preview, and submitting any form shows that nothing was sent. Leave the
+variable out on a host that runs the endpoints.
 
 Configure these server-side environment variables on an SSR-capable host:
 

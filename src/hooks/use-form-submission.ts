@@ -2,9 +2,12 @@ import { useState, type SubmitEvent } from "react";
 
 import { withBase } from "@/lib/url";
 
-type SubmissionStatus = "idle" | "submitting" | "success" | "error";
+type SubmissionStatus = "idle" | "submitting" | "success" | "error" | "preview";
 
 type FormFields = Record<string, FormDataEntryValue | null>;
+
+/** Set by the GitHub Pages build, whose host cannot receive form posts. */
+export const formsDisabled = import.meta.env.PUBLIC_FORMS_DISABLED === "true";
 
 /**
  * Submission state for the /api/* forms. Fields stay mounted on failure, so a
@@ -16,6 +19,12 @@ export function useFormSubmission(endpoint: string, toFields: (data: FormData) =
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (formsDisabled) {
+      setStatus("preview");
+
+      return;
+    }
 
     const body = JSON.stringify(toFields(new FormData(event.currentTarget)));
 
